@@ -43,7 +43,8 @@ def test_entry_points_are_thin():
 
 def test_service_extension():
     ext = addon.find("extension[@point='xbmc.service']")
-    assert ext is not None and ext.get("library") == "service.py" and ext.get("start") == "login"
+    assert ext is not None and ext.get("library") == "service.py"
+    assert ext.get("start") is None, "the Omega schema has no 'start' attribute: Kodi starts services at login"
     assert "executebuiltin" not in code, "the add-on never changes Kodi's player state through builtins (repeat...)"
 
 
@@ -166,3 +167,13 @@ def test_no_print_or_xbmc_log_outside_the_logger():
             assert "print(" not in text, name
             if name not in ("plugin.py", "service_main.py"):
                 assert "xbmc" not in text.replace("xbmc.python", ""), "%s stays independent of Kodi" % name
+
+
+def test_addon_xml_passes_the_checker_schema_validation():
+    """The schema part of kodi-addon-checker (Omega) works offline: run it here too, not only in CI."""
+    sv = pytest.importorskip("kodi_addon_checker.schema_validation")
+    from kodi_addon_checker.report import Report
+    for folder in (ADDON, os.path.join(ROOT, "repository.kolibration")):
+        report = Report(os.path.basename(folder))
+        sv.schemas(report, ET.parse(os.path.join(folder, "addon.xml")).getroot(), "omega")
+        assert report.problem_count == 0, "%s/addon.xml fails the Omega schemas (see the printed errors)" % folder

@@ -3,6 +3,12 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.1.2] - 2026-12-06
+### Fixed
+- The service declaration in `addon.xml` had a `start="login"` attribute that the Kodi Omega add-on schema does
+  not allow (kodi-addon-checker failed in CI). Kodi starts services at login anyway: no change in behaviour.
+  A new offline test runs the checker's schema validation, so this is caught before CI.
+
 ## [0.1.1] - 2026-12-06
 ### Fixed
 - Leaving a pattern with Back left it playing in the background, in a loop: the TV stayed in the pattern's

@@ -78,7 +78,11 @@ assumption that needs real Kodi or real hardware.
   STOP, the guard touching the user's own videos, and the plugin calling Kodi's repeat again.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
-- `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only.
+- `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only. Its **schema
+  validation works offline**: `tests/test_static.py::test_addon_xml_passes_the_checker_schema_validation`
+  runs it (skipped when the checker is not installed). **[verified]** The Omega schema for `xbmc.service`
+  allows only `point`, `id`, `name`, `library`: `start="login"` made 0.1.1 fail the checker (CI run
+  47671109006); fixed in 0.1.2.
 
 ## 5. Pattern generator
 See `tools/patterngen/README.md` and the plan, §5. Key findings: x264 QP 1 without trellis/deadzone and x265

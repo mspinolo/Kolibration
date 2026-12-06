@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.kolibration" name="Kolibration" version="0.1.1" provider-name="mspinolo">
+<addon id="plugin.video.kolibration" name="Kolibration" version="0.1.2" provider-name="mspinolo">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>video</provides>
   </extension>
-  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">TV calibration with verified test patterns</summary>
     <description lang="en_GB">Kolibration guides you through calibrating your TV's brightness, contrast, colour, sharpness and overscan in SDR and HDR10, using test pattern videos generated and verified by the project. Version 0.1 plays the Phase 1 probe patterns that check the playback chain, checks the Kodi settings that affect the picture and shows where to find the TV settings. Kodi is a registered trademark of the XBMC Foundation; this add-on is not affiliated with or endorsed by the XBMC Foundation.</description>
-    <news>0.1.1: leaving a pattern (Back) now stops it, so Kodi's menu returns to its normal video mode instead of staying in the pattern's mode (bright, wrong colours after HDR). Patterns now loop without changing Kodi's repeat mode.</news>
+    <news>0.1.2: service declaration fixed for the Kodi add-on schema. 0.1.1: leaving a pattern (Back) now stops it, so Kodi's menu returns to its normal video mode instead of staying in the pattern's mode (bright, wrong colours after HDR). Patterns now loop without changing Kodi's repeat mode.</news>
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <website>https://github.com/mspinolo/Kolibration</website>

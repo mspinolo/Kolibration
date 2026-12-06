@@ -12,9 +12,10 @@ an LG OLED48G66LS (G6 2026) will follow. The repository and the add-on are **Eng
 writes in Italian.
 
 ## Current status (keep this section honest and up to date)
-- Add-on **0.1.1** (Phase 1 probe player + pattern guard service), repository add-on
+- Add-on **0.1.2** (Phase 1 probe player + pattern guard service), repository add-on
   `repository.kolibration` **1.0.0**. Licence GPL-3.0. The owner installed 0.1.0 from the repository and it
-  works; 0.1.1 fixes patterns left playing in the background (knowledge.md §1).
+  works; 0.1.1 fixes patterns left playing in the background (knowledge.md §1), 0.1.2 the service
+  declaration rejected by kodi-addon-checker.
 - Verified in automation: add-on tests with simulated `xbmc*` modules and a fake pattern server (pytest,
   `tests/`), Hypothesis properties, static checks, tests against the unpacked zip, coverage ≥ 95 %,
   pyflakes, mypy+Kodistubs; mutation checks (11 injected bugs, all caught, see knowledge.md §4).
