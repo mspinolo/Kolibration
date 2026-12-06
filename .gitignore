@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Generated patterns and build output (published as release assets, not committed)
+build/
+dist/
+out/
+*.mp4
+*.mkv
+*.ts
+*.yuv
+*.y4m
+*.hevc
+*.264
+*.265
+
+# Add-on packages
+*.zip
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
