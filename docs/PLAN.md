@@ -299,8 +299,9 @@ Image pack (PNG, 8-bit RGB, full range, sRGB unless stated), generated and verif
 | I07 | The same picture converted to Display P3, with an embedded ICC profile | Does anything in the chain apply colour management? |
 
 Every PNG carries an ICC profile built by the generator (sRGB or Display P3: matrix/TRC, Bradford-adapted to
-D50, sRGB tone curve), checked against colour-science and LittleCMS; no gAMA/cHRM/sRGB/text/time chunks, so
-the files are reproducible byte for byte.
+D50, sRGB tone curve), checked against colour-science and LittleCMS; no gAMA/cHRM/sRGB/text/time chunks.
+Pixels and profiles are identical on every machine; the compressed bytes depend on the zlib build, so the
+SHA256SUMS of a pack belong to the build that published it.
 
 Two ways to use it: from Kolibration (*Photo and slideshow test images*: Kodi's picture viewer, one image or
 a slideshow in a fixed order), and `Kolibration-images.zip` uploaded to a PhotoPrism album viewed with

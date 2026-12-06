@@ -122,6 +122,10 @@ assumption that needs real Kodi or real hardware.
   generated ICC profiles, and converting I07's pixels back to sRGB with LittleCMS gives the same result as the
   exact inverse maths (≤ 1); 8-bit P3 cannot hold every sRGB value, so the round trip differs by up to 3.
   Pillow and FFmpeg decode every PNG to exactly the reference pixels.
+- **[verified]** The image pack built by CI (v0.3.0, `packs/images/`) and the one built in the development
+  sandbox have identical pixels, identical filtered image data and identical ICC profiles, but different
+  file hashes: only the zlib compression differs (different zlib builds). Two builds on the same machine
+  are byte-identical. Checks compare decoded content, never file hashes across machines.
 
 See `tools/patterngen/README.md` and the plan, §5. Key findings: x264 QP 1 without trellis/deadzone and x265
 QP 0 without RDOQ/SAO/AQ/psy keep flat areas and 1-pixel detail exact; flashing patterns need a keyframe at
