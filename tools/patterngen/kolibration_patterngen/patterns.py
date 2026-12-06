@@ -213,12 +213,52 @@ def probe_sdr_geometry(fmt: VideoFormat, pattern_id: str, number: str) -> Patter
                     "overscan_outlines_percent": [1, 2, 3, 5]})
 
 
+CADENCE_STEPS = 48          # bar positions: the whole pattern repeats every 48 frames (2.002 s)
+CADENCE_BAR_STEP = 32       # px per frame
+CADENCE_BOXES = 12          # ticker: one box lit per frame, left to right
+
+
+def probe_cadence() -> Pattern:
+    """P05: a bar moving one step per frame and a 12-box ticker, 1920x1080 at 23.976 fps.
+
+    At a true 23.976 Hz output every frame is shown once: smooth motion, each box lit for the same time.
+    At 59.94 Hz (3:2 pulldown) frames are shown alternately 3 and 2 times: a visibly uneven, jerky motion.
+    """
+    fmt = SDR_1080P
+    black, white, grey = fmt.black, fmt.white, 126
+    bar_y, bar_w = (224, 640), 128
+    box_y, box_w, box_pitch = (736, 864), 128, 160
+    states = []
+    for k in range(CADENCE_STEPS):
+        fr = Frame(fmt, black)
+        fr.text("KOLIBRATION PROBE 05  |  CADENCE  |  1920x1080  23.976 fps  BT.709", fmt.width // 2, 64, 36,
+                grey, anchor="mm")
+        fr.text("At 23.976 Hz the bar moves evenly and every box is lit for the same time. "
+                "Uneven, jerky motion = 3:2 pulldown (59.94 Hz).", fmt.width // 2, 120, 24, grey, anchor="mm")
+        x0 = k * CADENCE_BAR_STEP
+        fr.flat("bar", x0, bar_y[0], x0 + bar_w, bar_y[1], white)
+        lit = k % CADENCE_BOXES
+        for b in range(CADENCE_BOXES):
+            bx = b * box_pitch
+            fr.flat("box-lit" if b == lit else "box-%d" % b, bx, box_y[0], bx + box_w, box_y[1],
+                    white if b == lit else grey, measure=(b == lit))
+            fr.text(str(b + 1), bx + box_w // 2, box_y[1] + 48, 28, grey, anchor="mm")
+        fr.flat("background", 640, 992, 1280, 1080, black)
+        fr.validate()
+        states.append(fr)
+    schedule = [i % CADENCE_STEPS for i in range(FRAMES)]
+    return Pattern("P05_cadence_1080p", "Cadence", fmt, states, schedule,
+                   {"bar_step_px": CADENCE_BAR_STEP, "positions": CADENCE_STEPS, "boxes": CADENCE_BOXES},
+                   gop=FLASH_HALF_PERIOD)
+
+
 def probe_set() -> list[Pattern]:
     return [
         probe_sdr_levels(),
         probe_sdr_geometry(SDR_2160P, "P02_sdr_geometry_2160p", "02"),
         probe_sdr_geometry(SDR_1080P, "P03_sdr_geometry_1080p", "03"),
         probe_hdr10_levels(),
+        probe_cadence(),
     ]
 
 

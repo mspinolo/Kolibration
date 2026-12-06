@@ -17,11 +17,13 @@ ADDON_DIR = os.environ.get("KOLIBRATION_ADDON_DIR") or os.path.normpath(os.path.
 sys.path.insert(0, ADDON_DIR)
 PROFILE = tempfile.mkdtemp(prefix="kolibration-profile-")
 
-DEFAULT_SETTINGS = {"pattern_source": "0", "local_folder": "", "pack_url": "", "timeout": "5", "tv_profile": "0"}
+DEFAULT_SETTINGS = {"pattern_source": "0", "local_folder": "", "pack_url": "", "timeout": "5", "tv_profile": "0",
+                    "ask_questions": "true"}
 SETTINGS = dict(DEFAULT_SETTINGS)
 LOG = {"items": [], "notes": [], "end": [], "klog": [], "text": [], "yesno": [], "progress": [],
-       "played": [], "playlist": [], "builtin": [], "category": [], "content": []}
+       "played": [], "playlist": [], "builtin": [], "category": [], "content": [], "questions": []}
 YESNO = {"value": True}                          # answer of Dialog().yesno()
+ANSWERS = []  # scripted answers for select (int, -1 = cancel) / multiselect (list, None = cancel); default: first option
 PROGRESS = {"cancel_after": None, "updates": 0}  # DialogProgress.iscanceled() after N updates
 PLAYER = {"start_after": 1, "checks": 0, "playing": False,  # isPlayingVideo() turns True after N checks
           "file": None, "time": 0.0, "total": 0.0, "stops": 0, "seeks": [], "raise": False}  # service view
@@ -212,6 +214,18 @@ class Dialog(object):
     def yesno(self, heading, message, nolabel="", yeslabel="", autoclose=0, defaultbutton=0):
         LOG["yesno"].append(message)
         return YESNO["value"]
+
+    def select(self, heading, items, autoclose=0, preselect=-1, useDetails=False):
+        LOG["questions"].append(("select", heading, list(items)))
+        answer = ANSWERS.pop(0) if ANSWERS else 0
+        assert isinstance(answer, int) and -1 <= answer < len(items)
+        return answer
+
+    def multiselect(self, heading, options, autoclose=0, preselect=None, useDetails=False):
+        LOG["questions"].append(("multi", heading, list(options)))
+        answer = ANSWERS.pop(0) if ANSWERS else [0]
+        assert answer is None or all(0 <= i < len(options) for i in answer)
+        return answer
 
 
 class DialogProgress(object):

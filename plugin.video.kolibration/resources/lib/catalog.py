@@ -23,6 +23,13 @@ def pattern(pattern_id):
     return None
 
 
+def pattern_by_file(name):
+    for p in probe()["patterns"]:
+        if p["file"] == name:
+            return p
+    return None
+
+
 def kodi_setting_locations():
     data = _load("kodi_settings.json")
     data.pop("_comment", None)
@@ -31,6 +38,11 @@ def kodi_setting_locations():
 
 def tv_profiles():
     return _load("tv_profiles.json")["profiles"]
+
+
+def tv_prep():
+    """Setting ids of the TV preparation checklist."""
+    return _load("tv_profiles.json")["prep"]
 
 
 def tv_profile(index):

@@ -11,37 +11,17 @@ import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
-from resources.lib import catalog, guard, hdmi, kodi_check, packs
+from resources.lib import catalog, guard, hdmi, kodi_check, packs, results, texts
 
 ADDON_ID = "plugin.video.kolibration"
 ADDON = xbmcaddon.Addon()
 
-STR = {
-    "src_download": 30002, "src_local": 30003, "tv_samsung": 30012, "tv_lg": 30013, "tv_generic": 30014,
-    "root_probe": 30100, "root_check": 30101, "root_tv": 30102, "root_download": 30103, "root_support": 30104,
-    "play_no_instr": 30105, "show_instr": 30106,
-    "pack_missing": 30130, "downloading": 30131, "download_file": 30132, "download_ok": 30133,
-    "err_network": 30134, "err_hash": 30135, "err_list": 30136, "err_not_offered": 30137, "err_cancelled": 30138,
-    "err_local_missing": 30139, "err_local_unverified": 30140, "err_local_hash": 30141, "err_no_folder": 30142,
-    "playback_failed": 30143, "files_verified": 30144, "pattern_folder": 30145,
-    "check_title": 30150, "st_ok": 30151, "st_check": 30152, "st_info": 30153, "st_unknown": 30154,
-    "where": 30155, "off": 30156,
-    "refresh_off": 30160, "refresh_ok": 30161, "whitelist_missing": 30162, "whitelist_4096": 30163,
-    "whitelist_ok": 30164, "mode_always": 30165, "mode_on_start_stop": 30166, "mode_on_start": 30167,
-    "whitelist_empty": 30168, "pulldown_on": 30170, "double_on": 30172, "limited_off": 30173, "limited_on": 30174,
-    "dither_on": 30175, "unknown": 30176, "gui_mode": 30177, "osd_note": 30178,
-    "tv_title": 30180, "tv_unverified": 30181, "tv_empty": 30182,
-    "support_title": 30190, "pack_status": 30191, "hdmi": 30192, "hdmi_na": 30193, "source": 30194,
-    "tv_model": 30195,
-}
-STATUS_KEY = {kodi_check.OK: "st_ok", kodi_check.CHECK: "st_check", kodi_check.INFO: "st_info",
-              kodi_check.UNKNOWN: "st_unknown"}
+T = texts.Texts(ADDON.getLocalizedString)
 PLAY_WAIT_STEPS, PLAY_WAIT_SECONDS = 40, 0.25
 
 
 def L(key, *args):
-    text = ADDON.getLocalizedString(STR[key])
-    return text % args if args else text
+    return T.L(key, *args)
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -155,7 +135,7 @@ class Plugin(object):
         path = self.pattern_path(pattern)
         if not path:
             return False
-        title = ADDON.getLocalizedString(pattern["title"])
+        title = T.title(pattern)
         li = xbmcgui.ListItem(title, path=path)
         li.getVideoInfoTag().setTitle(title)
         # The service loops the pattern and stops it when the user leaves it (guard.py):
@@ -176,12 +156,15 @@ class Plugin(object):
             xbmcgui.Window(10000).clearProperty(guard.PROPERTY)
             notify(L("playback_failed"))
             return False
+        notify(T.pattern_text(pattern, texts.HINT), error=False)
         log("playing %s in a loop" % pattern["file"])
         return True
 
+    def profile(self):
+        return catalog.tv_profile(s_int("tv_profile", 0))
+
     def instructions(self, pattern):
-        xbmcgui.Dialog().textviewer(ADDON.getLocalizedString(pattern["title"]),
-                                    ADDON.getLocalizedString(pattern["instructions"]))
+        xbmcgui.Dialog().textviewer(T.title(pattern), T.instructions(pattern, self.profile()))
 
     # -- listings -----------------------------------------------------------------
 
@@ -198,9 +181,13 @@ class Plugin(object):
         xbmcplugin.addDirectoryItem(self.handle, url, li, isFolder=folder)
 
     def root(self):
+        self.add_item(L("prep_item"), self.url(action="prep"), False)
         self.add_item(L("root_probe"), self.url(action="probe"), True)
-        for key, action in (("root_check", "check_kodi"), ("root_tv", "tv_settings"),
-                            ("root_download", "download"), ("root_support", "support")):
+        for key, action in (("root_check", "check_kodi"), ("root_tv", "tv_settings")):
+            self.add_item(L(key), self.url(action=action), False)
+        self.add_item(L("results"), self.url(action="results"), False,
+                      context=[(L("results_clear"), "RunPlugin(%s)" % self.url(action="clear_results"))])
+        for key, action in (("root_download", "download"), ("root_support", "support")):
             self.add_item(L(key), self.url(action=action), False)
         xbmcplugin.endOfDirectory(self.handle, cacheToDisc=False)
 
@@ -210,16 +197,10 @@ class Plugin(object):
         for p in catalog.probe()["patterns"]:
             ctx = [(L("play_no_instr"), "RunPlugin(%s)" % self.url(action="play", id=p["id"])),
                    (L("show_instr"), "RunPlugin(%s)" % self.url(action="instructions", id=p["id"]))]
-            self.add_item(ADDON.getLocalizedString(p["title"]), self.url(action="pattern", id=p["id"]), False,
-                          plot=ADDON.getLocalizedString(p["instructions"]), context=ctx)
+            self.add_item(T.title(p), self.url(action="pattern", id=p["id"]), False, plot=T.plot(p), context=ctx)
         xbmcplugin.endOfDirectory(self.handle, cacheToDisc=False)
 
     # -- reports ------------------------------------------------------------------
-
-    def finding_text(self, key, args):
-        if key == "refresh_ok":
-            return L("refresh_ok", L("mode_" + args[0]))
-        return L(key, *args)
 
     def check_kodi(self):
         values = kodi_check.read(xbmc.executeJSONRPC)
@@ -232,8 +213,8 @@ class Plugin(object):
                 continue
             loc = where.get(setting, {"name": setting, "path": "?", "level": "?"})
             lines.append("[B]%s[/B]" % loc["name"])
-            for status, _, key, args in mine:
-                lines.append("[%s] %s" % (L(STATUS_KEY[status]), self.finding_text(key, args)))
+            for finding in mine:
+                lines.append(T.finding_line(finding))
             lines.append(L("where", loc["path"], loc["level"]))
             lines.append("")
         lines.append(L("osd_note"))
@@ -242,8 +223,26 @@ class Plugin(object):
         xbmcgui.Dialog().textviewer(L("check_title"), text)
         return findings
 
+    def prep(self):
+        profile = self.profile()
+        xbmcgui.Dialog().textviewer(L("prep_title", profile["name"]), T.prep(profile, catalog.tv_prep()))
+
+    def data_folder(self):
+        return xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
+
+    def show_results(self):
+        folder = self.data_folder()
+        text = T.results_summary(results.load(folder), catalog.probe()["patterns"])
+        if results.load(folder):
+            text += "\n\n" + L("results_file", os.path.join(folder, results.TEXT))
+        xbmcgui.Dialog().textviewer(L("results"), text)
+
+    def clear_results(self):
+        if xbmcgui.Dialog().yesno("Kolibration", L("results_clear_q")):
+            results.clear(self.data_folder())
+
     def tv_settings(self):
-        profile = catalog.tv_profile(s_int("tv_profile", 0))
+        profile = self.profile()
         lines = []
         for item in profile["settings"]:
             lines.append("[B]%s[/B]" % item["name"])
@@ -298,6 +297,12 @@ class Plugin(object):
             self.instructions(pattern)
         elif action == "check_kodi":
             self.check_kodi()
+        elif action == "prep":
+            self.prep()
+        elif action == "results":
+            self.show_results()
+        elif action == "clear_results":
+            self.clear_results()
         elif action == "tv_settings":
             self.tv_settings()
         elif action == "download":

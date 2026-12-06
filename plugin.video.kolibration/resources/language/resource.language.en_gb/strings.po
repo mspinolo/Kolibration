@@ -56,6 +56,14 @@ msgctxt "#30014"
 msgid "Other TV"
 msgstr ""
 
+msgctxt "#30030"
+msgid "Phase 1"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Ask what you saw when a pattern stops"
+msgstr ""
+
 msgctxt "#30100"
 msgid "Phase 1 probe patterns"
 msgstr ""
@@ -88,32 +96,20 @@ msgctxt "#30110"
 msgid "P01 - SDR levels (3840x2160)"
 msgstr ""
 
-msgctxt "#30111"
-msgid "SDR levels: 3840x2160, 23.976 fps, BT.709, 8-bit limited range.[CR][CR]TOP ROW: bars on black (code 16), flashing once per second. 4, 8, 12, 14 and 15 are below black; 17, 18, 20, 24 and 32 are above black.[CR]- Set the TV Brightness so that bar 17 is barely visible and bar 15 is not.[CR]- To check the playback chain, raise the TV Brightness a lot for a moment: if bars 4 to 15 appear, below-black detail reaches the TV.[CR][CR]BOTTOM ROW: bars on white (code 235). 216 to 234 are below white, 236 to 254 above white.[CR]- Bars up to 234 must stay visible: lower the TV Contrast if they merge into the white.[CR][CR]Phase 1: note which bars you see, and the HDMI mode shown by Support info while the pattern plays."
-msgstr ""
-
 msgctxt "#30112"
 msgid "P02 - SDR geometry (3840x2160)"
-msgstr ""
-
-msgctxt "#30113"
-msgid "SDR geometry: 3840x2160, 23.976 fps, BT.709.[CR][CR]- The five grids in the middle must show crisp lines. Grey patches or moire mean that the video is being scaled, by Kodi or by the TV.[CR]- The outer border has 4 white lines: count how many you see on each side. Fewer than 4 means overscan: set the TV picture size to Fit to Screen or Just Scan.[CR]- The outlines from the edge inward mark 1%, 2%, 3% and 5% overscan."
 msgstr ""
 
 msgctxt "#30114"
 msgid "P03 - SDR geometry (1920x1080)"
 msgstr ""
 
-msgctxt "#30115"
-msgid "SDR geometry: 1920x1080, 23.976 fps, BT.709.[CR][CR]Kodi should switch to 1920x1080 at 23.976 Hz; the TV then upscales to its panel, so the grids may look softer than in P02.[CR]- Grey patches or moire mean extra scaling somewhere in the chain.[CR]- Count the white border lines on each side (4 means no overscan)."
-msgstr ""
-
 msgctxt "#30116"
 msgid "P04 - HDR10 levels (3840x2160)"
 msgstr ""
 
-msgctxt "#30117"
-msgid "HDR10 levels: 3840x2160, 23.976 fps, BT.2020, PQ, 10-bit limited range. Metadata: P3-D65 mastering display 1000 cd/m2, MaxCLL 1000, MaxFALL 400.[CR][CR]- The TV must switch to HDR: look for its HDR badge.[CR]TOP ROW: bars on black (code 64), flashing. 32 to 60 are below black, 68 to 96 above. Note the first bar you can see.[CR]BOTTOM ROW: patches at 100, 203, 400, 600, 800, 1000, 1500, 2000, 4000 and 10000 cd/m2. Note the brightest patch that is still distinct from its neighbour: above it the TV clips or compresses the highlights."
+msgctxt "#30118"
+msgid "P05 - Cadence (1920x1080)"
 msgstr ""
 
 msgctxt "#30130"
@@ -314,4 +310,296 @@ msgstr ""
 
 msgctxt "#30195"
 msgid "TV model: %s"
+msgstr ""
+
+msgctxt "#30400"
+msgid "Checks that black and white pass through Kodi, the HDMI link and the TV unchanged, and gives a first setting for brightness and contrast."
+msgstr ""
+
+msgctxt "#30401"
+msgid "Top row, bars on black (code 16): 17, 18, 20, 24 and 32 flash, with 17 barely visible; 4 to 15 stay invisible.[CR]Bottom row, bars on white (code 235): 216 to 234 flash. Bars 236 to 254 may or may not show: both are acceptable."
+msgstr ""
+
+msgctxt "#30402"
+msgid "Brightness: lower it until bar 15 disappears, then raise it until bar 17 is just visible.[CR]Contrast: raise it until bars 230 to 234 start to merge into the white, then go back one or two steps."
+msgstr ""
+
+msgctxt "#30403"
+msgid "Which top bars flash at your normal brightness; whether bars 4 to 15 appear when you raise the TV brightness a lot for a moment (it shows whether below-black detail reaches the TV); which bottom bars flash."
+msgstr ""
+
+msgctxt "#30404"
+msgid "Look from straight in front, with the room as dark as when you watch films. Turn off the TV's ambient light sensor first, or the brightness changes by itself. If bars 4 to 15 never appear even at maximum brightness, the chain clips below black: common with full-range RGB output, not a TV fault."
+msgstr ""
+
+msgctxt "#30405"
+msgid "P01 levels: bar 17 barely visible = Brightness OK; bars up to 234 visible = Contrast OK. Back stops the pattern."
+msgstr ""
+
+msgctxt "#30410"
+msgid "Shows whether the picture is scaled anywhere between Kodi and the panel, and whether the TV crops the edges (overscan)."
+msgstr ""
+
+msgctxt "#30411"
+msgid "The five grids in the middle show crisp black and white lines. The outer border shows 4 white lines on every side."
+msgstr ""
+
+msgctxt "#30412"
+msgid "Picture size: choose the mode that shows every pixel (Fit to Screen, Just Scan or Original). Sharpness: lower it if the lines show halos or look harsh."
+msgstr ""
+
+msgctxt "#30413"
+msgid "Whether the grids are crisp, partly grey or all grey/moire, and how many border lines you see on the worst side. The HDMI mode is recorded automatically."
+msgstr ""
+
+msgctxt "#30414"
+msgid "Look closely, from about one metre. Grey or patterned grids mean scaling: the HDMI mode should be 3840x2160 at 23.976 Hz (see Phase 1 results)."
+msgstr ""
+
+msgctxt "#30415"
+msgid "P02 geometry 4K: crisp grids = no scaling; 4 border lines on every side = no overscan. Back stops the pattern."
+msgstr ""
+
+msgctxt "#30420"
+msgid "The same checks at 1920x1080. Kodi should switch the output to 1920x1080 at 23.976 Hz; the TV then upscales to its 4K panel."
+msgstr ""
+
+msgctxt "#30421"
+msgid "Grids clean but softer than in P02, because the TV upscales; 4 border lines on every side."
+msgstr ""
+
+msgctxt "#30422"
+msgid "The same settings as for P02: picture size and sharpness."
+msgstr ""
+
+msgctxt "#30423"
+msgid "Grids and border lines as for P02. The HDMI mode is recorded automatically and should be 1920x1080 at 23.976 Hz."
+msgstr ""
+
+msgctxt "#30424"
+msgid "Softer than P02 is normal. Moire, uneven line widths or missing border lines are not."
+msgstr ""
+
+msgctxt "#30425"
+msgid "P03 geometry 1080p: softer than P02 is normal (the TV upscales). Back stops the pattern."
+msgstr ""
+
+msgctxt "#30430"
+msgid "Checks that the TV switches to HDR10, shows where it clips or compresses the highlights, and gives a first look at black in HDR."
+msgstr ""
+
+msgctxt "#30431"
+msgid "The TV shows its HDR badge or switches to its HDR picture mode.[CR]Top row, bars on black (code 64): 68 and above flash; 32 to 60 stay invisible.[CR]Bottom row: the patches get brighter from left to right up to the TV's limit, then look alike."
+msgstr ""
+
+msgctxt "#30432"
+msgid "Nothing yet: Phase 1 only records how the TV behaves in HDR. If the TV does not switch to HDR, check the HDMI setting for 4K HDR below."
+msgstr ""
+
+msgctxt "#30433"
+msgid "Whether the TV switched to HDR; the first top bar you can see; the brightest bottom patch that is still distinct from the next one."
+msgstr ""
+
+msgctxt "#30434"
+msgid "A TV that peaks at a few hundred cd/m2 shows the brightest patches alike: that is expected. Detail near black in HDR is very faint: give your eyes a minute."
+msgstr ""
+
+msgctxt "#30435"
+msgid "P04 HDR10: HDR badge? First visible top bar? Brightest patch still distinct? Back stops the pattern."
+msgstr ""
+
+msgctxt "#30440"
+msgid "Checks that Kodi really outputs 23.976 Hz for film-rate video, and shows what the TV's motion processing does."
+msgstr ""
+
+msgctxt "#30441"
+msgid "The bar moves from left to right with an even rhythm, and the boxes light up one after the other, each for the same time."
+msgstr ""
+
+msgctxt "#30442"
+msgid "Motion interpolation (motion smoothing): off, or a film-friendly setting, is usual for films. When it is on, motion looks unnaturally smooth."
+msgstr ""
+
+msgctxt "#30443"
+msgid "Whether the motion is smooth, evenly stepped (normal for 24 frames per second) or jerky with an irregular long-short rhythm."
+msgstr ""
+
+msgctxt "#30444"
+msgid "24 frames per second always looks slightly stepped: the rhythm is what matters. An irregular long-short rhythm means 3:2 pulldown (output at 59.94 Hz): check Adjust display refresh rate and the whitelist."
+msgstr ""
+
+msgctxt "#30445"
+msgid "P05 cadence: even rhythm = 23.976 Hz output; irregular long-short rhythm = 3:2 pulldown. Back stops the pattern."
+msgstr ""
+
+msgctxt "#30450"
+msgid "What it is for"
+msgstr ""
+
+msgctxt "#30451"
+msgid "What you should see"
+msgstr ""
+
+msgctxt "#30452"
+msgid "What to adjust"
+msgstr ""
+
+msgctxt "#30453"
+msgid "On your TV (%s)"
+msgstr ""
+
+msgctxt "#30454"
+msgid "Write down"
+msgstr ""
+
+msgctxt "#30455"
+msgid "Watch out"
+msgstr ""
+
+msgctxt "#30460"
+msgid "Prepare the TV first"
+msgstr ""
+
+msgctxt "#30461"
+msgid "Prepare the TV: %s"
+msgstr ""
+
+msgctxt "#30462"
+msgid "Do this once before using the patterns: start from the TV's most accurate picture mode and turn off everything that changes the picture by itself."
+msgstr ""
+
+msgctxt "#30463"
+msgid "In Kodi: open Check Kodi settings in Kolibration and fix every CHECK item."
+msgstr ""
+
+msgctxt "#30470"
+msgid "Phase 1 results"
+msgstr ""
+
+msgctxt "#30471"
+msgid "No results yet: play a probe pattern and answer the questions when you stop it."
+msgstr ""
+
+msgctxt "#30472"
+msgid "Clear the results"
+msgstr ""
+
+msgctxt "#30473"
+msgid "Delete all the saved Phase 1 results?"
+msgstr ""
+
+msgctxt "#30474"
+msgid "Answers saved in Phase 1 results"
+msgstr ""
+
+msgctxt "#30475"
+msgid "not answered"
+msgstr ""
+
+msgctxt "#30476"
+msgid "HDMI output while playing: %s"
+msgstr ""
+
+msgctxt "#30477"
+msgid "Saved in: %s"
+msgstr ""
+
+msgctxt "#30478"
+msgid "Kodi settings:"
+msgstr ""
+
+msgctxt "#30479"
+msgid "not recorded"
+msgstr ""
+
+msgctxt "#30500"
+msgid "Top row: which bars flash at your normal brightness?"
+msgstr ""
+
+msgctxt "#30501"
+msgid "With the TV brightness raised a lot for a moment, do bars 4 to 15 appear?"
+msgstr ""
+
+msgctxt "#30502"
+msgid "Bottom row: which bars flash?"
+msgstr ""
+
+msgctxt "#30503"
+msgid "The grids in the middle look:"
+msgstr ""
+
+msgctxt "#30504"
+msgid "How many border lines do you see on the worst side?"
+msgstr ""
+
+msgctxt "#30505"
+msgid "Did the TV switch to HDR?"
+msgstr ""
+
+msgctxt "#30506"
+msgid "Top row: the first bar you can see"
+msgstr ""
+
+msgctxt "#30507"
+msgid "Bottom row: the brightest patch still distinct from the next one (cd/m2)"
+msgstr ""
+
+msgctxt "#30508"
+msgid "The motion of the bar and the boxes is:"
+msgstr ""
+
+msgctxt "#30520"
+msgid "Yes, all of them"
+msgstr ""
+
+msgctxt "#30521"
+msgid "Some of them"
+msgstr ""
+
+msgctxt "#30522"
+msgid "No, never"
+msgstr ""
+
+msgctxt "#30523"
+msgid "I did not try"
+msgstr ""
+
+msgctxt "#30524"
+msgid "All crisp"
+msgstr ""
+
+msgctxt "#30525"
+msgid "Some grey or with moire"
+msgstr ""
+
+msgctxt "#30526"
+msgid "All grey or with moire"
+msgstr ""
+
+msgctxt "#30527"
+msgid "Yes"
+msgstr ""
+
+msgctxt "#30528"
+msgid "No"
+msgstr ""
+
+msgctxt "#30529"
+msgid "Not sure"
+msgstr ""
+
+msgctxt "#30530"
+msgid "None of them"
+msgstr ""
+
+msgctxt "#30531"
+msgid "Smooth (motion interpolation)"
+msgstr ""
+
+msgctxt "#30532"
+msgid "Evenly stepped"
+msgstr ""
+
+msgctxt "#30533"
+msgid "Jerky, irregular rhythm"
 msgstr ""

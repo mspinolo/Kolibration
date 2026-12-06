@@ -30,7 +30,7 @@ def main():
             assert "%s/%s" % (ADDON_ID, need) in names, "missing from the zip: " + need
         assert not [n for n in names if n.endswith((".mp4", ".mkv"))], "pattern videos are never inside the add-on zip"
         lib = {os.path.basename(n)[:-3] for n in names if "/resources/lib/" in n and n.endswith(".py")}
-        need_lib = {"catalog", "guard", "hdmi", "kodi_check", "packs", "plugin", "service_main"}
+        need_lib = {"catalog", "guard", "hdmi", "kodi_check", "packs", "plugin", "results", "service_main", "texts"}
         assert need_lib <= lib, "library modules missing from the zip: %s" % sorted(need_lib - lib)
         tmp = tempfile.mkdtemp()
         z.extractall(tmp)

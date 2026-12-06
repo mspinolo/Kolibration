@@ -36,6 +36,14 @@
         </setting>
       </group>
     </category>
+    <category id="phase1" label="30030">
+      <group id="1">
+        <setting id="ask_questions" type="boolean" label="30031">
+          <level>0</level><default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
     <category id="tv" label="30010">
       <group id="1">
         <setting id="tv_profile" type="integer" label="30011">

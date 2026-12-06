@@ -24,7 +24,7 @@ def test_accepted_download_then_plays():
     for name in s.NAMES:
         with open(os.path.join(s.pack_dir(), name), "rb") as fh:
             assert fh.read() == s.FILES[name]
-    assert (("info", s.L("download_ok", 4))) in s.LOG["notes"]
+    assert (("info", s.L("download_ok", 5))) in s.LOG["notes"]
     assert s.LOG["played"] and s.LOG["builtin"] == []
 
 
@@ -32,8 +32,8 @@ def test_progress_dialog():
     s.run("?action=download", handle=-1)
     ups = [p for p in s.LOG["progress"] if p[0] == "update"]
     assert s.LOG["progress"][0] == ("create", s.L("downloading")) and s.LOG["progress"][-1] == ("close",)
-    assert [u[1] for u in ups] == [0, 25, 50, 75]
-    assert ups[0][2] == s.L("download_file", 1, 4, s.NAMES[0])
+    assert [u[1] for u in ups] == [0, 20, 40, 60, 80]
+    assert ups[0][2] == s.L("download_file", 1, 5, s.NAMES[0])
 
 
 def test_cancel_keeps_the_folder_incomplete():
@@ -129,4 +129,4 @@ def test_cancelled_update_leaves_no_stale_sums():
     assert s.errors() == [s.L("err_cancelled")]
     assert "SHA256SUMS" not in listdir(), "old SHA256SUMS removed as soon as the update starts"
     from resources.lib import packs
-    assert packs.status(s.pack_dir(), s.NAMES) == (0, 4)
+    assert packs.status(s.pack_dir(), s.NAMES) == (0, 5)

@@ -32,12 +32,12 @@ def test_parse_sums_refuses(bad):
 
 def test_status_counts(tmp_path):
     folder = str(tmp_path / "p")
-    assert packs.status(folder, s.NAMES) == (0, 4)
+    assert packs.status(folder, s.NAMES) == (0, 5)
     s.install_pack(folder, corrupt=("P01_sdr_levels_2160p.mp4",))
-    assert packs.status(folder, s.NAMES) == (3, 4)
+    assert packs.status(folder, s.NAMES) == (4, 5)
     with open(os.path.join(folder, "SHA256SUMS"), "w") as fh:
         fh.write("broken")
-    assert packs.status(folder, s.NAMES) == (0, 4)
+    assert packs.status(folder, s.NAMES) == (0, 5)
 
 
 def test_check_file_kinds(tmp_path):
@@ -155,7 +155,9 @@ def test_hdmi_read_skips_unreadable(tmp_path):
 
 
 def test_catalog():
-    assert [p["id"] for p in catalog.probe()["patterns"]] == ["P01", "P02", "P03", "P04"]
+    assert [p["id"] for p in catalog.probe()["patterns"]] == ["P01", "P02", "P03", "P04", "P05"]
+    assert catalog.pattern_by_file("P05_cadence_1080p.mp4")["id"] == "P05" and catalog.pattern_by_file("x") is None
+    assert set(catalog.tv_prep()) <= {e["id"] for e in catalog.tv_profiles()[0]["settings"]}
     assert catalog.pattern("P03")["width"] == 1920 and catalog.pattern("nope") is None
     assert set(kodi_check.SETTINGS) <= set(catalog.kodi_setting_locations()), "every checked setting has a location"
     assert catalog.tv_profile(99)["id"] == "generic" and catalog.tv_profile(-1)["id"] == "generic"

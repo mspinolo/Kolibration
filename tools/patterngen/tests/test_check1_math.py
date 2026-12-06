@@ -135,3 +135,20 @@ def test_hdr10_levels_values_recomputed_with_colour():
         (round(0.150 / 0.00002), round(0.060 / 0.00002)),
         (round(0.3127 / 0.00002), round(0.3290 / 0.00002)),
     )
+
+
+def test_cadence_pattern():
+    from kolibration_patterngen.patterns import CADENCE_BAR_STEP, CADENCE_BOXES, CADENCE_STEPS, probe_cadence
+    p = probe_cadence()
+    assert p.fmt.fps == Fraction(24000, 1001) and (p.fmt.width, p.fmt.height) == (1920, 1080)
+    assert p.schedule == [i % CADENCE_STEPS for i in range(FRAMES)]
+    assert CADENCE_STEPS % CADENCE_BOXES == 0, "every box is lit equally often"
+    for k, st in enumerate(p.states):
+        regions = {r.name: r for r in st.regions}
+        assert regions["bar"].x0 == k * CADENCE_BAR_STEP and regions["bar"].luma == 235
+        assert regions["box-lit"].x0 == (k % CADENCE_BOXES) * 160 and regions["box-lit"].luma == 235
+        # exactly one box at white, the others at the grey label level
+        row = st.y[800, :]
+        assert sum(1 for b in range(CADENCE_BOXES) if row[b * 160 + 64] == 235) == 1
+    # consecutive frames really differ (the motion is in the file, one step per frame)
+    assert all(p.states[i].regions[0].x0 != p.states[i + 1].regions[0].x0 for i in range(CADENCE_STEPS - 1))

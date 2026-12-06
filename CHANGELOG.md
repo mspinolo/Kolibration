@@ -3,6 +3,23 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.2.0] - 2026-12-06
+### Added
+- P05 cadence pattern (1920x1080, 23.976 fps): a bar moving one step per frame and a 12-box ticker. An
+  irregular long-short rhythm shows 3:2 pulldown, i.e. Kodi did not switch the output to 23.976 Hz.
+- *Prepare the TV first*: a checklist (picture mode, ambient light sensor, dynamic contrast, motion
+  interpolation, HDMI settings, picture size) with the menu paths of the chosen TV.
+- *Phase 1 results*: when a probe pattern stops, a few quick questions (setting *Ask what you saw when a
+  pattern stops*). The answers are saved with the real HDMI mode recorded while the pattern played (Intel
+  GPUs) and the Kodi settings check, in `results.json` and as readable text in `results.txt` in the add-on's
+  data folder. Context menu: *Clear the results*.
+- A one-line hint when a pattern starts.
+### Changed
+- Instructions rewritten with the same structure for every pattern: what it is for, what you should see,
+  what to adjust, where on your TV, what to write down, common mistakes.
+- TV profiles list one entry per setting (brightness, contrast, sharpness, ...), so each pattern shows only
+  the settings it needs.
+
 ## [0.1.2] - 2026-12-06
 ### Fixed
 - The service declaration in `addon.xml` had a `start="login"` attribute that the Kodi Omega add-on schema does

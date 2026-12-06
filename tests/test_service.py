@@ -26,8 +26,9 @@ def test_loops_before_the_end():
     g = guard.Guard()
     target = (PATH, T0)
     assert g.step(T0 + 2, target, PATH, True, 5.0, 10.01) == []
-    assert g.step(T0 + 7, target, PATH, True, 10.01 - guard.LOOP_MARGIN + 0.01, 10.01) == [guard.SEEK_START]
-    assert g.step(T0 + 7, target, PATH, True, 0.0, 0.0) == [], "unknown length: no seek"
+    assert g.step(T0 + 4, target, PATH, True, 10.01 - guard.LOOP_MARGIN + 0.01, 10.01) == [guard.SEEK_START]
+    assert g.step(T0 + 7, target, PATH, True, 0.0, 0.0) == [guard.CAPTURE], "unknown length: no seek"
+    assert g.step(T0 + 8, target, PATH, True, 9.9, 10.01) == [guard.SEEK_START], "HDMI mode captured only once"
 
 
 def test_leaving_full_screen_stops_after_the_grace_period():
@@ -35,7 +36,7 @@ def test_leaving_full_screen_stops_after_the_grace_period():
     target = (PATH, T0)
     assert g.step(T0 + 5.0, target, PATH, False, 3.0, 10.0) == []
     assert g.step(T0 + 5.5, target, PATH, False, 3.5, 10.0) == []
-    assert g.step(T0 + 6.0, target, PATH, False, 4.0, 10.0) == [guard.STOP, guard.CLEAR]
+    assert g.step(T0 + 6.0, target, PATH, False, 4.0, 10.0) == [guard.STOP, guard.CLEAR, guard.ASK]
 
 
 def test_brief_dialog_over_the_video_does_not_stop_it():

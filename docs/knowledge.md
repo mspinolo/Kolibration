@@ -29,6 +29,12 @@ assumption that needs real Kodi or real hardware.
   `resources/lib/guard.py`) seeks back to 0 just before the end and stops playback about 1 s after the
   full-screen video is left (`VideoPlayer.IsFullscreen | Window.IsActive(fullscreenvideo)`). To confirm in the
   field: no visible glitch at the loop point, OSD and info dialogs do not stop the pattern, Back stops it.
+- **[unverified in real Kodi]** 0.2.0: the guard also emits CAPTURE (3 s of full-screen playback: the
+  service reads i915 debugfs once) and ASK (the pattern was watched and then stopped, by Stop, by Back or at
+  an error; not when another video takes over or playback never started). The service then asks the
+  pattern's questions with `Dialog().select/multiselect` and saves `results.json` / `results.txt` in the
+  add-on data folder (`/storage/.kodi/userdata/addon_data/plugin.video.kolibration/` on LibreELEC, reachable
+  over the LibreELEC SMB share *Userdata*).
 - **[unverified]** Whether 0.1.0's `RepeatOne` persists across Kodi restarts (Kodi stores playlist repeat
   states). If a normal video restarts at its end, set repeat off in the player OSD.
 - **[source]** Kodi trademark policy: no "Kodi" in the name of add-ons or add-on repositories not hosted in
@@ -75,7 +81,10 @@ assumption that needs real Kodi or real hardware.
   `SHA256SUMS` kept during an update (this one survived at first and led to
   `test_cancelled_update_leaves_no_stale_sums`). On 0.1.1, eleven mutants, all caught, including: the plugin
   not handing the pattern to the service, the guard never stopping or never looping, the service ignoring
-  STOP, the guard touching the user's own videos, and the plugin calling Kodi's repeat again.
+  STOP, the guard touching the user's own videos, and the plugin calling Kodi's repeat again. On 0.2.0,
+  seventeen mutants, all caught, adding: questions after another video, no questions after Stop, HDMI mode
+  never captured, questions asked when disabled, instructions without the TV section, a cancelled answer
+  recorded as an answer, results growing without limit.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
 - `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only. Its **schema

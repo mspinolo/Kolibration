@@ -24,6 +24,10 @@ def clean_state():
     for k in s.LOG:
         s.LOG[k].clear()
     s.YESNO["value"] = True
+    del s.ANSWERS[:]
+    for name in ("results.json", "results.txt"):
+        if os.path.exists(os.path.join(s.PROFILE, name)):
+            os.remove(os.path.join(s.PROFILE, name))
     s.PROGRESS.update(cancel_after=None, updates=0)
     s.PLAYER.update({"start_after": 1, "checks": 0, "playing": False, "file": None, "time": 0.0, "total": 0.0,
                      "stops": 0, "seeks": [], "raise": False})

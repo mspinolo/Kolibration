@@ -47,6 +47,10 @@ over SSH) and the observations below.
 | P02 SDR geometry 2160p | | Gratings crisp or grey/moiré? Border lines visible per side (0–4)? Overscan outlines visible? | |
 | P03 SDR geometry 1080p | | Output switched to 1080p 23.976? Gratings crisp? Border lines per side? | |
 | P04 HDR10 levels 2160p | | HDR badge on the TV? Top: first visible bar? Bottom: highest patch still distinct from its neighbour? | |
+| P05 Cadence 1080p | | Even rhythm, smooth (interpolation) or irregular long-short rhythm (3:2 pulldown)? | |
+
+From 0.2.0 the add-on asks these questions itself when a pattern stops and records the HDMI mode: paste
+the content of *Phase 1 results* (or `results.txt` from the add-on data folder) here.
 
 ### Conclusions
 

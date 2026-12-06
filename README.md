@@ -29,10 +29,14 @@ it to a folder holding a pattern pack with its `SHA256SUMS` file.
 **Alternative: a single zip** from the [Releases](https://github.com/mspinolo/Kolibration/releases) page with
 *Install from zip file*. Updates are then manual.
 
-## Using it (version 0.1)
+## Using it (version 0.2)
 
-- **Phase 1 probe patterns**: four clips (SDR levels, SDR geometry at 2160p and 1080p, HDR10 levels).
-  Each shows its instructions, then plays in a loop. The context menu offers *Play without instructions*.
+- **Prepare the TV first**: a checklist with the menu paths of your TV model.
+- **Phase 1 probe patterns**: five clips (SDR levels, SDR geometry at 2160p and 1080p, HDR10 levels,
+  cadence). Each shows its instructions (what it is for, what you should see, what to adjust and where on
+  your TV, what to write down, common mistakes), then plays in a loop; Back stops it.
+- **Phase 1 results**: when a pattern stops, a few quick questions; the answers are saved with the real HDMI
+  mode and the Kodi settings, ready to be passed on.
 - **Check Kodi settings**: refresh-rate switching, whitelist, pulldown, limited colour range, dithering;
   each item says where the setting is in Kodi and which settings level shows it.
 - **Where to find the TV settings**: menu paths for the chosen TV model (*Settings > TV model*).

@@ -5,11 +5,14 @@ import support as s
 def test_root_menu():
     s.run("")
     items = s.LOG["items"]
-    assert [i["label"] for i in items] == [s.L("root_probe"), s.L("root_check"), s.L("root_tv"),
-                                           s.L("root_download"), s.L("root_support")]
-    assert [i["folder"] for i in items] == [True, False, False, False, False], "only the pattern list is a folder"
+    assert [i["label"] for i in items] == [s.L("prep_item"), s.L("root_probe"), s.L("root_check"), s.L("root_tv"),
+                                           s.L("results"), s.L("root_download"), s.L("root_support")]
+    assert [i["folder"] for i in items] == [False, True, False, False, False, False, False], \
+        "only the pattern list is a folder"
     assert [i["url"] for i in items] == [s.BASE + "?action=" + a for a in
-                                         ("probe", "check_kodi", "tv_settings", "download", "support")]
+                                         ("prep", "probe", "check_kodi", "tv_settings", "results", "download",
+                                          "support")]
+    assert items[4]["ctx"] == [(s.L("results_clear"), "RunPlugin(%s?action=clear_results)" % s.BASE)]
     assert all(i["art"]["icon"].endswith("icon.png") for i in items)
     assert s.LOG["end"] == [True]
 
@@ -17,11 +20,12 @@ def test_root_menu():
 def test_probe_list():
     s.run("?action=probe")
     items = s.LOG["items"]
-    assert len(items) == 4
-    assert [i["label"][:3] for i in items] == ["P01", "P02", "P03", "P04"]
+    assert len(items) == 5
+    assert [i["label"][:3] for i in items] == ["P01", "P02", "P03", "P04", "P05"]
     assert all(not i["folder"] for i in items), "patterns are actions, not folders"
-    assert [i["url"] for i in items] == [s.BASE + "?action=pattern&id=P0%d" % n for n in range(1, 5)]
-    assert all(i["plot"] and len(i["plot"]) > 100 for i in items), "instructions shown as plot"
+    assert [i["url"] for i in items] == [s.BASE + "?action=pattern&id=P0%d" % n for n in range(1, 6)]
+    assert all(i["plot"] and len(i["plot"]) > 100 and "[CR][CR]" in i["plot"] for i in items), \
+        "purpose and expected result shown as plot"
     for i, item in enumerate(items, 1):
         labels = [c[0] for c in item["ctx"]]
         assert labels == [s.L("play_no_instr"), s.L("show_instr")]
@@ -59,4 +63,4 @@ def test_unknown_action_and_pattern_are_logged():
 def test_missing_handle_is_tolerated():
     from resources.lib import plugin
     plugin.run([s.BASE])
-    assert len(s.LOG["items"]) == 5
+    assert len(s.LOG["items"]) == 7

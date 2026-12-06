@@ -88,7 +88,7 @@ def test_support_info_without_hdmi_data():
     assert heading == s.L("support_title")
     assert "Kolibration 9.9.9" in body and "Kodi 21.2 (test)" in body
     assert s.L("hdmi", s.L("hdmi_na")) in body
-    assert s.L("pack_status", s.L("files_verified", 0, 4)) in body
+    assert s.L("pack_status", s.L("files_verified", 0, 5)) in body
     assert s.L("source", s.L("src_download")) in body
     assert any("support info" in m for _, m in s.LOG["klog"]), "also written to the Kodi log"
 
@@ -104,4 +104,4 @@ def test_support_info_with_hdmi_data_and_pack(tmp_path):
     s.run("?action=support", handle=-1)
     body = text()[1]
     assert s.L("hdmi", "1920x1080 @ 60.000 Hz, 12 bit per channel, no dithering, port clock 222.750 MHz") in body
-    assert s.L("pack_status", s.L("files_verified", 3, 4)) in body
+    assert s.L("pack_status", s.L("files_verified", 4, 5)) in body

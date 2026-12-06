@@ -86,7 +86,9 @@ def check2_decode(p: Pattern, video: Path, reference: Path, work: Path) -> dict:
     states = []
     for i in range(n_states):
         states.append({k: ref[f"{k}{i}"] for k in ("y", "cb", "cr", "ty", "tc")})
-    regions = p.states[0].regions
+    # Region names are stable across states; positions may differ (moving patterns), so each frame is
+    # measured with the regions of its own state.
+    region_names = sorted({r.name for st in p.states for r in st.regions})
 
     annexb = _extract_annexb(video, f.codec, work)
     # HEVC: the encoder writes an MD5 of every reconstructed picture; with no
@@ -104,7 +106,7 @@ def check2_decode(p: Pattern, video: Path, reference: Path, work: Path) -> dict:
         "level_max_abs_error": 0,
         "geometry_max_abs_error": 0,
         "violations": 0,
-        "per_region_max_abs_error": {r.name: 0 for r in regions},
+        "per_region_max_abs_error": {name: 0 for name in region_names},
         "picture_hashes_in_stream": len(md5s) if md5s is not None else None,
         "picture_hash_mismatches": 0 if md5s is not None else None,
     }
@@ -146,7 +148,7 @@ def check2_decode(p: Pattern, video: Path, reference: Path, work: Path) -> dict:
             measured = tol >= 0
             result["violations"] += int(np.count_nonzero(measured & (err > tol)))
         yerr = np.abs(planes["y"].astype(np.int32) - st["y"].astype(np.int32))
-        for r in regions:
+        for r in p.states[schedule[frame_idx]].regions:
             x0, y0, x1, y1 = r.interior()
             e = int(yerr[y0:y1, x0:x1].max())
             name = r.name

@@ -1,37 +1,174 @@
 {
-  "_comment": "TV menu paths, English menu labels. 'verified' becomes true only after checking them on the real TV.",
-  "profiles": [
+ "_comment": "TV menu paths, English menu labels, one entry per setting id. 'verified' becomes true only after checking them on the real TV. PREP lists the ids of the preparation checklist.",
+ "prep": [
+  "picture_mode",
+  "eco_sensor",
+  "dynamic_contrast",
+  "motion",
+  "input_signal_plus",
+  "hdmi_black_level",
+  "picture_size"
+ ],
+ "profiles": [
+  {
+   "id": "samsung_frame_2019",
+   "name": "Samsung The Frame 2019 (LS03R)",
+   "verified": false,
+   "settings": [
     {
-      "id": "samsung_frame_2019",
-      "name": "Samsung The Frame 2019 (LS03R)",
-      "verified": false,
-      "settings": [
-        {"name": "Picture Mode (start from Movie)", "path": "Settings > Picture > Picture Mode"},
-        {"name": "Input Signal Plus (HDMI UHD Color), needed for 4K HDR", "path": "Settings > General > External Device Manager > Input Signal Plus > select the HDMI port"},
-        {"name": "HDMI Black Level (only with an RGB 4:4:4 input)", "path": "Settings > General > External Device Manager > HDMI Black Level"},
-        {"name": "Brightness, Contrast, Sharpness, Colour, Tint (G/R)", "path": "Settings > Picture > Expert Settings"},
-        {"name": "Colour Tone (start from Warm 2), Gamma, RGB Only Mode", "path": "Settings > Picture > Expert Settings"},
-        {"name": "Dynamic Contrast (turn off for calibration)", "path": "Settings > Picture > Expert Settings"},
-        {"name": "Picture Size, Fit to Screen", "path": "Settings > Picture > Picture Size Settings"}
-      ]
+     "id": "picture_mode",
+     "name": "Picture Mode: Movie",
+     "path": "Settings > Picture > Picture Mode"
     },
     {
-      "id": "lg_g6_2026",
-      "name": "LG OLED evo G6 2026 (OLED48G66LS)",
-      "verified": false,
-      "settings": []
+     "id": "eco_sensor",
+     "name": "Ambient Light Detection and the other Eco Solution options: off",
+     "path": "Settings > General > Eco Solution"
     },
     {
-      "id": "generic",
-      "name": "Other TV",
-      "verified": false,
-      "settings": [
-        {"name": "Picture mode: start from Movie, Cinema or Filmmaker Mode", "path": "Picture settings"},
-        {"name": "HDMI enhanced format / UHD colour on the port in use, needed for 4K HDR", "path": "General or External device settings"},
-        {"name": "HDMI black level / RGB range: must match the player", "path": "Picture or External device settings"},
-        {"name": "Dynamic contrast, noise reduction, AI picture: turn off for calibration", "path": "Picture settings > Expert or Advanced"},
-        {"name": "Picture size: Just Scan / Fit to Screen / Original", "path": "Picture settings > Picture size or Aspect ratio"}
-      ]
+     "id": "dynamic_contrast",
+     "name": "Contrast Enhancer (dynamic contrast): off",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "motion",
+     "name": "Auto Motion Plus (motion interpolation)",
+     "path": "Settings > Picture > Expert Settings > Auto Motion Plus Settings"
+    },
+    {
+     "id": "input_signal_plus",
+     "name": "Input Signal Plus (HDMI UHD Color): on for the HDMI port of the player, needed for 4K HDR",
+     "path": "Settings > General > External Device Manager > Input Signal Plus"
+    },
+    {
+     "id": "hdmi_black_level",
+     "name": "HDMI Black Level: must match the player's output range (only with an RGB 4:4:4 input)",
+     "path": "Settings > General > External Device Manager > HDMI Black Level"
+    },
+    {
+     "id": "picture_size",
+     "name": "Picture Size 16:9 Standard, Fit to Screen: on",
+     "path": "Settings > Picture > Picture Size Settings"
+    },
+    {
+     "id": "brightness",
+     "name": "Brightness",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "contrast",
+     "name": "Contrast",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "sharpness",
+     "name": "Sharpness",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "colour_tint",
+     "name": "Colour and Tint (G/R)",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "colour_tone",
+     "name": "Colour Tone: Warm 2",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "gamma",
+     "name": "Gamma",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "rgb_only",
+     "name": "RGB Only Mode",
+     "path": "Settings > Picture > Expert Settings"
     }
-  ]
+   ]
+  },
+  {
+   "id": "lg_g6_2026",
+   "name": "LG OLED evo G6 2026 (OLED48G66LS)",
+   "verified": false,
+   "settings": []
+  },
+  {
+   "id": "generic",
+   "name": "Other TV",
+   "verified": false,
+   "settings": [
+    {
+     "id": "picture_mode",
+     "name": "Picture mode: Movie, Cinema or Filmmaker Mode",
+     "path": "Picture settings"
+    },
+    {
+     "id": "eco_sensor",
+     "name": "Ambient light sensor and energy saving: off",
+     "path": "General or Eco settings"
+    },
+    {
+     "id": "dynamic_contrast",
+     "name": "Dynamic contrast, noise reduction, AI picture: off",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "motion",
+     "name": "Motion interpolation (motion smoothing)",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "input_signal_plus",
+     "name": "HDMI enhanced format / UHD colour on the port in use, needed for 4K HDR",
+     "path": "General or External device settings"
+    },
+    {
+     "id": "hdmi_black_level",
+     "name": "HDMI black level / RGB range: must match the player",
+     "path": "Picture or External device settings"
+    },
+    {
+     "id": "picture_size",
+     "name": "Picture size: Just Scan, Fit to Screen or Original",
+     "path": "Picture settings > Picture size or Aspect ratio"
+    },
+    {
+     "id": "brightness",
+     "name": "Brightness (black level)",
+     "path": "Picture settings"
+    },
+    {
+     "id": "contrast",
+     "name": "Contrast (white level)",
+     "path": "Picture settings"
+    },
+    {
+     "id": "sharpness",
+     "name": "Sharpness",
+     "path": "Picture settings"
+    },
+    {
+     "id": "colour_tint",
+     "name": "Colour and Tint",
+     "path": "Picture settings"
+    },
+    {
+     "id": "colour_tone",
+     "name": "Colour temperature: Warm",
+     "path": "Picture settings"
+    },
+    {
+     "id": "gamma",
+     "name": "Gamma",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "rgb_only",
+     "name": "Blue only / RGB only mode, if present",
+     "path": "Picture settings > Expert or Advanced"
+    }
+   ]
+  }
+ ]
 }

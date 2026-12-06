@@ -61,34 +61,60 @@ def test_strings_po_is_well_formed():
     assert all(PO.values()), "no empty English text"
 
 
+TEXTS = open(os.path.join(RES, "lib", "texts.py"), encoding="utf-8").read()
+SERVICE = open(os.path.join(RES, "lib", "service_main.py"), encoding="utf-8").read()
+STR_IDS = dict(re.findall(r'"([a-z0-9_]+)": (30\d{3})', TEXTS[TEXTS.index("STR = {"):TEXTS.index("STATUS_KEY")]))
+ALL_CODE = code + TEXTS + SERVICE
+
+
 def test_ui_strings_exist():
-    used = {int(i) for i in re.findall(r'"[a-z0-9_]+": (30\d{3})', code[code.index("STR = {"):code.index("STATUS_KEY")])}
-    used |= {p["title"] for p in probe["patterns"]} | {p["instructions"] for p in probe["patterns"]}
-    assert used and used <= set(PO), "every string id used exists (missing: %s)" % sorted(used - set(PO))
-    keys = set(re.findall(r'"([a-z0-9_]+)": 30\d{3}', code))
-    called = set(re.findall(r'\bL\("([a-z0-9_]+)"', code))
+    used = {int(i) for i in STR_IDS.values()}
+    for p in probe["patterns"]:
+        used |= {p["title"]} | {p["text"] + k for k in range(6)}
+        for q in p["questions"]:
+            used |= {q["text"]} | {o["label"] for o in q["options"] if "label" in o}
+            assert q["type"] in ("select", "multi") and q["options"]
+            assert all(("label" in o) != ("value" in o) for o in q["options"])
+    assert used <= set(PO), "every string id used exists (missing: %s)" % sorted(used - set(PO))
+    called = set(re.findall(r'\bL\("([a-z0-9_]+)"', ALL_CODE))
     prefixes = {k for k in called if k.endswith("_")}  # keys built at run time, e.g. L("mode_" + name)
-    assert (called - prefixes) <= keys, "L() keys are declared in STR (missing: %s)" % sorted(called - prefixes - keys)
+    assert (called - prefixes) <= set(STR_IDS), "L() keys are declared in STR (missing: %s)" % sorted(
+        called - prefixes - set(STR_IDS))
     assert prefixes == {"mode_"}
     from resources.lib import kodi_check
     for mode in set(kodi_check.REFRESH_MODES.values()) - {"off"}:
-        assert "mode_" + mode in keys, "refresh mode %s has a label" % mode
+        assert "mode_" + mode in STR_IDS, "refresh mode %s has a label" % mode
 
 
 def test_no_hard_coded_ui_text():
-    assert not re.search(r'notify\("', code), "notifications use L()"
-    assert not re.search(r'textviewer\("', code), "dialog headings use L()"
-    assert not re.search(r'add_item\("', code), "list labels use L()"
+    for name, text in (("plugin.py", code), ("service_main.py", SERVICE), ("texts.py", TEXTS)):
+        assert not re.search(r'notify\("', text), name + ": notifications use L()"
+        assert not re.search(r'textviewer\("', text), name + ": dialog headings use L()"
+        assert not re.search(r'add_item\("', text), name + ": list labels use L()"
+        for literal in re.findall(r'(?:select|multiselect|yesno|notification)\("([^"]*)"', text):
+            words = re.sub(r"%[sd]", "", literal).replace("Kolibration", "")
+            assert not re.search(r"[A-Za-z]", words), "%s: dialog text %r must come from strings.po" % (name, literal)
 
 
 def test_placeholders_match_the_calls():
     """L(key, args...) must pass as many arguments as the English text has %s / %d."""
-    str_ids = dict(re.findall(r'"([a-z0-9_]+)": (30\d{3})', code))
-    for key, nargs in re.findall(r'\bL\("([a-z0-9_]+)"((?:,[^()]*?(?:\([^()]*\))?[^()]*?)*)\)', code):
-        text = PO[int(str_ids[key])]
+    for key, nargs in re.findall(r'\bL\("([a-z0-9_]+)"((?:,[^()]*?(?:\([^()]*(?:\([^()]*\))?[^()]*\))?[^()]*?)*)\)',
+                                 ALL_CODE):
+        if key.endswith("_"):
+            continue
+        text = PO[int(STR_IDS[key])]
         expected = len(re.findall(r"%[sd]", text))
         given = 0 if not nargs.strip() else len([a for a in re.split(r",(?![^(]*\))", nargs) if a.strip()])
         assert given == expected, "L(%r) passes %d argument(s), the text has %d" % (key, given, expected)
+
+
+def test_pattern_texts_are_complete():
+    """Every pattern has its six texts, and its hint is short enough for a notification."""
+    for p in probe["patterns"]:
+        texts = [PO[p["text"] + k] for k in range(6)]
+        assert all(len(t) > 20 for t in texts), p["id"]
+        assert len(texts[5]) <= 120, "%s: the hint must fit a notification" % p["id"]
+        assert p["tv"], "%s names the TV settings it needs" % p["id"]
 
 
 def test_settings_labels_exist():
