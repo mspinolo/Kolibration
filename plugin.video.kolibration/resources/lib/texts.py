@@ -15,6 +15,8 @@ STR = {
     "playback_failed": 30143, "files_verified": 30144, "pattern_folder": 30145,
     "check_title": 30150, "st_ok": 30151, "st_check": 30152, "st_info": 30153, "st_unknown": 30154,
     "where": 30155, "off": 30156,
+    "root_images": 30107, "slideshow": 30108, "show_no_instr": 30109, "slideshow_hint": 30146,
+    "image_pack_status": 30196, "h_kodi": 30456,
     "refresh_off": 30160, "refresh_ok": 30161, "whitelist_missing": 30162, "whitelist_4096": 30163,
     "whitelist_ok": 30164, "mode_always": 30165, "mode_on_start_stop": 30166, "mode_on_start": 30167,
     "whitelist_empty": 30168, "pulldown_on": 30170, "double_on": 30172, "limited_off": 30173, "limited_on": 30174,
@@ -58,10 +60,21 @@ class Texts(object):
             lines.append(self.L("tv_unverified"))
         return lines
 
-    def instructions(self, pattern, profile):
+    def kodi_lines(self, setting_ids, locations):
+        out = []
+        for sid in setting_ids:
+            loc = locations.get(sid)
+            if loc:
+                out += ["- %s" % loc["name"], "    " + self.L("where", loc["path"], loc["level"])]
+        return out
+
+    def instructions(self, pattern, profile, kodi_locations=None):
         out = []
         for key, offset in (("h_purpose", PURPOSE), ("h_expect", EXPECT), ("h_adjust", ADJUST)):
             out += ["[B]%s[/B]" % self.L(key), self.pattern_text(pattern, offset), ""]
+        kodi = self.kodi_lines(pattern.get("kodi", []), kodi_locations or {})
+        if kodi:
+            out += ["[B]%s[/B]" % self.L("h_kodi")] + kodi + [""]
         out += ["[B]%s[/B]" % self.L("h_tv", profile["name"])] + self.tv_lines(profile, pattern.get("tv", [])) + [""]
         for key, offset in (("h_record", RECORD), ("h_mistakes", MISTAKES)):
             out += ["[B]%s[/B]" % self.L(key), self.pattern_text(pattern, offset), ""]

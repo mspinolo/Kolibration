@@ -262,4 +262,9 @@ def probe_set() -> list[Pattern]:
     ]
 
 
-SETS = {"probe": probe_set}
+def _image_set():
+    from .images import image_set
+    return image_set()
+
+
+SETS = {"probe": probe_set, "images": _image_set}

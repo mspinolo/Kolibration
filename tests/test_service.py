@@ -56,8 +56,11 @@ def test_other_video_or_stop_clears():
 
 
 def test_property_round_trip_and_garbage():
-    assert guard.decode(guard.encode(PATH, T0)) == (PATH, T0)
-    for bad in ("", "x", "{}", '{"path": "a"}', '{"path": "a", "since": "never"}', "[1, 2]", "null"):
+    assert guard.decode(guard.encode(PATH, T0)) == (PATH, T0, guard.VIDEO)
+    assert guard.decode(guard.encode(PATH, T0, guard.IMAGE)) == (PATH, T0, guard.IMAGE)
+    assert guard.decode('{"path": "a", "since": 1}') == ("a", 1.0, guard.VIDEO), "0.2.0 properties still work"
+    for bad in ("", "x", "{}", '{"path": "a"}', '{"path": "a", "since": "never"}', "[1, 2]", "null",
+                '{"path": "a", "since": 1, "kind": "audio"}'):
         assert guard.decode(bad) is None
 
 

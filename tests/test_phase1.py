@@ -3,7 +3,7 @@ import json
 import os
 
 import support as s
-from resources.lib import guard, hdmi, results, service_main
+from resources.lib import guard, results, service_main
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 P01 = "/storage/.kodi/userdata/addon_data/plugin.video.kolibration/packs/probe/P01_sdr_levels_2160p.mp4"
@@ -74,13 +74,6 @@ def test_hint_when_the_pattern_starts():
 # -- results: the service asks when a watched pattern stops -------------------------------------------------------------
 
 
-def use_beelink_debugfs(tmp_path):
-    d = tmp_path / "0"
-    d.mkdir()
-    d.joinpath("i915_display_info").write_text(open(os.path.join(DATA, "i915_beelink_1080p60.txt")).read())
-    hdmi.PATTERN = str(tmp_path / "*" / "i915_display_info")
-
-
 def watch(stop_at_tick, how="stop", total_ticks=None, path=P01):
     """The pattern plays full screen from tick 1; at `stop_at_tick` the user stops it ('stop'), leaves it with
     Back ('back') or starts another video ('other')."""
@@ -115,7 +108,7 @@ def saved():
 
 
 def test_answers_and_hdmi_mode_are_saved(tmp_path):
-    use_beelink_debugfs(tmp_path)
+    s.use_beelink_debugfs(tmp_path)
     s.ANSWERS[:] = [[5, 6, 7], 2, [0, 1, 2, 3, 4]]
     watch(stop_at_tick=50)  # 5 s of playback: HDMI captured after 3 s
     [e] = saved()

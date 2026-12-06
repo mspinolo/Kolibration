@@ -12,26 +12,30 @@ an LG OLED48G66LS (G6 2026) will follow. The repository and the add-on are **Eng
 writes in Italian.
 
 ## Current status (keep this section honest and up to date)
-- Add-on **0.2.0** (Phase 1: five probe patterns, TV preparation, structured instructions, Phase 1 results
-  with questions and HDMI capture), repository add-on `repository.kolibration` **1.0.0**. Licence GPL-3.0.
+- Add-on **0.3.0** (Phase 1: five probe patterns, TV preparation, structured instructions, results with
+  questions and HDMI capture; 0.3.0: seven test images for photos and slideshows in Kodi's picture viewer),
+  repository add-on `repository.kolibration` **1.0.0**. Licence GPL-3.0.
   The owner installed 0.1.0 from the repository and it works; 0.1.1 fixed patterns left playing in the
   background (knowledge.md §1), 0.1.2 the service declaration rejected by kodi-addon-checker.
-- Roadmap (plan §9): 0.3.0 image pack for photos/slideshows, 0.4.0 Phase 2 SDR patterns and HDR variants.
+- Roadmap (plan §9): 0.4.0 Phase 2 SDR patterns and HDR variants.
 - Verified in automation: add-on tests with simulated `xbmc*` modules and a fake pattern server (pytest,
   `tests/`), Hypothesis properties, static checks, tests against the unpacked zip, coverage ≥ 95 %,
-  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0, all caught, see knowledge.md §4).
-- Pattern generator (`tools/patterngen`): triple check passes for the probe set (see its README).
+  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0 and 14 on 0.3.0's image features, all caught, see knowledge.md §4).
+- Pattern generator (`tools/patterngen`): triple check passes for the probe set and the image set (see its
+  README); `repo.yml` publishes both under `packs/probe/` and `packs/images/`.
 - `kodi-addon-checker` needs internet (official add-on lists): it runs in CI only. Check the CI result
   before claiming it passes. First CI run (2026-12-06) green, checker included; v0.1.0 released and the
   Kodi repository + probe pattern pack published on the `repo` branch (knowledge.md §3).
 - **Not verified in real Kodi yet**: the service (loop by seeking, stop when the full-screen video is left,
-  questions when a pattern stops), reading i915 debugfs from Kodi, the Phase 1 measurements. Verified by the owner: installing from the
+  questions when a pattern stops or an image is closed), `ShowPicture`/`SlideShow` from the plugin, reading
+  i915 debugfs from Kodi, the Phase 1 measurements. Verified by the owner: installing from the
   repository, the add-on UI, downloading the patterns. Field results go in `docs/VALIDATION.md`.
 
 ## Repository map
 ```
 plugin.video.kolibration/  the add-on exactly as Kodi sees it (this folder is what gets zipped)
-  addon.xml  default.py  service.py  resources/{settings.xml, icon.png, fanart.jpg, language/, data/*.json,
+  addon.xml  default.py  service.py  resources/{settings.xml, icon.png, fanart.jpg, language/, data/*.json
+  (probe.json videos, images.json test images, kodi_settings.json, tv_profiles.json),
   lib/{plugin, service_main, texts, guard, results, catalog, packs, kodi_check, hdmi}.py}
 repository.kolibration/    the repository add-on (points at the `repo` branch), icon, fanart
 tests/                     kodi_mocks.py (fake xbmc) · support.py (fake pattern server, helpers) · conftest.py ·
@@ -62,13 +66,14 @@ make check       # test, test-zip, lint, repo
   (purpose, expect, adjust, record, mistakes, hint) and its questions in `resources/data/probe.json`. Kodi and TV menu paths are data
   (`resources/data/*.json`), in the menus' own English labels. `tests/test_static.py` enforces this.
 - Only `plugin.py` and `service_main.py` import Kodi modules; `texts`, `guard`, `results`, `catalog`, `packs`,
-  `kodi_check`, `hdmi` stay pure and unit-tested. Never change Kodi's player state for the user (repeat, shuffle, ...).
+  `kodi_check`, `hdmi` stay pure and unit-tested. Never change Kodi's player state for the user (repeat, shuffle, ...):
+  the only builtins allowed are `ShowPicture` and `SlideShow(...,notrandom)`.
 - Bump `version` in `addon.xml`, update `<news>` and add a `## [x.y.z]` entry to `CHANGELOG.md` together
   (enforced). Pushing a new version to `main` creates the release and republishes the Kodi repository.
 - Change `repository.kolibration/` only with a version bump of its addon.xml, then run *Kodi repository*.
   Never name a branch `repo/...`: it blocks the `repo` branch the Kodi repository is served from.
-- Pattern videos are never committed and never go inside the add-on zip: `repo.yml` generates and verifies
-  them, then publishes them under `packs/probe/` on the `repo` branch.
+- Pattern videos and test images are never committed and never go inside the add-on zip: `repo.yml` generates
+  and verifies them, then publishes them under `packs/probe/` and `packs/images/` on the `repo` branch.
 - Tests start from the clean state of `tests/conftest.py`; shared fakes go in `tests/support.py`. A new test
   must pass alone and in a shuffled run. When you add a behaviour, break it on purpose once and check that a
   test fails.

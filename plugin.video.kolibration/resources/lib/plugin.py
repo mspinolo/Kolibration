@@ -60,12 +60,15 @@ class Plugin(object):
     def local_mode(self):
         return s_int("pattern_source", 0) == 1
 
-    def folder(self):
+    def folder(self, pack=None):
+        """Folder of a pack (default: the probe patterns): the add-on's own copy or the user's folder."""
+        pack = pack or catalog.probe()
+        images = pack["pack"] == catalog.images()["pack"]
         if self.local_mode():
-            path = s("local_folder")
+            path = s("local_image_folder") if images else s("local_folder")
             return xbmcvfs.translatePath(path) if path else ""
         profile = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
-        return os.path.join(profile, "packs", catalog.probe()["pack"])
+        return os.path.join(profile, "packs", pack["pack"])
 
     def pack_message(self, err):
         local = self.local_mode()
@@ -85,8 +88,10 @@ class Plugin(object):
             return L("err_local_hash", err.detail) if local else L("err_hash", err.detail)
         return str(err)
 
-    def download(self):
-        names = [p["file"] for p in catalog.probe()["patterns"]]
+    def download(self, pack=None):
+        pack = pack or catalog.probe()
+        names = [p["file"] for p in pack["patterns"]]
+        url = s("image_pack_url") if pack["pack"] == catalog.images()["pack"] else s("pack_url")
         dialog = xbmcgui.DialogProgress()
         dialog.create("Kolibration", L("downloading"))
 
@@ -97,7 +102,7 @@ class Plugin(object):
             return True
 
         try:
-            count = packs.download(s("pack_url"), self.folder(), names, urlopen,
+            count = packs.download(url, self.folder(pack), names, urlopen,
                                    timeout=s_int("timeout", 30), progress=progress)
         except packs.PackError as err:
             dialog.close()
@@ -108,8 +113,9 @@ class Plugin(object):
         return True
 
     def pattern_path(self, pattern):
-        """Verified local path of the pattern file, downloading the pack if needed and accepted."""
-        folder = self.folder()
+        """Verified local path of the pattern file, downloading its pack if needed and accepted."""
+        pack = catalog.pack_of(pattern)
+        folder = self.folder(pack)
         if self.local_mode() and not folder:
             notify(L("err_no_folder"))
             return None
@@ -121,7 +127,7 @@ class Plugin(object):
                 return None
         if not xbmcgui.Dialog().yesno("Kolibration", L("pack_missing")):
             return None
-        if not self.download():
+        if not self.download(pack):
             return None
         try:
             return packs.check_file(folder, pattern["file"])
@@ -160,11 +166,35 @@ class Plugin(object):
         log("playing %s in a loop" % pattern["file"])
         return True
 
+    def show(self, image):
+        """Open a test image in Kodi's picture viewer; the service asks the questions when it is closed."""
+        path = self.pattern_path(image)
+        if not path:
+            return False
+        xbmcgui.Window(10000).setProperty(guard.PROPERTY, guard.encode(path, time.time(), guard.IMAGE))
+        # Builtins only show pictures here; they change no setting (see tests/test_static.py).
+        xbmc.executebuiltin('ShowPicture("%s")' % path)
+        notify(T.pattern_text(image, texts.HINT), error=False)
+        log("showing %s" % image["file"])
+        return True
+
+    def slideshow(self):
+        """All the test images in a slideshow, in order, with the user's slideshow settings."""
+        pack = catalog.images()
+        for image in pack["patterns"]:
+            if not self.pattern_path(image):
+                return False
+        # 'notrandom' keeps the order for this slideshow only: the Randomise setting is not changed
+        xbmc.executebuiltin('SlideShow("%s",notrandom)' % self.folder(pack))
+        notify(L("slideshow_hint"), error=False)
+        return True
+
     def profile(self):
         return catalog.tv_profile(s_int("tv_profile", 0))
 
     def instructions(self, pattern):
-        xbmcgui.Dialog().textviewer(T.title(pattern), T.instructions(pattern, self.profile()))
+        text = T.instructions(pattern, self.profile(), catalog.kodi_setting_locations())
+        xbmcgui.Dialog().textviewer(T.title(pattern), text)
 
     # -- listings -----------------------------------------------------------------
 
@@ -183,6 +213,7 @@ class Plugin(object):
     def root(self):
         self.add_item(L("prep_item"), self.url(action="prep"), False)
         self.add_item(L("root_probe"), self.url(action="probe"), True)
+        self.add_item(L("root_images"), self.url(action="images"), True)
         for key, action in (("root_check", "check_kodi"), ("root_tv", "tv_settings")):
             self.add_item(L(key), self.url(action=action), False)
         self.add_item(L("results"), self.url(action="results"), False,
@@ -198,6 +229,16 @@ class Plugin(object):
             ctx = [(L("play_no_instr"), "RunPlugin(%s)" % self.url(action="play", id=p["id"])),
                    (L("show_instr"), "RunPlugin(%s)" % self.url(action="instructions", id=p["id"]))]
             self.add_item(T.title(p), self.url(action="pattern", id=p["id"]), False, plot=T.plot(p), context=ctx)
+        xbmcplugin.endOfDirectory(self.handle, cacheToDisc=False)
+
+    def images_list(self):
+        xbmcplugin.setPluginCategory(self.handle, L("root_images"))
+        xbmcplugin.setContent(self.handle, "videos")
+        self.add_item(L("slideshow"), self.url(action="slideshow"), False)
+        for p in catalog.images()["patterns"]:
+            ctx = [(L("show_no_instr"), "RunPlugin(%s)" % self.url(action="show", id=p["id"])),
+                   (L("show_instr"), "RunPlugin(%s)" % self.url(action="instructions", id=p["id"]))]
+            self.add_item(T.title(p), self.url(action="image", id=p["id"]), False, plot=T.plot(p), context=ctx)
         xbmcplugin.endOfDirectory(self.handle, cacheToDisc=False)
 
     # -- reports ------------------------------------------------------------------
@@ -232,7 +273,7 @@ class Plugin(object):
 
     def show_results(self):
         folder = self.data_folder()
-        text = T.results_summary(results.load(folder), catalog.probe()["patterns"])
+        text = T.results_summary(results.load(folder), catalog.all_patterns())
         if results.load(folder):
             text += "\n\n" + L("results_file", os.path.join(folder, results.TEXT))
         xbmcgui.Dialog().textviewer(L("results"), text)
@@ -253,10 +294,14 @@ class Plugin(object):
             lines += ["", L("tv_unverified")]
         xbmcgui.Dialog().textviewer(L("tv_title", profile["name"]), "\n".join(lines))
 
+    def pack_status(self, pack):
+        folder = self.folder(pack)
+        names = [p["file"] for p in pack["patterns"]]
+        ok, total = packs.status(folder, names) if folder else (0, len(names))
+        return L("files_verified", ok, total)
+
     def support_text(self):
         folder = self.folder()
-        names = [p["file"] for p in catalog.probe()["patterns"]]
-        ok, total = packs.status(folder, names) if folder else (0, len(names))
         tv = catalog.tv_profile(s_int("tv_profile", 0))["name"]
         out = hdmi.describe(hdmi.read())
         lines = [
@@ -268,7 +313,8 @@ class Plugin(object):
             L("tv_model", tv),
             L("source", L("src_local") if self.local_mode() else L("src_download")),
             L("pattern_folder", folder or "-"),
-            L("pack_status", L("files_verified", ok, total)),
+            L("pack_status", self.pack_status(catalog.probe())),
+            L("image_pack_status", self.pack_status(catalog.images())),
         ]
         return "\n".join(lines)
 
@@ -285,14 +331,19 @@ class Plugin(object):
             return self.root()
         if action == "probe":
             return self.probe_list()
+        if action == "images":
+            return self.images_list()
         pattern = catalog.pattern(self.params.get("id", ""))
-        if action in ("pattern", "play", "instructions") and pattern is None:
+        start = self.show if pattern is not None and catalog.is_image(pattern) else self.play
+        if action in ("pattern", "play", "image", "show", "instructions") and pattern is None:
             log("unknown pattern id %r" % self.params.get("id"), xbmc.LOGWARNING)
-        elif action == "pattern":
+        elif action in ("pattern", "image"):
             self.instructions(pattern)
-            self.play(pattern)
-        elif action == "play":
-            self.play(pattern)
+            start(pattern)
+        elif action in ("play", "show"):
+            start(pattern)
+        elif action == "slideshow":
+            self.slideshow()
         elif action == "instructions":
             self.instructions(pattern)
         elif action == "check_kodi":
@@ -309,7 +360,9 @@ class Plugin(object):
             if self.local_mode():
                 notify(L("pattern_folder", self.folder() or "-"), error=False)
             else:
-                self.download()
+                for pack in catalog.packs():  # the probe patterns, then the test images
+                    if not self.download(pack):
+                        break
         elif action == "support":
             self.support()
         else:

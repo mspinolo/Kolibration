@@ -1,0 +1,444 @@
+{
+ "_comment": "Test images for photos and slideshows (tools/patterngen --set images). Shown with Kodi's picture viewer. 'kodi' lists Kodi settings (kodi_settings.json) shown in the instructions.",
+ "pack": "images",
+ "patterns": [
+  {
+   "id": "I01",
+   "file": "I01_levels_2160p.png",
+   "title": 30120,
+   "text": 30600,
+   "format": "PNG sRGB",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "brightness",
+    "contrast",
+    "hdmi_black_level"
+   ],
+   "kodi": [
+    "videoscreen.limitedrange"
+   ],
+   "questions": [
+    {
+     "id": "black",
+     "text": 30540,
+     "type": "select",
+     "options": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "8"
+      },
+      {
+       "value": "10"
+      },
+      {
+       "value": "12"
+      },
+      {
+       "value": "16"
+      },
+      {
+       "value": "20"
+      },
+      {
+       "label": 30530
+      }
+     ]
+    },
+    {
+     "id": "white",
+     "text": 30541,
+     "type": "select",
+     "options": [
+      {
+       "value": "254"
+      },
+      {
+       "value": "253"
+      },
+      {
+       "value": "252"
+      },
+      {
+       "value": "251"
+      },
+      {
+       "value": "249"
+      },
+      {
+       "value": "247"
+      },
+      {
+       "value": "244"
+      },
+      {
+       "value": "240"
+      },
+      {
+       "value": "235"
+      },
+      {
+       "value": "230"
+      },
+      {
+       "label": 30530
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I02",
+   "file": "I02_resolution_2160p.png",
+   "title": 30121,
+   "text": 30610,
+   "format": "PNG sRGB",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "picture_size",
+    "sharpness"
+   ],
+   "kodi": [
+    "videoscreen.screenmode",
+    "slideshow.highqualitydownscaling",
+    "slideshow.displayeffects"
+   ],
+   "questions": [
+    {
+     "id": "grids",
+     "text": 30503,
+     "type": "select",
+     "options": [
+      {
+       "label": 30524
+      },
+      {
+       "label": 30525
+      },
+      {
+       "label": 30526
+      }
+     ]
+    },
+    {
+     "id": "border",
+     "text": 30504,
+     "type": "select",
+     "options": [
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I03",
+   "file": "I03_resolution_1080p.png",
+   "title": 30122,
+   "text": 30610,
+   "format": "PNG sRGB",
+   "width": 1920,
+   "height": 1080,
+   "tv": [
+    "picture_size",
+    "sharpness"
+   ],
+   "kodi": [
+    "videoscreen.screenmode",
+    "slideshow.highqualitydownscaling",
+    "slideshow.displayeffects"
+   ],
+   "questions": [
+    {
+     "id": "grids",
+     "text": 30503,
+     "type": "select",
+     "options": [
+      {
+       "label": 30524
+      },
+      {
+       "label": 30525
+      },
+      {
+       "label": 30526
+      }
+     ]
+    },
+    {
+     "id": "border",
+     "text": 30504,
+     "type": "select",
+     "options": [
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I04",
+   "file": "I04_gamma_2160p.png",
+   "title": 30123,
+   "text": 30620,
+   "format": "PNG sRGB",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "gamma",
+    "dynamic_contrast",
+    "eco_sensor"
+   ],
+   "kodi": [
+    "videoscreen.screenmode"
+   ],
+   "questions": [
+    {
+     "id": "gamma",
+     "text": 30542,
+     "type": "select",
+     "options": [
+      {
+       "value": "1.8"
+      },
+      {
+       "value": "2.0"
+      },
+      {
+       "value": "2.2"
+      },
+      {
+       "value": "2.4"
+      },
+      {
+       "value": "2.6"
+      },
+      {
+       "value": "sRGB"
+      },
+      {
+       "label": 30560
+      },
+      {
+       "label": 30529
+      }
+     ]
+    },
+    {
+     "id": "lines",
+     "text": 30543,
+     "type": "select",
+     "options": [
+      {
+       "label": 30527
+      },
+      {
+       "label": 30528
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I05",
+   "file": "I05_gamma_1080p.png",
+   "title": 30124,
+   "text": 30620,
+   "format": "PNG sRGB",
+   "width": 1920,
+   "height": 1080,
+   "tv": [
+    "gamma",
+    "dynamic_contrast",
+    "eco_sensor"
+   ],
+   "kodi": [
+    "videoscreen.screenmode"
+   ],
+   "questions": [
+    {
+     "id": "gamma",
+     "text": 30542,
+     "type": "select",
+     "options": [
+      {
+       "value": "1.8"
+      },
+      {
+       "value": "2.0"
+      },
+      {
+       "value": "2.2"
+      },
+      {
+       "value": "2.4"
+      },
+      {
+       "value": "2.6"
+      },
+      {
+       "value": "sRGB"
+      },
+      {
+       "label": 30560
+      },
+      {
+       "label": 30529
+      }
+     ]
+    },
+    {
+     "id": "lines",
+     "text": 30543,
+     "type": "select",
+     "options": [
+      {
+       "label": 30527
+      },
+      {
+       "label": 30528
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I06",
+   "file": "I06_colour_srgb.png",
+   "title": 30125,
+   "text": 30630,
+   "format": "PNG sRGB",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "picture_mode",
+    "colour_tone",
+    "colour_tint"
+   ],
+   "kodi": [],
+   "questions": [
+    {
+     "id": "wrong",
+     "text": 30545,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30563
+      },
+      {
+       "label": 30564
+      },
+      {
+       "label": 30565
+      },
+      {
+       "label": 30566
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I07",
+   "file": "I07_colour_p3_icc.png",
+   "title": 30126,
+   "text": 30630,
+   "format": "PNG Display P3 (ICC)",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "picture_mode",
+    "colour_tone",
+    "colour_tint"
+   ],
+   "kodi": [],
+   "questions": [
+    {
+     "id": "same",
+     "text": 30544,
+     "type": "select",
+     "options": [
+      {
+       "label": 30527
+      },
+      {
+       "label": 30561
+      },
+      {
+       "label": 30562
+      },
+      {
+       "label": 30529
+      }
+     ]
+    },
+    {
+     "id": "wrong",
+     "text": 30545,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30563
+      },
+      {
+       "label": 30564
+      },
+      {
+       "label": 30565
+      },
+      {
+       "label": 30566
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

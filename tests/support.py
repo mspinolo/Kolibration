@@ -20,6 +20,10 @@ with open(os.path.join(ADDON_DIR, "resources", "data", "probe.json"), encoding="
     PROBE = json.load(_fh)
 NAMES = [p["file"] for p in PROBE["patterns"]]
 FILES = {n: (b"\x00\x00\x00\x18ftypisom fake pattern " + n.encode()) * 50 for n in NAMES}
+with open(os.path.join(ADDON_DIR, "resources", "data", "images.json"), encoding="utf-8") as _fh:
+    IMAGES = json.load(_fh)
+IMAGE_NAMES = [p["file"] for p in IMAGES["patterns"]]
+IMAGE_FILES = {n: (b"\x89PNG\r\n\x1a\n fake image " + n.encode()) * 40 for n in IMAGE_NAMES}
 
 
 def sums_text(files):
@@ -28,11 +32,11 @@ def sums_text(files):
 
 # -- fake pattern server -------------------------------------------------------------------------
 
-SERVER = {"files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
+SERVER = {"files": {}, "image_files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
 
 
 def reset_server():
-    SERVER.update(files=dict(FILES), sums=None, mode={}, requests=[], delay=0.0)
+    SERVER.update(files=dict(FILES), image_files=dict(IMAGE_FILES), sums=None, mode={}, requests=[], delay=0.0)
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -41,14 +45,16 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.rsplit("/", 1)[-1]
+        files = SERVER["image_files"] if self.path.startswith("/packs/images/") else SERVER["files"]
         SERVER["requests"].append(name)
         mode = SERVER["mode"].get(name)
         if mode == "slow" or SERVER["delay"]:
             time.sleep(SERVER["delay"] or 3)
         if name == "SHA256SUMS":
-            body = (SERVER["sums"] if SERVER["sums"] is not None else sums_text(SERVER["files"])).encode()
-        elif name in SERVER["files"] and mode != "404":
-            body = SERVER["files"][name]
+            sums = SERVER["sums"] if SERVER["sums"] is not None and files is SERVER["files"] else None
+            body = (sums if sums is not None else sums_text(files)).encode()
+        elif name in files and mode != "404":
+            body = files[name]
             if mode == "corrupt":
                 body = body[:-1] + b"X"
         else:
@@ -70,6 +76,7 @@ class _Handler(BaseHTTPRequestHandler):
 _httpd = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
 threading.Thread(target=_httpd.serve_forever, daemon=True).start()
 SERVER_URL = "http://127.0.0.1:%d/packs/probe/" % _httpd.server_address[1]
+IMAGE_SERVER_URL = "http://127.0.0.1:%d/packs/images/" % _httpd.server_address[1]
 reset_server()
 
 # -- packs on disk -------------------------------------------------------------------------------------
@@ -77,6 +84,10 @@ reset_server()
 
 def pack_dir():
     return os.path.join(PROFILE, "packs", PROBE["pack"])
+
+
+def image_dir():
+    return os.path.join(PROFILE, "packs", IMAGES["pack"])
 
 
 def install_pack(folder, files=None, with_sums=True, corrupt=()):
@@ -113,3 +124,13 @@ def notes():
 
 def errors():
     return [m for icon, m in LOG["notes"] if icon == "error"]
+
+
+def use_beelink_debugfs(tmp_path):
+    """Make hdmi.read() find the real i915_display_info captured on the owner's Beelink (1080p60)."""
+    from resources.lib import hdmi
+    d = tmp_path / "0"
+    d.mkdir()
+    data = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "i915_beelink_1080p60.txt")
+    d.joinpath("i915_display_info").write_text(open(data).read())
+    hdmi.PATTERN = str(tmp_path / "*" / "i915_display_info")

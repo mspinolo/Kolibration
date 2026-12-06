@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Static data shipped with the add-on: pattern list, Kodi setting locations, TV menu paths."""
+"""Static data shipped with the add-on: pattern lists, Kodi setting locations, TV menu paths."""
 import json
 import os
 
@@ -16,15 +16,37 @@ def probe():
     return _load("probe.json")
 
 
+def images():
+    """The test images for photos and slideshows: {"pack": "images", "patterns": [...]}."""
+    return _load("images.json")
+
+
+def packs():
+    return [probe(), images()]
+
+
+def all_patterns():
+    """Probe patterns then test images, in catalogue order."""
+    return [p for pack in packs() for p in pack["patterns"]]
+
+
+def is_image(p):
+    return p["file"].endswith(".png")
+
+
+def pack_of(p):
+    return images() if is_image(p) else probe()
+
+
 def pattern(pattern_id):
-    for p in probe()["patterns"]:
+    for p in all_patterns():
         if p["id"] == pattern_id:
             return p
     return None
 
 
 def pattern_by_file(name):
-    for p in probe()["patterns"]:
+    for p in all_patterns():
         if p["file"] == name:
             return p
     return None

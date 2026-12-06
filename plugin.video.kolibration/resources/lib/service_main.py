@@ -17,6 +17,7 @@ from resources.lib import catalog, guard, hdmi, kodi_check, results, texts
 ADDON_ID = "plugin.video.kolibration"
 TICK = 0.1  # seconds between observations
 FULLSCREEN = "VideoPlayer.IsFullscreen | Window.IsActive(fullscreenvideo)"
+PICTURE_VIEWER = "Window.IsActive(slideshow)"  # Kodi's picture viewer (window id 12007)
 HOME = 10000
 
 
@@ -71,7 +72,7 @@ def record(addon, T, path, hdmi_text, clock):
     entries.append(results.entry(pattern["id"], time.strftime("%Y-%m-%d %H:%M", time.localtime(clock())), answers,
                                  hdmi_text, [T.finding_line(f) for f in findings], tv,
                                  addon.getAddonInfo("version")))
-    results.save(folder, entries, T.results_summary(entries, catalog.probe()["patterns"]))
+    results.save(folder, entries, T.results_summary(entries, catalog.all_patterns()))
     xbmcgui.Dialog().notification("Kolibration", T.L("results_saved"), xbmcgui.NOTIFICATION_INFO, 4000)
     log("results recorded for %s" % pattern["id"])
     return pattern["id"]
@@ -90,9 +91,13 @@ def run(clock=time.time):
         target = guard.decode(home.getProperty(guard.PROPERTY))
         if target is None:
             continue  # nothing to watch: the common case costs one property read per tick
-        playing, position, total = observe(player)
-        fullscreen = bool(xbmc.getCondVisibility(FULLSCREEN))
-        for action in g.step(clock(), target, playing, fullscreen, position, total):
+        if target[2] == guard.IMAGE:
+            actions = g.step_image(clock(), target, bool(xbmc.getCondVisibility(PICTURE_VIEWER)))
+        else:
+            playing, position, total = observe(player)
+            fullscreen = bool(xbmc.getCondVisibility(FULLSCREEN))
+            actions = g.step(clock(), target, playing, fullscreen, position, total)
+        for action in actions:
             if action == guard.STOP:
                 log("pattern left (not full screen): stopping it")
                 player.stop()

@@ -75,7 +75,7 @@ jobs:
         run: pip install -r tools/patterngen/requirements.txt
       - name: Check 1 and the self-tests of the checks
         run: make patterns-test
-      - name: Generate the probe set and run the triple check
+      - name: Generate the probe set and the image set and run the triple check
         run: make patterns
       - uses: actions/upload-artifact@v6
         if: always()
@@ -87,3 +87,4 @@ jobs:
             tools/patterngen/out/probe/report.json
             tools/patterngen/out/probe/manifest.json
             tools/patterngen/out/probe/SHA256SUMS
+            tools/patterngen/out/images/

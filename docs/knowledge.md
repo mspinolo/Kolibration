@@ -37,6 +37,22 @@ assumption that needs real Kodi or real hardware.
   over the LibreELEC SMB share *Userdata*).
 - **[unverified]** Whether 0.1.0's `RepeatOne` persists across Kodi restarts (Kodi stores playlist repeat
   states). If a normal video restarts at its end, set repeat off in the player OSD.
+- **[source]** Kodi 21 picture settings (Kodi wiki, Settings/Player/Pictures): *Amount of time to display
+  each image* (Basic), *Use pan and zoom effects* (Standard), *Randomise* (Basic), *High quality
+  downscaling* (Standard), all in Settings > Player > Pictures. Only `slideshow.staytime` is confirmed as a
+  setting id (forum post quoting settings.xml); the keys `slideshow.displayeffects` and
+  `slideshow.highqualitydownscaling` in `kodi_settings.json` are **[unverified]** and only used to show the
+  name and path, never read through JSON-RPC.
+- **[source]** Builtins (Kodi wiki, List of built-in functions): `ShowPicture(picture)` (v13+) opens one
+  picture; `SlideShow(dir[,recursive][,[not]random][,pause][,beginslide=...])`, where `random`/`notrandom`
+  override the Randomise setting for that slideshow only. Kolibration 0.3.0 uses only these two builtins
+  (enforced by `tests/test_static.py`).
+- **[source]** Kodi's slideshow crops pictures whose aspect ratio differs from the screen's by up to 20 %
+  (advancedsettings `slideshow/blackbarcompensation`); the test images are exactly 16:9, so it does not apply.
+- **[unverified in real Kodi]** 0.3.0: the service treats a property with `"kind": "image"` as a picture: it
+  watches `Window.IsActive(slideshow)` (picture viewer, window 12007), captures the HDMI mode after 3 s and
+  asks the image's questions 1 s after the viewer closes. Moving to the next picture in the viewer is
+  assumed not to close the window even briefly (a short gap under 1 s is tolerated).
 - **[source]** Kodi trademark policy: no "Kodi" in the name of add-ons or add-on repositories not hosted in
   the official repository; a notice that Kodi is a trademark of the XBMC Foundation.
 
@@ -84,7 +100,13 @@ assumption that needs real Kodi or real hardware.
   STOP, the guard touching the user's own videos, and the plugin calling Kodi's repeat again. On 0.2.0,
   seventeen mutants, all caught, adding: questions after another video, no questions after Stop, HDMI mode
   never captured, questions asked when disabled, instructions without the TV section, a cancelled answer
-  recorded as an answer, results growing without limit.
+  recorded as an answer, results growing without limit. On 0.3.0, fourteen mutants on the image features,
+  all caught: slideshow without `notrandom`, no questions after closing an image, questions without the 1 s
+  grace, guard state kept across targets, image pack read from the probe address or the probe folder, picture
+  viewer not watched, results without the images, images sent to the video player, no guard property, no
+  Kodi section in the instructions, no image pack status, HDMI mode never captured for images, the second
+  pack downloaded after the first failed. In the generator, five mutants on `images.py`; the PNG size check
+  survived at first and led to `test_check3_rejects_the_wrong_size`.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
 - `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only. Its **schema
@@ -94,6 +116,13 @@ assumption that needs real Kodi or real hardware.
   47671109006); fixed in 0.1.2.
 
 ## 5. Pattern generator
+- **[verified]** Image pack (`--set images`): colour-science's sRGB matrix is the 4-decimal one published in
+  IEC 61966-2-1, ours is the exact normalised primary matrix (difference < 5e-5); the 8-bit sRGB → Display P3
+  conversion matches colour-science to the final rounding (≤ 0.5 code values); LittleCMS reads both
+  generated ICC profiles, and converting I07's pixels back to sRGB with LittleCMS gives the same result as the
+  exact inverse maths (≤ 1); 8-bit P3 cannot hold every sRGB value, so the round trip differs by up to 3.
+  Pillow and FFmpeg decode every PNG to exactly the reference pixels.
+
 See `tools/patterngen/README.md` and the plan, §5. Key findings: x264 QP 1 without trellis/deadzone and x265
 QP 0 without RDOQ/SAO/AQ/psy keep flat areas and 1-pixel detail exact; flashing patterns need a keyframe at
 every state change; libde265's `-c` option did not report a deliberately corrupted picture, so Check 2

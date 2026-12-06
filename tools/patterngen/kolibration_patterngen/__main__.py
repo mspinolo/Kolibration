@@ -8,6 +8,7 @@ import json
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,7 +16,29 @@ import numpy as np
 
 from . import checks
 from .encode import encode
+from .images import ImagePattern, check_png
 from .patterns import SETS
+
+IMAGES_ZIP = "Kolibration-images.zip"
+IMAGES_README = """Kolibration image pack - test images for photos and slideshows (PNG, sRGB, full range).
+
+I01 levels: steps 1-20 on black, 230-254 on white.
+I02 / I03 resolution 3840x2160 / 1920x1080: 1-pixel gratings, border, overscan outlines.
+I04 / I05 gamma 3840x2160 / 1920x1080: the square that blends into its lined surround gives the gamma.
+I06 colour sRGB, I07 the same picture in Display P3 with an ICC profile: identical if colour profiles
+are applied, I07 duller if they are ignored.
+
+Upload them to a PhotoPrism album to test the whole chain with kodiprism.
+Licence: CC0 1.0. Project: https://github.com/mspinolo/Kolibration
+"""
+
+
+def _ffmpeg_png(data, w, h):
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-f", "png_pipe", "-i", "-", "-f", "rawvideo",
+                           "-pix_fmt", "rgb24", "-"], input=data, capture_output=True)
+    if proc.returncode != 0 or len(proc.stdout) != w * h * 3:
+        return None
+    return np.frombuffer(proc.stdout, np.uint8).reshape(h, w, 3)
 
 
 def reference_path(out: Path, pattern_id: str) -> Path:
@@ -26,7 +49,10 @@ def cmd_generate(args: argparse.Namespace) -> int:
     out = Path(args.out)
     (out / "reference").mkdir(parents=True, exist_ok=True)
     manifest = []
-    for p in SETS[args.set]():
+    items = SETS[args.set]()
+    if items and isinstance(items[0], ImagePattern):
+        return _generate_images(args, out, items)
+    for p in items:
         if args.only and p.pattern_id not in args.only:
             continue
         t0 = time.time()
@@ -62,9 +88,55 @@ def cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _generate_images(args, out: Path, items) -> int:
+    manifest = []
+    with zipfile.ZipFile(out / IMAGES_ZIP, "w", zipfile.ZIP_DEFLATED) as zf:
+        for ip in items:
+            data = ip.png_bytes()
+            (out / ip.filename).write_bytes(data)
+            info = zipfile.ZipInfo("Kolibration-images/" + ip.filename, date_time=(2026, 1, 1, 0, 0, 0))
+            zf.writestr(info, data)
+            manifest.append({"id": ip.pattern_id, "title": ip.title, "file": ip.filename, "format": "png-srgb",
+                             "width": ip.rgb.shape[1], "height": ip.rgb.shape[0], "bits": 8, "icc": ip.icc_name,
+                             "notes": ip.notes})
+            print(f"generated {ip.filename}", flush=True)
+        for name, text in (("README.txt", IMAGES_README),
+                           ("LICENSE-CC0-1.0.txt", (Path(__file__).resolve().parents[3] / "LICENSES" /
+                                                    "CC0-1.0.txt").read_text())):
+            zf.writestr(zipfile.ZipInfo("Kolibration-images/" + name, date_time=(2026, 1, 1, 0, 0, 0)), text)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    return 0
+
+
+def _check_images(args, out: Path, items) -> int:
+    report = {"set": args.set, "patterns": []}
+    ok = True
+    for ip in items:
+        r = check_png(ip, (out / ip.filename).read_bytes(), _ffmpeg_png)
+        entry = {"id": ip.pattern_id, "file": ip.filename, "check2": {"passed": r["check2"], **{
+            k: r[k] for k in ("pillow_equals_reference", "ffmpeg_equals_reference")}},
+                 "check3": {"passed": r["check3"], **{k: r[k] for k in (
+                     "size", "bit_depth", "colour_type", "chunks", "icc_matches", "icc_description")}},
+                 "passed": r["passed"]}
+        ok &= r["passed"]
+        report["patterns"].append(entry)
+        print(f"{ip.pattern_id}: check2={'PASS' if r['check2'] else 'FAIL'} "
+              f"check3={'PASS' if r['check3'] else 'FAIL'}", flush=True)
+    with zipfile.ZipFile(out / IMAGES_ZIP) as zf:
+        zip_ok = all(zf.read("Kolibration-images/" + ip.filename) == (out / ip.filename).read_bytes()
+                     for ip in items) and zf.testzip() is None
+    report["zip_matches_files"] = zip_ok
+    report["passed"] = ok and zip_ok
+    (out / "report.json").write_text(json.dumps(report, indent=2))
+    return 0 if report["passed"] else 1
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     out = Path(args.out)
-    patterns = {p.pattern_id: p for p in SETS[args.set]()}
+    items = SETS[args.set]()
+    if items and isinstance(items[0], ImagePattern):
+        return _check_images(args, out, items)
+    patterns = {p.pattern_id: p for p in items}
     report = {"set": args.set, "patterns": []}
     ok = True
     for pid, p in patterns.items():
@@ -109,11 +181,18 @@ def _write_report_md(out: Path, check1: dict, report: dict) -> None:
     ]
     for e in report["patterns"]:
         m, c2, c3 = manifest[e["id"]], e["check2"], e["check3"]
+        if "pillow_equals_reference" in c2:  # images: lossless, every pixel compared
+            err = "0 / 0" if c2["passed"] else "≠"
+            same = "yes (Pillow, FFmpeg)" if c2["passed"] else "NO"
+        else:
+            err = f"{c2['level_max_abs_error']} / {c2['geometry_max_abs_error']}"
+            same = f"{'yes' if c2['decoders_identical'] else 'NO'} ({c2['secondary_decoder']})"
         lines.append(
             f"| {e['file']} | {m['width']}x{m['height']} {m['bits']}-bit {m['format']} | "
-            f"{'PASS' if c2['passed'] else 'FAIL'} | {'PASS' if c3['passed'] else 'FAIL'} | "
-            f"{c2['level_max_abs_error']} / {c2['geometry_max_abs_error']} | "
-            f"{'yes' if c2['decoders_identical'] else 'NO'} ({c2['secondary_decoder']}) |")
+            f"{'PASS' if c2['passed'] else 'FAIL'} | {'PASS' if c3['passed'] else 'FAIL'} | {err} | {same} |")
+    if report.get("zip_matches_files") is not None:
+        lines += ["", f"- `{IMAGES_ZIP}` contains exactly the checked files: "
+                      f"**{'yes' if report['zip_matches_files'] else 'NO'}**"]
     lines += [
         "",
         "Check 2 decodes every frame with FFmpeg and with an independent decoder (openh264 for",
@@ -140,9 +219,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
     (out / "report.json").write_text(json.dumps(report, indent=2))
     _write_report_md(out, check1, report)
     sums = []
-    for m in json.loads((out / "manifest.json").read_text()):
-        digest = hashlib.sha256((out / m["file"]).read_bytes()).hexdigest()
-        sums.append(f"{digest}  {m['file']}")
+    files = [m["file"] for m in json.loads((out / "manifest.json").read_text())]
+    if (out / IMAGES_ZIP).exists():
+        files.append(IMAGES_ZIP)
+    for name in files:
+        sums.append(f"{hashlib.sha256((out / name).read_bytes()).hexdigest()}  {name}")
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
     return 0 if (rc == 0 and check1["passed"]) else 1
 

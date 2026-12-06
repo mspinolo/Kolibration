@@ -3,6 +3,23 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.3.0] - 2026-12-06
+### Added
+- *Photo and slideshow test images* (I01-I07, PNG, sRGB, full range), generated and verified by the pattern
+  generator (`--set images`: maths against colour-science and LittleCMS, every pixel decoded by Pillow and
+  FFmpeg, PNG structure and colour profile): levels on black and white, resolution gratings at 3840x2160 and
+  1920x1080, gamma by eye at both sizes, colour patches and ramps in sRGB and the same picture in Display P3
+  with an embedded ICC profile (shows whether a viewer applies colour profiles).
+- The images open in Kodi's picture viewer (`ShowPicture`), or all together in a slideshow in a fixed order
+  (`SlideShow(...,notrandom)`, the Randomise setting is not changed). Instructions name the Kodi settings that
+  matter for pictures (interface resolution, pan and zoom effects, high quality downscaling).
+- Questions when an image is closed, saved in *Results* with the HDMI mode captured while it was shown.
+- The image pack is published on the repository branch (`packs/images/`, with `Kolibration-images.zip` for
+  photo servers such as PhotoPrism) and attached to the release. *Download or update the pattern pack*
+  downloads both packs. New settings: image pack address, local image folder.
+### Changed
+- *Phase 1 results* is now *Results* (probe patterns and test images).
+
 ## [0.2.0] - 2026-12-06
 ### Added
 - P05 cadence pattern (1920x1080, 23.976 fps): a bar moving one step per frame and a 12-box ticker. An

@@ -17,6 +17,12 @@
           <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
           <control type="button" format="path"><heading>30004</heading></control>
         </setting>
+        <setting id="local_image_folder" type="path" label="30009">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
+          <control type="button" format="path"><heading>30009</heading></control>
+        </setting>
         <setting id="download_now" type="action" label="30006">
           <level>0</level><data>RunPlugin(plugin://plugin.video.kolibration/?action=download)</data>
           <constraints><allowempty>true</allowempty></constraints>
@@ -28,6 +34,12 @@
           <constraints><allowempty>false</allowempty></constraints>
           <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
           <control type="edit" format="string"><heading>30005</heading></control>
+        </setting>
+        <setting id="image_pack_url" type="string" label="30008">
+          <level>2</level><default>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/images/</default>
+          <constraints><allowempty>false</allowempty></constraints>
+          <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
+          <control type="edit" format="string"><heading>30008</heading></control>
         </setting>
         <setting id="timeout" type="integer" label="30007">
           <level>2</level><default>30</default>

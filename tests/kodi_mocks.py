@@ -18,7 +18,7 @@ sys.path.insert(0, ADDON_DIR)
 PROFILE = tempfile.mkdtemp(prefix="kolibration-profile-")
 
 DEFAULT_SETTINGS = {"pattern_source": "0", "local_folder": "", "pack_url": "", "timeout": "5", "tv_profile": "0",
-                    "ask_questions": "true"}
+                    "ask_questions": "true", "local_image_folder": "", "image_pack_url": ""}
 SETTINGS = dict(DEFAULT_SETTINGS)
 LOG = {"items": [], "notes": [], "end": [], "klog": [], "text": [], "yesno": [], "progress": [],
        "played": [], "playlist": [], "builtin": [], "category": [], "content": [], "questions": []}
@@ -28,7 +28,7 @@ PROGRESS = {"cancel_after": None, "updates": 0}  # DialogProgress.iscanceled() a
 PLAYER = {"start_after": 1, "checks": 0, "playing": False,  # isPlayingVideo() turns True after N checks
           "file": None, "time": 0.0, "total": 0.0, "stops": 0, "seeks": [], "raise": False}  # service view
 MONITOR = {"abort": False, "waits": 0, "ticks": None, "hook": None}  # ticks: abort after N waits; hook(n) per wait
-COND = {"fullscreen": True}
+COND = {"fullscreen": True, "slideshow": False}  # full-screen video shown / picture viewer open
 WINDOW = {}  # Home window (10000) properties
 INFO = {"System.BuildVersion": "21.2 (test)", "System.OSVersionInfo": "LibreELEC (test)",
         "System.ScreenResolution": "1920x1080 @ 60.00Hz - Full Screen"}
@@ -58,7 +58,8 @@ x.PLAYLIST_VIDEO = 1
 x.log = lambda msg, level=1: LOG["klog"].append((level, msg))
 x.executebuiltin = lambda cmd, wait=False: LOG["builtin"].append(cmd)
 x.getInfoLabel = lambda key: INFO.get(key, "")
-x.getCondVisibility = lambda cond: COND["fullscreen"] if ("Fullscreen" in cond or "fullscreenvideo" in cond) else False
+x.getCondVisibility = lambda cond: (COND["fullscreen"] if ("Fullscreen" in cond or "fullscreenvideo" in cond)
+                                   else COND["slideshow"] if cond == "Window.IsActive(slideshow)" else False)
 
 
 def _rpc(raw):

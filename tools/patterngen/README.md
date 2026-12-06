@@ -28,7 +28,19 @@ python -m kolibration_patterngen generate --set probe --out out/probe
 
 # Run Check 1 (pytest) + Check 2 + Check 3, write REPORT.md, report.json, SHA256SUMS
 python -m kolibration_patterngen verify --set probe --out out/probe
+
+# Test images for photos and slideshows (PNG) and Kolibration-images.zip
+python -m kolibration_patterngen generate --set images --out out/images
+python -m kolibration_patterngen verify --set images --out out/images
 ```
+
+For the image set the checks are: **Check 1** compares the colour maths (primary matrices, sRGB curve,
+sRGB → Display P3, Bradford adaptation, gamma patch values) with colour-science, and the generated ICC
+profiles with LittleCMS; **Check 2** decodes every PNG with Pillow and with FFmpeg, and every pixel of both
+must equal the reference image; **Check 3** reads the PNG structure (size, 8-bit RGB, chunk CRCs, exactly one
+iCCP chunk equal to the expected profile, no gAMA/cHRM/sRGB/text/time chunks). `tests/test_images.py` also
+proves that a wrong pixel, a missing or wrong profile, extra chunks, the wrong size or a 16-bit file are
+rejected.
 
 `verify` exits with a non-zero status if any check fails.
 
@@ -66,6 +78,6 @@ python -m kolibration_patterngen verify --set probe --out out/probe
 ## Licences
 
 - Code: GPL-3.0 (see repository `LICENSE`).
-- Generated pattern videos: CC0 1.0 (see repository `LICENSES/CC0-1.0.txt`).
+- Generated pattern videos and test images: CC0 1.0 (see repository `LICENSES/CC0-1.0.txt`).
 - `kolibration_patterngen/fonts/DejaVuSans.ttf`: Bitstream Vera / DejaVu
   licence, see `kolibration_patterngen/fonts/LICENSE-DejaVu.txt`.

@@ -285,18 +285,26 @@ in full range. The video patterns therefore say nothing about photos. Found on t
   larger ones on demand only with `PHOTOPRISM_THUMB_UNCACHED=true`; `PHOTOPRISM_THUMB_COLOR=auto` converts
   Display P3 to sRGB but keeps other profiles.
 
-Image pack (PNG, 8-bit RGB, full range, sRGB unless stated), generated and verified like the videos:
+Image pack (PNG, 8-bit RGB, full range, sRGB unless stated), generated and verified like the videos
+(`python -m kolibration_patterngen verify --set images`; implemented in 0.3.0):
 
 | # | Image | Purpose |
 |---|---|---|
-| I01 | Levels: steps 1–20 on black (0), 235–254 on white (255) | Range of the GUI/picture path |
-| I02 | Resolution 3840x2160: 1-pixel gratings, border, overscan outlines | Do photos reach the TV in 4K? |
-| I03 | Resolution 1920x1080 | Same at 1080p |
-| I04 | Eye gamma check (lines vs solid patches, gamma 1.8–2.6 and the sRGB curve) | Photos are sRGB (≈ 2.2): how does the TV render them? |
-| I05 | Colour patches in sRGB, and the same picture converted to Display P3 with an embedded ICC profile | Does anything in the chain apply colour management? |
+| I01 | Levels 3840x2160: steps 1, 2, 3, 4, 6, 8, 10, 12, 16, 20 on black (0); 230, 235, 240, 244, 247, 249, 251, 252, 253, 254 on white (255) | Range of the GUI/picture path |
+| I02 | Resolution 3840x2160: 1- and 2-pixel gratings, checkerboard, 4-line border, overscan outlines 1/2/3/5 % | Do photos reach the TV pixel for pixel in 4K? |
+| I03 | Resolution 1920x1080, same layout | Same at 1080p (the GUI resolution of the owner's setup) |
+| I04 | Eye gamma 3840x2160: 1-pixel line surround (mean = half of white) around solid patches for gamma 1.8, 2.0, 2.2, 2.4, 2.6 and the sRGB curve (values 174, 180, 186, 191, 195, 188) | Photos are sRGB (≈ 2.2): how does the chain render them? |
+| I05 | Eye gamma 1920x1080 | Same, valid only where I03 is crisp |
+| I06 | Colour patches (primaries, secondaries, 75 % primaries, skin tones, sky) and R/G/B ramps, sRGB | Colour rendering of photos |
+| I07 | The same picture converted to Display P3, with an embedded ICC profile | Does anything in the chain apply colour management? |
 
-Two ways to use it: from Kolibration (Kodi's picture viewer: the Kodi path), and uploaded to a PhotoPrism
-album viewed with kodiprism (the whole real chain, including PhotoPrism's resizing and JPEG re-encoding).
+Every PNG carries an ICC profile built by the generator (sRGB or Display P3: matrix/TRC, Bradford-adapted to
+D50, sRGB tone curve), checked against colour-science and LittleCMS; no gAMA/cHRM/sRGB/text/time chunks, so
+the files are reproducible byte for byte.
+
+Two ways to use it: from Kolibration (*Photo and slideshow test images*: Kodi's picture viewer, one image or
+a slideshow in a fixed order), and `Kolibration-images.zip` uploaded to a PhotoPrism album viewed with
+kodiprism (the whole real chain, including PhotoPrism's resizing and JPEG re-encoding).
 
 ## 5. Pattern generator and triple check
 
@@ -499,6 +507,7 @@ patterns (§4.1) and HDR variants (§4.2). The guided procedure (Phase 4) follow
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
 | 2026-12-06 | Add P05 cadence to the probe set; eye gamma check (S11, I04); image pack for photos (§4.4); results capture for Phase 1 |
+| 2026-12-06 | 0.3.0 image pack I01–I07 (two sizes for resolution and gamma, I07 = I06 in Display P3 with ICC). Images open with the builtins `ShowPicture` / `SlideShow(dir,notrandom)`, the only builtins allowed (they change no setting); questions asked when the picture viewer closes |
 | 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |
 | 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`, locally and in GitHub Actions |
 | 2026-12-06 | Kodi repository from the start (`repository.kolibration`, `repo` branch via raw.githubusercontent), as in kodiprism; releases created automatically when the add-on version changes on `main` |

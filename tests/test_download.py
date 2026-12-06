@@ -30,10 +30,14 @@ def test_accepted_download_then_plays():
 
 def test_progress_dialog():
     s.run("?action=download", handle=-1)
-    ups = [p for p in s.LOG["progress"] if p[0] == "update"]
-    assert s.LOG["progress"][0] == ("create", s.L("downloading")) and s.LOG["progress"][-1] == ("close",)
+    first = s.LOG["progress"][:s.LOG["progress"].index(("close",)) + 1]
+    second = s.LOG["progress"][len(first):]
+    ups = [p for p in first if p[0] == "update"]
+    assert first[0] == ("create", s.L("downloading")) and first[-1] == ("close",)
     assert [u[1] for u in ups] == [0, 20, 40, 60, 80]
     assert ups[0][2] == s.L("download_file", 1, 5, s.NAMES[0])
+    assert second[0] == ("create", s.L("downloading")) and second[-1] == ("close",), "then the test images"
+    assert [p[2] for p in second if p[0] == "update"][0] == s.L("download_file", 1, 7, s.IMAGE_NAMES[0])
 
 
 def test_cancel_keeps_the_folder_incomplete():

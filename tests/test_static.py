@@ -18,9 +18,12 @@ LANG = os.path.join(RES, "language")
 addon = ET.parse(os.path.join(ADDON, "addon.xml")).getroot()
 settings = ET.parse(os.path.join(RES, "settings.xml")).getroot()
 code = open(os.path.join(RES, "lib", "plugin.py"), encoding="utf-8").read()
+service_code = open(os.path.join(RES, "lib", "service_main.py"), encoding="utf-8").read()
 po_text = open(os.path.join(LANG, "resource.language.en_gb", "strings.po"), encoding="utf-8").read()
 PO = {int(i): en for i, en in re.findall(r'msgctxt "#(\d+)"\nmsgid "(.*)"\nmsgstr ""', po_text)}
 probe = json.load(open(os.path.join(RES, "data", "probe.json"), encoding="utf-8"))
+images = json.load(open(os.path.join(RES, "data", "images.json"), encoding="utf-8"))
+ALL = probe["patterns"] + images["patterns"]
 
 
 def test_addon_identity():
@@ -45,7 +48,20 @@ def test_service_extension():
     ext = addon.find("extension[@point='xbmc.service']")
     assert ext is not None and ext.get("library") == "service.py"
     assert ext.get("start") is None, "the Omega schema has no 'start' attribute: Kodi starts services at login"
-    assert "executebuiltin" not in code, "the add-on never changes Kodi's player state through builtins (repeat...)"
+
+
+
+def test_builtins_only_show_pictures():
+    """The add-on never changes Kodi's player state or settings through builtins (repeat, shuffle...):
+    the only builtins are the two that open the picture viewer."""
+    for text in (code, service_code):
+        calls = re.findall(r"executebuiltin\((.*)\)", text)
+        names = [re.match(r"""['"](\w+)\(""", c) for c in calls]
+        assert all(names), calls
+        assert {n.group(1) for n in names} <= {"ShowPicture", "SlideShow"}, calls
+    slideshow = re.findall(r"executebuiltin\((.*SlideShow.*)\)", code)
+    assert slideshow and all("notrandom" in c and "random," not in c and "recursive" not in c for c in slideshow), \
+        "the slideshow keeps its order without touching the Randomise setting"
 
 
 def test_only_english():
@@ -69,7 +85,7 @@ ALL_CODE = code + TEXTS + SERVICE
 
 def test_ui_strings_exist():
     used = {int(i) for i in STR_IDS.values()}
-    for p in probe["patterns"]:
+    for p in ALL:
         used |= {p["title"]} | {p["text"] + k for k in range(6)}
         for q in p["questions"]:
             used |= {q["text"]} | {o["label"] for o in q["options"] if "label" in o}
@@ -109,8 +125,8 @@ def test_placeholders_match_the_calls():
 
 
 def test_pattern_texts_are_complete():
-    """Every pattern has its six texts, and its hint is short enough for a notification."""
-    for p in probe["patterns"]:
+    """Every pattern and test image has its six texts, and its hint is short enough for a notification."""
+    for p in ALL:
         texts = [PO[p["text"] + k] for k in range(6)]
         assert all(len(t) > 20 for t in texts), p["id"]
         assert len(texts[5]) <= 120, "%s: the hint must fit a notification" % p["id"]
@@ -154,11 +170,38 @@ def test_pattern_files_match_the_generator():
 
 
 def test_pack_url_points_at_the_repository_branch():
-    default = settings.find(".//setting[@id='pack_url']").findtext("default")
     repo = ET.parse(os.path.join(ROOT, "repository.kolibration", "addon.xml")).getroot()
     datadir = repo.find(".//datadir").text
-    assert default == datadir + "packs/%s/" % probe["pack"]
-    assert default.startswith("https://")
+    for setting, pack in (("pack_url", probe), ("image_pack_url", images)):
+        default = settings.find(".//setting[@id='%s']" % setting).findtext("default")
+        assert default == datadir + "packs/%s/" % pack["pack"]
+        assert default.startswith("https://")
+    workflow = open(os.path.join(ROOT, ".github", "workflows", "repo.yml"), encoding="utf-8").read()
+    assert "dist/repo/packs/%s/" % images["pack"] in workflow, "repo.yml publishes the images where the add-on looks"
+
+
+def test_image_files_match_the_generator():
+    """images.json names exactly the PNG files tools/patterngen produces for the image set."""
+    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "images.py"),
+               encoding="utf-8").read()
+    generated = sorted(set(re.findall(r'"(I\d\d_[a-z0-9_]+)"', src)))
+    assert sorted(p["file"][:-4] for p in images["patterns"]) == generated
+    assert all(p["file"].endswith(".png") for p in images["patterns"])
+    assert len({p["id"] for p in ALL}) == len(ALL), "ids are unique across probe patterns and images"
+
+
+def test_pattern_settings_exist():
+    """Every Kodi and TV setting a pattern or image names has a location in the data files."""
+    kodi = json.load(open(os.path.join(RES, "data", "kodi_settings.json"), encoding="utf-8"))
+    profiles = json.load(open(os.path.join(RES, "data", "tv_profiles.json"), encoding="utf-8"))["profiles"]
+    samsung = {s["id"] for s in profiles[0]["settings"]}
+    generic = {s["id"] for s in profiles[-1]["settings"]}
+    for p in ALL:
+        assert set(p.get("kodi", [])) <= set(kodi), p["id"]
+        assert set(p["tv"]) <= samsung and set(p["tv"]) <= generic, p["id"]
+        for q in p["questions"]:
+            assert q["text"] in PO and q["type"] in ("select", "multi")
+            assert all(("label" in o and o["label"] in PO) or o.get("value") for o in q["options"])
 
 
 def test_artwork():

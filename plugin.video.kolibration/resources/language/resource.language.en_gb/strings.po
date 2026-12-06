@@ -36,6 +36,14 @@ msgctxt "#30007"
 msgid "Download timeout (seconds)"
 msgstr ""
 
+msgctxt "#30008"
+msgid "Image pack address"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Image folder"
+msgstr ""
+
 msgctxt "#30010"
 msgid "TV"
 msgstr ""
@@ -61,7 +69,7 @@ msgid "Phase 1"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Ask what you saw when a pattern stops"
+msgid "Ask what you saw when a pattern or a test image is closed"
 msgstr ""
 
 msgctxt "#30100"
@@ -92,6 +100,18 @@ msgctxt "#30106"
 msgid "Show instructions"
 msgstr ""
 
+msgctxt "#30107"
+msgid "Photo and slideshow test images"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Slideshow of all the test images"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Show without instructions"
+msgstr ""
+
 msgctxt "#30110"
 msgid "P01 - SDR levels (3840x2160)"
 msgstr ""
@@ -110,6 +130,34 @@ msgstr ""
 
 msgctxt "#30118"
 msgid "P05 - Cadence (1920x1080)"
+msgstr ""
+
+msgctxt "#30120"
+msgid "I01 - Levels for photos (3840x2160)"
+msgstr ""
+
+msgctxt "#30121"
+msgid "I02 - Resolution for photos (3840x2160)"
+msgstr ""
+
+msgctxt "#30122"
+msgid "I03 - Resolution for photos (1920x1080)"
+msgstr ""
+
+msgctxt "#30123"
+msgid "I04 - Gamma by eye (3840x2160)"
+msgstr ""
+
+msgctxt "#30124"
+msgid "I05 - Gamma by eye (1920x1080)"
+msgstr ""
+
+msgctxt "#30125"
+msgid "I06 - Colour (sRGB)"
+msgstr ""
+
+msgctxt "#30126"
+msgid "I07 - Colour (Display P3 with ICC profile)"
 msgstr ""
 
 msgctxt "#30130"
@@ -174,6 +222,10 @@ msgstr ""
 
 msgctxt "#30145"
 msgid "Pattern folder: %s"
+msgstr ""
+
+msgctxt "#30146"
+msgid "Slideshow of the test images, in order. Back ends it."
 msgstr ""
 
 msgctxt "#30150"
@@ -310,6 +362,10 @@ msgstr ""
 
 msgctxt "#30195"
 msgid "TV model: %s"
+msgstr ""
+
+msgctxt "#30196"
+msgid "Image pack: %s"
 msgstr ""
 
 msgctxt "#30400"
@@ -456,6 +512,10 @@ msgctxt "#30455"
 msgid "Watch out"
 msgstr ""
 
+msgctxt "#30456"
+msgid "In Kodi"
+msgstr ""
+
 msgctxt "#30460"
 msgid "Prepare the TV first"
 msgstr ""
@@ -473,11 +533,11 @@ msgid "In Kodi: open Check Kodi settings in Kolibration and fix every CHECK item
 msgstr ""
 
 msgctxt "#30470"
-msgid "Phase 1 results"
+msgid "Results"
 msgstr ""
 
 msgctxt "#30471"
-msgid "No results yet: play a probe pattern and answer the questions when you stop it."
+msgid "No results yet: show a probe pattern or a test image and answer the questions when you close it."
 msgstr ""
 
 msgctxt "#30472"
@@ -485,11 +545,11 @@ msgid "Clear the results"
 msgstr ""
 
 msgctxt "#30473"
-msgid "Delete all the saved Phase 1 results?"
+msgid "Delete all the saved results?"
 msgstr ""
 
 msgctxt "#30474"
-msgid "Answers saved in Phase 1 results"
+msgid "Answers saved in Results"
 msgstr ""
 
 msgctxt "#30475"
@@ -497,7 +557,7 @@ msgid "not answered"
 msgstr ""
 
 msgctxt "#30476"
-msgid "HDMI output while playing: %s"
+msgid "HDMI output while it was shown: %s"
 msgstr ""
 
 msgctxt "#30477"
@@ -602,4 +662,152 @@ msgstr ""
 
 msgctxt "#30533"
 msgid "Jerky, irregular rhythm"
+msgstr ""
+
+msgctxt "#30540"
+msgid "Top row: the first step you can see"
+msgstr ""
+
+msgctxt "#30541"
+msgid "Bottom row: the last step still distinct from white"
+msgstr ""
+
+msgctxt "#30542"
+msgid "Which square blends into its lines?"
+msgstr ""
+
+msgctxt "#30543"
+msgid "Are the lines around the squares crisp?"
+msgstr ""
+
+msgctxt "#30544"
+msgid "Do I06 and I07 look the same?"
+msgstr ""
+
+msgctxt "#30545"
+msgid "What looks wrong?"
+msgstr ""
+
+msgctxt "#30560"
+msgid "Between two squares"
+msgstr ""
+
+msgctxt "#30561"
+msgid "I07 is duller"
+msgstr ""
+
+msgctxt "#30562"
+msgid "I07 is more saturated"
+msgstr ""
+
+msgctxt "#30563"
+msgid "Bands in the ramps"
+msgstr ""
+
+msgctxt "#30564"
+msgid "Flat patches (clipped colours)"
+msgstr ""
+
+msgctxt "#30565"
+msgid "Skin tones look wrong"
+msgstr ""
+
+msgctxt "#30566"
+msgid "Nothing"
+msgstr ""
+
+msgctxt "#30600"
+msgid "Checks black and white levels on the path photos take (Kodi's picture viewer, kodiprism), which is not the video path tested by P01."
+msgstr ""
+
+msgctxt "#30601"
+msgid "Top row: steps 2 to 20 visible above black, step 1 at most faintly. Bottom row: every step up to 252 or higher distinct from the white below."
+msgstr ""
+
+msgctxt "#30602"
+msgid "Set Brightness and Contrast with P01 first. If P01 is right and this image is not, something in the photo path changes the levels: no steps on black = crushed blacks, grey black = raised blacks."
+msgstr ""
+
+msgctxt "#30603"
+msgid "The first step you can see on black and the last step still distinct from white."
+msgstr ""
+
+msgctxt "#30604"
+msgid "Look from your usual seat with the room as dark as usual. Do not change Brightness for this image alone: films would then be wrong."
+msgstr ""
+
+msgctxt "#30605"
+msgid "I01 levels: find the first step above black and the last step below white. Back closes the image."
+msgstr ""
+
+msgctxt "#30610"
+msgid "Checks whether photos reach the TV pixel for pixel or are scaled on the way, by Kodi, the photo server or the TV."
+msgstr ""
+
+msgctxt "#30611"
+msgid "In the image that matches Kodi's interface resolution, the five grids are crisp black and white lines and the four border lines are all visible."
+msgstr ""
+
+msgctxt "#30612"
+msgid "Kodi shows pictures at its interface resolution, not at the video resolution: with a 1920x1080 interface, I02 is reduced and I03 is shown pixel for pixel. Picture size on the TV: no overscan. Sharpness at the TV's neutral value avoids halos."
+msgstr ""
+
+msgctxt "#30613"
+msgid "For I02 and I03: whether the grids are crisp, and how many border lines you see on the worst side."
+msgstr ""
+
+msgctxt "#30614"
+msgid "Grey or moire grids in the image larger than the interface are expected, not a fault. Pan and zoom effects in a slideshow move and blur the image: judge the image shown on its own."
+msgstr ""
+
+msgctxt "#30615"
+msgid "I02/I03 resolution: crisp grids = pixel for pixel; grey or moire = scaled. Back closes the image."
+msgstr ""
+
+msgctxt "#30620"
+msgid "Estimates by eye the overall gamma of the photo chain (viewer, player and TV), without instruments."
+msgstr ""
+
+msgctxt "#30621"
+msgid "From a few metres, one square blends into its lined surround. Photos are made for sRGB (close to 2.2), so on a TV set up for photos the square that blends is near 2.2 or sRGB."
+msgstr ""
+
+msgctxt "#30622"
+msgid "If the square that blends is far from 2.2 or sRGB, change the TV's Gamma one step at a time and look again. Films in a dark room often use 2.4: photos then look darker than intended."
+msgstr ""
+
+msgctxt "#30623"
+msgid "The square that blends best, or the two squares it falls between."
+msgstr ""
+
+msgctxt "#30624"
+msgid "The lines must be crisp: use the image that matches Kodi's interface resolution (see I02 and I03). Dynamic contrast and light sensors change the result: prepare the TV first."
+msgstr ""
+
+msgctxt "#30625"
+msgid "I04/I05 gamma: step back until one square blends into its lines; that is the gamma. Back closes the image."
+msgstr ""
+
+msgctxt "#30630"
+msgid "Checks colours for photos, and whether the viewer applies the colour profile stored in a picture."
+msgstr ""
+
+msgctxt "#30631"
+msgid "I06 and I07 look the same. Full colours without flat patches, natural skin tones, smooth ramps from dark to full colour."
+msgstr ""
+
+msgctxt "#30632"
+msgid "If I07 looks duller than I06, the viewer ignores colour profiles: keep or export photos in sRGB. Colours too strong or tinted point to the TV's picture mode, colour tone and Colour and Tint."
+msgstr ""
+
+msgctxt "#30633"
+msgid "Whether I06 and I07 look the same, any colour that looks wrong and any ramp with visible bands."
+msgstr ""
+
+msgctxt "#30634"
+msgid "Compare the two images one right after the other. Vivid modes and wide colour settings make every colour look stronger: use the picture mode chosen in Prepare the TV."
+msgstr ""
+
+msgctxt "#30635"
+msgid "I06/I07 colour: the two images should look the same; I07 duller = colour profiles ignored. Back closes it."
 msgstr ""

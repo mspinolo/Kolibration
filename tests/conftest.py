@@ -20,7 +20,7 @@ def clean_state():
     import support as s
     from resources.lib import hdmi
     s.SETTINGS.clear()
-    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL)
+    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL, image_pack_url=s.IMAGE_SERVER_URL)
     for k in s.LOG:
         s.LOG[k].clear()
     s.YESNO["value"] = True
@@ -32,7 +32,7 @@ def clean_state():
     s.PLAYER.update({"start_after": 1, "checks": 0, "playing": False, "file": None, "time": 0.0, "total": 0.0,
                      "stops": 0, "seeks": [], "raise": False})
     s.MONITOR.update(abort=False, waits=0, ticks=None, hook=None)
-    s.COND["fullscreen"] = True
+    s.COND.update(fullscreen=True, slideshow=False)
     s.WINDOW.clear()
     s.KODI_SETTINGS.clear()
     s.KODI_SETTINGS.update({k: (list(v) if isinstance(v, list) else v)

@@ -49,8 +49,24 @@ over SSH) and the observations below.
 | P04 HDR10 levels 2160p | | HDR badge on the TV? Top: first visible bar? Bottom: highest patch still distinct from its neighbour? | |
 | P05 Cadence 1080p | | Even rhythm, smooth (interpolation) or irregular long-short rhythm (3:2 pulldown)? | |
 
+### Photo and slideshow test images (0.3.0)
+
+Kodi's GUI on the Beelink is 1920x1080 60 Hz: pictures are expected to be shown at that resolution.
+
+| Image / check | Observations | Verdict |
+|---|---|---|
+| Download of the image pack (7 files) | | |
+| I01 levels: first step visible on black, last step distinct from white | | |
+| I02 resolution 3840x2160: grids crisp or grey/moire (expected grey with a 1080p GUI)? Border lines | | |
+| I03 resolution 1920x1080: grids crisp? Border lines per side? | | |
+| I04 / I05 gamma: which square blends into its lines? Lines crisp? | | |
+| I06 / I07 colour: do they look the same? (I07 duller = no colour management) | | |
+| Slideshow: order I01 → I07, pan and zoom effects on or off, transitions | | |
+| Questions asked when the picture viewer closes; HDMI mode recorded (1920x1080 @ 60 Hz expected) | | |
+| `Kolibration-images.zip` in a PhotoPrism album, viewed with kodiprism: same answers as in Kolibration? | | |
+
 From 0.2.0 the add-on asks these questions itself when a pattern stops and records the HDMI mode: paste
-the content of *Phase 1 results* (or `results.txt` from the add-on data folder) here.
+the content of *Results* (or `results.txt` from the add-on data folder) here.
 
 ### Conclusions
 
