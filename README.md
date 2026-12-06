@@ -5,8 +5,8 @@ contrast, colour, sharpness and overscan, in SDR and HDR10, using test patterns
 generated and verified by this project. Free third-party pattern sets can
 optionally be downloaded.
 
-**Status:** version 0.4 — probe patterns that check the playback chain (Kodi → HDMI → TV), Phase 2 SDR
-calibration patterns, and test images for photos and slideshows. See the [plan](docs/PLAN.md).
+**Status:** version 0.5 — probe patterns that check the playback chain (Kodi → HDMI → TV), Phase 2 SDR and
+HDR10 calibration patterns, and test images for photos and slideshows. See the [plan](docs/PLAN.md).
 
 - Add-on id: `plugin.video.kolibration` · Kodi 21 "Omega" (target), 22 "Piers" (tested)
 - Repository add-on: `repository.kolibration`
@@ -29,7 +29,7 @@ folder* in the settings and point it to folders holding the packs with their `SH
 **Alternative: a single zip** from the [Releases](https://github.com/mspinolo/Kolibration/releases) page with
 *Install from zip file*. Updates are then manual.
 
-## Using it (version 0.4)
+## Using it (version 0.5)
 
 - **Prepare the TV first**: a checklist with the menu paths of your TV model.
 - **Phase 1 probe patterns**: five clips (SDR levels, SDR geometry at 2160p and 1080p, HDR10 levels,
@@ -38,6 +38,9 @@ folder* in the settings and point it to folders holding the packs with their `SH
 - **Phase 2: SDR calibration patterns**: PLUGE (Brightness), white clipping per colour (Contrast), 75 %
   colour bars with blue-only mode (Colour, Tint), grey steps and ramp, saturation steps, uniformity, gamma by
   eye. Use them after the probe patterns pass.
+- **Phase 2: HDR10 calibration patterns**: HDR PLUGE, highlights with three metadata versions (how the TV
+  tone-maps), PQ grey steps and ramp, gamut (BT.709 / P3 / BT.2020 colours), highlight clipping per colour.
+  Use them after P04 shows that the TV switches to HDR.
 - **Photo and slideshow test images**: levels, resolution (3840x2160 and 1920x1080), gamma by eye, colour
   (sRGB, and Display P3 with an ICC profile), shown in Kodi's picture viewer one by one or as a slideshow.
 - **Results**: when a pattern stops or an image is closed, a few quick questions; the answers are saved with

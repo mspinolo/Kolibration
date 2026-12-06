@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.kolibration" name="Kolibration" version="0.4.0" provider-name="mspinolo">
+<addon id="plugin.video.kolibration" name="Kolibration" version="0.5.0" provider-name="mspinolo">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -9,8 +9,8 @@
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">TV calibration with verified test patterns</summary>
-    <description lang="en_GB">Kolibration guides you through calibrating your TV's brightness, contrast, colour, sharpness and overscan in SDR and HDR10, using test pattern videos generated and verified by the project. It plays the Phase 1 probe patterns that check the playback chain and the Phase 2 SDR calibration patterns, shows test images for photos and slideshows in Kodi's picture viewer, checks the Kodi settings that affect the picture and shows where to find the TV settings. Kodi is a registered trademark of the XBMC Foundation; this add-on is not affiliated with or endorsed by the XBMC Foundation.</description>
-    <news>0.4.0: Phase 2 SDR calibration patterns: PLUGE for Brightness (ITU-R BT.814), white clipping also per colour for Contrast, 75% colour bars for Colour and Tint with blue-only mode, grey steps and ramp, saturation steps, uniformity fields and gamma by eye for video. Each with instructions, TV menu paths and questions.</news>
+    <description lang="en_GB">Kolibration guides you through calibrating your TV's brightness, contrast, colour, sharpness and overscan in SDR and HDR10, using test pattern videos generated and verified by the project. It plays the Phase 1 probe patterns that check the playback chain and the Phase 2 SDR and HDR10 calibration patterns, shows test images for photos and slideshows in Kodi's picture viewer, checks the Kodi settings that affect the picture and shows where to find the TV settings. Kodi is a registered trademark of the XBMC Foundation; this add-on is not affiliated with or endorsed by the XBMC Foundation.</description>
+    <news>0.5.0: Phase 2 HDR10 calibration patterns: HDR PLUGE (ITU-R BT.2111 levels), highlights in cd/m² with three metadata versions (1000, 4000, 10000 cd/m²) to see the TV's tone mapping, PQ grey steps and ramp, gamut (BT.709, P3 and BT.2020 colours) and highlight clipping per colour. Each with instructions, the TV's HDR settings and questions.</news>
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <website>https://github.com/mspinolo/Kolibration</website>

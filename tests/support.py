@@ -28,6 +28,10 @@ with open(os.path.join(ADDON_DIR, "resources", "data", "sdr.json"), encoding="ut
     SDR = json.load(_fh)
 SDR_NAMES = [p["file"] for p in SDR["patterns"]]
 SDR_FILES = {n: (b"\x00\x00\x00\x18ftypisom fake sdr " + n.encode()) * 50 for n in SDR_NAMES}
+with open(os.path.join(ADDON_DIR, "resources", "data", "hdr.json"), encoding="utf-8") as _fh:
+    HDR = json.load(_fh)
+HDR_NAMES = [p["file"] for p in HDR["patterns"]]
+HDR_FILES = {n: (b"\x00\x00\x00\x18ftypisom fake hdr " + n.encode()) * 50 for n in HDR_NAMES}
 
 
 def sums_text(files):
@@ -36,11 +40,12 @@ def sums_text(files):
 
 # -- fake pattern server -------------------------------------------------------------------------
 
-SERVER = {"files": {}, "image_files": {}, "sdr_files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
+SERVER = {"files": {}, "image_files": {}, "sdr_files": {}, "hdr_files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
 
 
 def reset_server():
-    SERVER.update(files=dict(FILES), image_files=dict(IMAGE_FILES), sdr_files=dict(SDR_FILES), sums=None, mode={},
+    SERVER.update(files=dict(FILES), image_files=dict(IMAGE_FILES), sdr_files=dict(SDR_FILES),
+                  hdr_files=dict(HDR_FILES), sums=None, mode={},
                   requests=[], delay=0.0)
 
 
@@ -51,7 +56,8 @@ class _Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         name = self.path.rsplit("/", 1)[-1]
         files = (SERVER["image_files"] if self.path.startswith("/packs/images/")
-                 else SERVER["sdr_files"] if self.path.startswith("/packs/sdr/") else SERVER["files"])
+                 else SERVER["sdr_files"] if self.path.startswith("/packs/sdr/")
+                 else SERVER["hdr_files"] if self.path.startswith("/packs/hdr/") else SERVER["files"])
         SERVER["requests"].append(name)
         mode = SERVER["mode"].get(name)
         if mode == "slow" or SERVER["delay"]:
@@ -84,6 +90,7 @@ threading.Thread(target=_httpd.serve_forever, daemon=True).start()
 SERVER_URL = "http://127.0.0.1:%d/packs/probe/" % _httpd.server_address[1]
 IMAGE_SERVER_URL = "http://127.0.0.1:%d/packs/images/" % _httpd.server_address[1]
 SDR_SERVER_URL = "http://127.0.0.1:%d/packs/sdr/" % _httpd.server_address[1]
+HDR_SERVER_URL = "http://127.0.0.1:%d/packs/hdr/" % _httpd.server_address[1]
 reset_server()
 
 # -- packs on disk -------------------------------------------------------------------------------------
@@ -99,6 +106,10 @@ def image_dir():
 
 def sdr_dir():
     return os.path.join(PROFILE, "packs", SDR["pack"])
+
+
+def hdr_dir():
+    return os.path.join(PROFILE, "packs", HDR["pack"])
 
 
 def install_pack(folder, files=None, with_sums=True, corrupt=()):

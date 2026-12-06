@@ -19,7 +19,7 @@ ADDON = xbmcaddon.Addon()
 T = texts.Texts(ADDON.getLocalizedString)
 # pack name -> (setting with the download address, setting with the local folder)
 PACK_SETTINGS = {"probe": ("pack_url", "local_folder"), "sdr": ("sdr_pack_url", "local_sdr_folder"),
-                 "images": ("image_pack_url", "local_image_folder")}
+                 "hdr": ("hdr_pack_url", "local_hdr_folder"), "images": ("image_pack_url", "local_image_folder")}
 PLAY_WAIT_STEPS, PLAY_WAIT_SECONDS = 40, 0.25
 
 
@@ -216,6 +216,7 @@ class Plugin(object):
         self.add_item(L("prep_item"), self.url(action="prep"), False)
         self.add_item(L("root_probe"), self.url(action="probe"), True)
         self.add_item(L("root_sdr"), self.url(action="sdr"), True)
+        self.add_item(L("root_hdr"), self.url(action="hdr"), True)
         self.add_item(L("root_images"), self.url(action="images"), True)
         for key, action in (("root_check", "check_kodi"), ("root_tv", "tv_settings")):
             self.add_item(L(key), self.url(action=action), False)
@@ -318,6 +319,7 @@ class Plugin(object):
             L("pattern_folder", folder or "-"),
             L("pack_status", self.pack_status(catalog.probe())),
             L("sdr_pack_status", self.pack_status(catalog.sdr())),
+            L("hdr_pack_status", self.pack_status(catalog.hdr())),
             L("image_pack_status", self.pack_status(catalog.images())),
         ]
         return "\n".join(lines)
@@ -337,6 +339,8 @@ class Plugin(object):
             return self.pattern_list(catalog.probe(), "root_probe")
         if action == "sdr":
             return self.pattern_list(catalog.sdr(), "root_sdr")
+        if action == "hdr":
+            return self.pattern_list(catalog.hdr(), "root_hdr")
         if action == "images":
             return self.images_list()
         pattern = catalog.pattern(self.params.get("id", ""))
@@ -366,7 +370,7 @@ class Plugin(object):
             if self.local_mode():
                 notify(L("pattern_folder", self.folder() or "-"), error=False)
             else:
-                for pack in catalog.packs():  # probe patterns, Phase 2 patterns, test images
+                for pack in catalog.packs():  # probe patterns, Phase 2 SDR and HDR patterns, test images
                     if not self.download(pack):
                         break
         elif action == "support":

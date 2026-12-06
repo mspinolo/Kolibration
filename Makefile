@@ -39,6 +39,8 @@ patterns: decoders
 	cd tools/patterngen && $(PY) -m kolibration_patterngen verify --set probe --out out/probe
 	cd tools/patterngen && $(PY) -m kolibration_patterngen generate --set sdr --out out/sdr
 	cd tools/patterngen && $(PY) -m kolibration_patterngen verify --set sdr --out out/sdr
+	cd tools/patterngen && $(PY) -m kolibration_patterngen generate --set hdr --out out/hdr
+	cd tools/patterngen && $(PY) -m kolibration_patterngen verify --set hdr --out out/hdr
 	cd tools/patterngen && $(PY) -m kolibration_patterngen generate --set images --out out/images
 	cd tools/patterngen && $(PY) -m kolibration_patterngen verify --set images --out out/images
 

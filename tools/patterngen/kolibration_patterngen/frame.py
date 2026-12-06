@@ -120,6 +120,8 @@ class Frame:
         font = _font(size)
         probe = ImageDraw.Draw(Image.new("L", (1, 1)))
         bx0, by0, bx1, by1 = probe.textbbox((x, y), text, font=font, anchor=anchor)
+        if bx0 < 0 or by0 < 0 or bx1 > self.fmt.width or by1 > self.fmt.height:
+            raise ValueError(f"text {text[:40]!r} does not fit in the frame")
         bx0, by0 = max(int(bx0) - 2, 0), max(int(by0) - 2, 0)
         bx1, by1 = min(int(bx1) + 2, self.fmt.width), min(int(by1) + 2, self.fmt.height)
         mask_img = Image.new("L", (bx1 - bx0, by1 - by0), 0)

@@ -84,6 +84,21 @@
      "id": "rgb_only",
      "name": "RGB Only Mode",
      "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "hdr_plus",
+     "name": "HDR+ Mode: off",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "hdr_gamma",
+     "name": "Gamma: ST.2084 level (shown while HDR plays)",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "colour_space",
+     "name": "Colour Space: Auto",
+     "path": "Settings > Picture > Expert Settings > Colour Space Settings"
     }
    ]
   },
@@ -166,6 +181,21 @@
     {
      "id": "rgb_only",
      "name": "Blue only / RGB only mode, if present",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "hdr_plus",
+     "name": "HDR enhancement modes (HDR+, dynamic tone mapping): off to start",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "hdr_gamma",
+     "name": "HDR brightness or ST.2084 / PQ level",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "colour_space",
+     "name": "Colour space / colour gamut: Auto",
      "path": "Picture settings > Expert or Advanced"
     }
    ]

@@ -72,6 +72,14 @@ msgctxt "#30016"
 msgid "Calibration pattern folder"
 msgstr ""
 
+msgctxt "#30017"
+msgid "HDR pattern address"
+msgstr ""
+
+msgctxt "#30018"
+msgid "HDR pattern folder"
+msgstr ""
+
 msgctxt "#30030"
 msgid "Phase 1"
 msgstr ""
@@ -384,6 +392,10 @@ msgctxt "#30198"
 msgid "Phase 2: SDR calibration patterns"
 msgstr ""
 
+msgctxt "#30199"
+msgid "Phase 2: HDR10 calibration patterns"
+msgstr ""
+
 msgctxt "#30200"
 msgid "S02 - PLUGE, black level (3840x2160)"
 msgstr ""
@@ -410,6 +422,38 @@ msgstr ""
 
 msgctxt "#30206"
 msgid "S11 - Gamma by eye for video (3840x2160)"
+msgstr ""
+
+msgctxt "#30207"
+msgid "HDR pattern pack: %s"
+msgstr ""
+
+msgctxt "#30210"
+msgid "H02 - HDR PLUGE, black level"
+msgstr ""
+
+msgctxt "#30211"
+msgid "H04 - Highlights, metadata 1000 cd/m²"
+msgstr ""
+
+msgctxt "#30212"
+msgid "H04 - Highlights, metadata 4000 cd/m²"
+msgstr ""
+
+msgctxt "#30213"
+msgid "H04 - Highlights, metadata 10000 cd/m²"
+msgstr ""
+
+msgctxt "#30214"
+msgid "H06 - PQ grey steps and ramp"
+msgstr ""
+
+msgctxt "#30215"
+msgid "H07 - Gamut: BT.709, P3 and BT.2020 colours"
+msgstr ""
+
+msgctxt "#30216"
+msgid "H09 - Highlight clipping per colour"
 msgstr ""
 
 msgctxt "#30400"
@@ -1118,4 +1162,168 @@ msgstr ""
 
 msgctxt "#30765"
 msgid "S11 gamma: step back until one square blends into its lines; video is made for about 2.4."
+msgstr ""
+
+msgctxt "#30770"
+msgid "Are the +2% bars visible?"
+msgstr ""
+
+msgctxt "#30771"
+msgid "Did the TV switch to HDR (HDR badge or HDR picture mode)?"
+msgstr ""
+
+msgctxt "#30772"
+msgid "The last patch still distinct (cd/m²)"
+msgstr ""
+
+msgctxt "#30773"
+msgid "Do the steps merge before 1000 cd/m²?"
+msgstr ""
+
+msgctxt "#30774"
+msgid "Which columns look the same?"
+msgstr ""
+
+msgctxt "#30775"
+msgid "Which colour rows stop changing before the grey row?"
+msgstr ""
+
+msgctxt "#30780"
+msgid "Yes, near black"
+msgstr ""
+
+msgctxt "#30781"
+msgid "Yes, in the highlights"
+msgstr ""
+
+msgctxt "#30782"
+msgid "BT.709 and P3"
+msgstr ""
+
+msgctxt "#30783"
+msgid "P3 and BT.2020"
+msgstr ""
+
+msgctxt "#30784"
+msgid "BT.709 already looks over-saturated"
+msgstr ""
+
+msgctxt "#30800"
+msgid "Checks black in HDR: whether the TV shows the darkest PQ levels without crushing or lifting them."
+msgstr ""
+
+msgctxt "#30801"
+msgid "The +2% bars (80) just visible, the -2% bars (48) invisible; the bottom steps visible from about 68-70 in a dark room. Many TVs crush the first HDR steps: that is a limit of the TV, not of Kodi."
+msgstr ""
+
+msgctxt "#30802"
+msgid "Most TVs fix black in HDR. Change Brightness only if the +2% bars are invisible (raise it) or the -2% bars visible (lower it), one step at a time. On Samsung TVs the ST.2084 level and HDR+ Mode also change near black: keep HDR+ Mode off."
+msgstr ""
+
+msgctxt "#30803"
+msgid "The first visible step on the bottom row and whether the +2% bars are visible."
+msgstr ""
+
+msgctxt "#30804"
+msgid "Play P04 first: the TV must switch to HDR, otherwise this is not an HDR test. HDR picture settings are separate from SDR on most TVs: the values from S02 do not carry over."
+msgstr ""
+
+msgctxt "#30805"
+msgid "H02 HDR PLUGE: +2% bars just visible, -2% invisible. The TV must be in HDR mode."
+msgstr ""
+
+msgctxt "#30810"
+msgid "Shows where the TV clips or rolls off highlights, and how it reacts to HDR metadata: three files declaring content up to 1000, 4000 or 10000 cd/m²."
+msgstr ""
+
+msgctxt "#30811"
+msgid "Patches distinct up to about the TV's peak brightness, merging above it. With 1000 metadata many TVs keep patches distinct nearly up to their peak; with 4000 or 10000 they often roll off earlier. LCD TVs in this class reach a few hundred cd/m²."
+msgstr ""
+
+msgctxt "#30812"
+msgid "Usually nothing to adjust: tone mapping belongs to the TV. If even the 100-400 patches merge, Contrast or the ST.2084 level may be too high, or a dynamic mode is on."
+msgstr ""
+
+msgctxt "#30813"
+msgid "For each metadata version, the last patch still distinct from the next one."
+msgstr ""
+
+msgctxt "#30814"
+msgid "Large bright areas make the TV limit its brightness: compare the three files one after the other, from the same seat, after a few seconds on each."
+msgstr ""
+
+msgctxt "#30815"
+msgid "H04 highlights: find the last distinct patch, then compare the 1000/4000/10000 versions."
+msgstr ""
+
+msgctxt "#30820"
+msgid "Shows the PQ grey scale: steps in cd/m² from near black to 1000 cd/m², and a smooth ramp."
+msgstr ""
+
+msgctxt "#30821"
+msgid "Every step different from its neighbours up to the TV's peak; above it they merge (see H04). The ramp smooth, with no bands and no tint."
+msgstr ""
+
+msgctxt "#30822"
+msgid "Bands or a tint in the ramp: turn off noise reduction and dynamic contrast, and check with P04 that Kodi outputs 3840x2160 at 24 Hz."
+msgstr ""
+
+msgctxt "#30823"
+msgid "Steps that merge, and bands or a tint in the ramp."
+msgstr ""
+
+msgctxt "#30824"
+msgid "Faint stepping in a 10-bit ramp is normal; strong bands are not. Do not change Gamma to fix the ramp by eye."
+msgstr ""
+
+msgctxt "#30825"
+msgid "H06 PQ grey: distinct steps up to the TV's peak, smooth ramp without bands or tint."
+msgstr ""
+
+msgctxt "#30830"
+msgid "Checks how the TV handles wide colour: the same colours with BT.709, P3 and BT.2020 primaries inside the HDR signal."
+msgstr ""
+
+msgctxt "#30831"
+msgid "Saturation grows from the BT.709 column to P3 and BT.2020 until the TV's limit: where two columns look the same, the TV has reached its gamut. The hue stays the same along each row."
+msgstr ""
+
+msgctxt "#30832"
+msgid "Colour Space on Auto keeps BT.709 colours correct. If the BT.709 column already looks over-saturated, the TV is stretching colours: try Auto or another picture mode."
+msgstr ""
+
+msgctxt "#30833"
+msgid "Rows where two columns look identical, and any change of hue."
+msgstr ""
+
+msgctxt "#30834"
+msgid "Compare columns in the same row, not rows with each other. Vivid modes stretch every colour and hide the limit."
+msgstr ""
+
+msgctxt "#30835"
+msgid "H07 gamut: saturation grows BT.709 -> P3 -> BT.2020 until the TV's limit. Back stops it."
+msgstr ""
+
+msgctxt "#30840"
+msgid "Shows where each colour channel clips or rolls off in HDR, compared with grey."
+msgstr ""
+
+msgctxt "#30841"
+msgid "In every row the steps stay distinct up to about the TV's peak, and red, green and blue stop changing near the same patch as grey. A colour that merges much earlier shifts bright colours such as skies and skin highlights."
+msgstr ""
+
+msgctxt "#30842"
+msgid "Usually nothing to adjust: tone mapping is done by the TV. Colour Space on Auto and HDR+ Mode off avoid extra processing."
+msgstr ""
+
+msgctxt "#30843"
+msgid "For each row, the last distinct step."
+msgstr ""
+
+msgctxt "#30844"
+msgid "Bright patches make the TV limit its brightness: compare where each row stops changing, not how bright the rows look."
+msgstr ""
+
+msgctxt "#30845"
+msgid "H09 per colour: compare where each row stops changing with where the grey row stops."
 msgstr ""

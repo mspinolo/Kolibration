@@ -268,6 +268,7 @@ setting interacts with the driver on GBM is to be verified in Phase 1.
 | H6 | PQ grey ramp and steps | Banding and eye-only EOTF tracking |
 | H7 | Gamut: BT.709 and P3 patches inside BT.2020 | Check gamut handling |
 | H8 | 10% windows in cd/m² | Future meter measurements |
+| H9 | Highlight clipping per colour (R, G, B and grey, 500–10,000 cd/m²) | Does one channel clip before the others? |
 
 ### 4.3 HLG (secondary)
 
@@ -477,7 +478,9 @@ Kolibration/
 Release roadmap decided on 2026-12-06: **0.2.0** P05 cadence, new instructions, TV preparation, hints,
 guided questions and results capture; **0.3.0** image pack for photos and slideshows; **0.4.0** Phase 2 SDR
 patterns (§4.1: S02, S03, S04, S07, S08, S09, S11; S1, S5, S6 are covered by P01-P03, S10 waits for a meter);
-**0.5.0** HDR10 variants (§4.2). The guided procedure (Phase 4) follows the field results.
+**0.5.0** HDR10 set (§4.2: H02 PLUGE, H04 highlights × three metadata versions covering H3 and H4, H06,
+H07, and H9 highlight clipping per colour; H1 is covered by P04, H5 waits for sourced BT.2111 bar values,
+H8 for a meter). The guided procedure (Phase 4) follows the field results.
 | **LG** | When the LG arrives: repeat Phase 1 tests, record webOS 26 menu paths, validate the LG profile and the HDR patterns | LG profile validated |
 
 ## 10. Risks
@@ -509,6 +512,7 @@ patterns (§4.1: S02, S03, S04, S07, S08, S09, S11; S1, S5, S6 are covered by P0
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
 | 2026-12-06 | Add P05 cadence to the probe set; eye gamma check (S11, I04); image pack for photos (§4.4); results capture for Phase 1 |
+| 2026-12-06 | 0.5.0 HDR set: colours defined as linear cd/m² per channel, converted to BT.2020 primaries, PQ-encoded per channel, BT.2020 NCL matrix; P3 red is just outside BT.2020 (blue −0.12 %, clipped to 0); H04 variants differ only in ST 2086 peak and MaxCLL (MaxFALL 400); ±1 tolerance on the H06 PQ ramp only |
 | 2026-12-06 | 0.4.0 SDR set: PLUGE levels from ITU-R BT.814 (8-bit 12/16/20/235; +4 % = 99 at 10 bit in BT.2111 → 25), 75 % bars and colour patches computed from R'G'B' with the BT.709 matrix; HDR variants moved to 0.5.0 |
 | 2026-12-06 | 0.3.0 image pack I01–I07 (two sizes for resolution and gamma, I07 = I06 in Display P3 with ICC). Images open with the builtins `ShowPicture` / `SlideShow(dir,notrandom)`, the only builtins allowed (they change no setting); questions asked when the picture viewer closes |
 | 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |

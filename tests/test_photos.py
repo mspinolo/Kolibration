@@ -153,8 +153,8 @@ def test_download_action_gets_both_packs():
     assert os.path.isfile(os.path.join(s.pack_dir(), "SHA256SUMS"))
     assert os.path.isfile(os.path.join(s.image_dir(), "SHA256SUMS"))
     assert os.path.isfile(os.path.join(s.sdr_dir(), "SHA256SUMS"))
-    assert [m for icon, m in s.LOG["notes"] if icon == "info"] == [s.L("download_ok", 5), s.L("download_ok", 7),
-                                                                   s.L("download_ok", 7)]
+    assert os.path.isfile(os.path.join(s.hdr_dir(), "SHA256SUMS"))
+    assert [m for icon, m in s.LOG["notes"] if icon == "info"] == [s.L("download_ok", n) for n in (5, 7, 7, 7)]
 
 
 def test_download_stops_after_a_failure():
@@ -275,6 +275,7 @@ def test_guard_never_opened_and_new_targets():
 def test_catalogue():
     assert [p["id"] for p in catalog.all_patterns()] == ["P01", "P02", "P03", "P04", "P05",
                                                          "S02", "S03", "S04", "S07", "S08", "S09", "S11",
+                                                         "H02", "H04a", "H04b", "H04c", "H06", "H07", "H09",
                                                          "I01", "I02", "I03", "I04", "I05", "I06", "I07"]
     assert catalog.pack_of(catalog.pattern("I03"))["pack"] == "images"
     assert catalog.pack_of(catalog.pattern("P03"))["pack"] == "probe"

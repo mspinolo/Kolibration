@@ -63,6 +63,18 @@ Do these after Phase 1 (P01-P03 must pass: right range, 3840x2160 output, no ove
 | S09 Uniformity | Clouding, corners, bands at 5% and 50% | | |
 | S11 Gamma by eye | Square that blends | Gamma = | |
 
+### Phase 2 HDR10 patterns (0.5.0)
+
+First P04 must make the TV switch to HDR (badge or HDR picture mode). HDR settings are separate from SDR.
+
+| Pattern | Observations (answers are saved in Results) | Settings found | Verdict |
+|---|---|---|---|
+| H02 HDR PLUGE | TV in HDR? +2% visible? First visible step | Brightness (HDR) = | |
+| H04 highlights 1000 / 4000 / 10000 | Last distinct patch for each metadata version | ST.2084 = , HDR+ Mode = | |
+| H06 PQ grey | Merging steps, bands or tint in the ramp | | |
+| H07 gamut | Columns that look the same, hue shifts | Colour Space = | |
+| H09 per colour | Rows that stop changing before grey | | |
+
 ### Photo and slideshow test images (0.3.0)
 
 Kodi's GUI on the Beelink is 1920x1080 60 Hz: pictures are expected to be shown at that resolution.

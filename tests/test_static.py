@@ -24,7 +24,8 @@ PO = {int(i): en for i, en in re.findall(r'msgctxt "#(\d+)"\nmsgid "(.*)"\nmsgst
 probe = json.load(open(os.path.join(RES, "data", "probe.json"), encoding="utf-8"))
 images = json.load(open(os.path.join(RES, "data", "images.json"), encoding="utf-8"))
 sdr = json.load(open(os.path.join(RES, "data", "sdr.json"), encoding="utf-8"))
-ALL = probe["patterns"] + sdr["patterns"] + images["patterns"]
+hdr = json.load(open(os.path.join(RES, "data", "hdr.json"), encoding="utf-8"))
+ALL = probe["patterns"] + sdr["patterns"] + hdr["patterns"] + images["patterns"]
 
 
 def test_addon_identity():
@@ -173,12 +174,13 @@ def test_pattern_files_match_the_generator():
 def test_pack_url_points_at_the_repository_branch():
     repo = ET.parse(os.path.join(ROOT, "repository.kolibration", "addon.xml")).getroot()
     datadir = repo.find(".//datadir").text
-    for setting, pack in (("pack_url", probe), ("image_pack_url", images), ("sdr_pack_url", sdr)):
+    for setting, pack in (("pack_url", probe), ("image_pack_url", images), ("sdr_pack_url", sdr),
+                          ("hdr_pack_url", hdr)):
         default = settings.find(".//setting[@id='%s']" % setting).findtext("default")
         assert default == datadir + "packs/%s/" % pack["pack"]
         assert default.startswith("https://")
     workflow = open(os.path.join(ROOT, ".github", "workflows", "repo.yml"), encoding="utf-8").read()
-    for pack in (images, sdr):
+    for pack in (images, sdr, hdr):
         assert "dist/repo/packs/%s/" % pack["pack"] in workflow, "repo.yml publishes %s where the add-on looks" % pack["pack"]
 
 
@@ -190,11 +192,19 @@ def test_sdr_files_match_the_generator():
     assert all(p["file"].endswith(".mp4") for p in sdr["patterns"])
 
 
+def test_hdr_files_match_the_generator():
+    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "hdr.py"), encoding="utf-8").read()
+    peaks = re.search(r"METADATA_PEAKS = \[([0-9, ]+)\]", src).group(1).split(", ")
+    generated = set(re.findall(r'"(H\d\d_hdr10_[a-z_]+_2160p)"', src))
+    generated |= {"H04_hdr10_highlights_md%s_2160p" % p for p in peaks}
+    assert sorted(p["file"][:-4] for p in hdr["patterns"]) == sorted(generated)
+
+
 def test_every_pack_has_its_settings():
     """PACK_SETTINGS in plugin.py names a declared address and folder setting for every pack."""
     ids = {el.get("id") for el in settings.iter("setting")}
     table = {m[0]: (m[1], m[2]) for m in re.findall(r'"([a-z]+)": \("([a-z_]+)", "([a-z_]+)"\)', code)}
-    assert set(table) == {probe["pack"], sdr["pack"], images["pack"]}
+    assert set(table) == {probe["pack"], sdr["pack"], hdr["pack"], images["pack"]}
     for url, folder in table.values():
         assert url in ids and folder in ids
 

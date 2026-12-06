@@ -33,6 +33,10 @@ python -m kolibration_patterngen verify --set probe --out out/probe
 python -m kolibration_patterngen generate --set sdr --out out/sdr
 python -m kolibration_patterngen verify --set sdr --out out/sdr
 
+# Phase 2 HDR10 patterns (HEVC Main10, PQ, ST 2086 metadata; H04 in three metadata versions)
+python -m kolibration_patterngen generate --set hdr --out out/hdr
+python -m kolibration_patterngen verify --set hdr --out out/hdr
+
 # Test images for photos and slideshows (PNG) and Kolibration-images.zip
 python -m kolibration_patterngen generate --set images --out out/images
 python -m kolibration_patterngen verify --set images --out out/images

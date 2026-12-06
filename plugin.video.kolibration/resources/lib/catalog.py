@@ -26,9 +26,14 @@ def sdr():
     return _load("sdr.json")
 
 
+def hdr():
+    """The Phase 2 HDR10 calibration patterns: {"pack": "hdr", "patterns": [...]}."""
+    return _load("hdr.json")
+
+
 def packs():
-    """Every pack, in catalogue order: probe patterns, Phase 2 SDR patterns, test images."""
-    return [probe(), sdr(), images()]
+    """Every pack, in catalogue order: probe patterns, Phase 2 SDR and HDR10 patterns, test images."""
+    return [probe(), sdr(), hdr(), images()]
 
 
 def pack_named(name):

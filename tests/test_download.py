@@ -33,7 +33,10 @@ def test_progress_dialog():
     first = s.LOG["progress"][:s.LOG["progress"].index(("close",)) + 1]
     rest = s.LOG["progress"][len(first):]
     sdr = rest[:rest.index(("close",)) + 1]
-    second = rest[len(sdr):]
+    rest = rest[len(sdr):]
+    hdr = rest[:rest.index(("close",)) + 1]
+    second = rest[len(hdr):]
+    assert [p[2] for p in hdr if p[0] == "update"][0] == s.L("download_file", 1, 7, s.HDR_NAMES[0])
     assert [p[2] for p in sdr if p[0] == "update"][0] == s.L("download_file", 1, 7, s.SDR_NAMES[0])
     ups = [p for p in first if p[0] == "update"]
     assert first[0] == ("create", s.L("downloading")) and first[-1] == ("close",)

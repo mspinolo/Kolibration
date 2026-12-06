@@ -109,7 +109,9 @@ assumption that needs real Kodi or real hardware.
   survived at first and led to `test_check3_rejects_the_wrong_size`. On 0.4.0, six generator mutants (BT.709
   Kb, PLUGE +2 % value, chroma not drawn, chroma not validated, gamma exponent, Cr divisor) and five add-on
   mutants (SDR pack address or folder, SDR pack missing from the catalogue, SDR menu showing the probe list,
-  no SDR status in Support info): all caught.
+  no SDR status in Support info): all caught. On 0.5.0, five add-on mutants (HDR pack address or folder,
+  HDR pack missing from the catalogue, HDR menu showing the SDR list, no HDR status) and five generator
+  mutants (see the 0.5.0 commit): all caught.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
 - `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only. Its **schema
@@ -129,6 +131,21 @@ assumption that needs real Kodi or real hardware.
   continuous 16-235 ramp and 1-pixel line surrounds exact: Check 2 passes with zero tolerance on all seven
   patterns. colour-science's `RGB_to_YCbCr(..., out_int=False)` returns codes divided by 2^n - 1, not codes.
   75 % yellow comes out at Y'CbCr 168/44/136 (8 bit).
+- **[verified]** HDR set (0.5.0): x265 at QP 0 (not `lossless=1`) keeps flat 10-bit patches, colour
+  included, exact; on the 64-723 PQ ramp (about 5 pixels per code) it leaves ±1 errors in places, identical
+  in FFmpeg and libde265 and matching the in-stream MD5 hashes, so they are encoder rounding, not decoding.
+  The ramp region alone has tolerance 1. Linear BT.709 -> BT.2020 matches ITU-R BT.2087 to 1e-4; P3 red
+  (0.680, 0.320) lies just outside the BT.2020 red-green edge (blue component −0.0012).
+- **[verified]** Frame text that runs off the frame was silently clipped (the first HDR headers lost their
+  metadata at the right edge, seen on a contact sheet). `Frame.text` now raises when text does not fit;
+  the probe, SDR and image sets were unaffected.
+- **[source]** Samsung e-Manuals (2019-2023 models): HDR+ Mode in Settings > Picture > Expert Settings;
+  Gamma offers HLG / ST.2084 / BT.1886 levels depending on the input; Colour Space Auto / Native / Custom.
+  Not yet checked on the owner's The Frame 2019.
+- **[verified]** Mutation testing pitfall: a mutant with the same length as the original, written within the
+  same second as the restored file, can run from a stale `__pycache__` and look like a survivor. Run mutants
+  with `python -B` / `PYTHONDONTWRITEBYTECODE=1`. A stale cache can only fake survivors, never kills, so
+  earlier "caught" results stand.
 - **[source]** ITU-R BT.814 (HDTV PLUGE): peak white 235/940, black 16/64, slightly lighter 20/80, slightly
   darker 12/48 (8/10 bit); ITU-R BT.2111 tables list −2 % 48, +2 % 80, +4 % 99 (10 bit, narrow range).
 - **[verified]** The image pack built by CI (v0.3.0, `packs/images/`) and the one built in the development

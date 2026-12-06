@@ -1,0 +1,448 @@
+{
+ "_comment": "Phase 2 HDR10 calibration patterns (tools/patterngen --set hdr, plan section 4.2).",
+ "pack": "hdr",
+ "patterns": [
+  {
+   "id": "H02",
+   "file": "H02_hdr10_pluge_2160p.mp4",
+   "title": 30210,
+   "text": 30800,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "brightness",
+    "hdr_plus",
+    "hdr_gamma",
+    "colour_space"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "first_step",
+     "text": 30570,
+     "type": "select",
+     "options": [
+      {
+       "value": "66"
+      },
+      {
+       "value": "68"
+      },
+      {
+       "value": "70"
+      },
+      {
+       "value": "72"
+      },
+      {
+       "value": "74"
+      },
+      {
+       "value": "76"
+      },
+      {
+       "value": "78"
+      },
+      {
+       "value": "80"
+      },
+      {
+       "value": "84"
+      },
+      {
+       "value": "88"
+      },
+      {
+       "value": "99"
+      },
+      {
+       "label": 30530
+      }
+     ]
+    },
+    {
+     "id": "plus2",
+     "text": 30770,
+     "type": "select",
+     "options": [
+      {
+       "label": 30527
+      },
+      {
+       "label": 30528
+      },
+      {
+       "label": 30529
+      }
+     ]
+    },
+    {
+     "id": "hdr_mode",
+     "text": 30771,
+     "type": "select",
+     "options": [
+      {
+       "label": 30527
+      },
+      {
+       "label": 30528
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H04a",
+   "file": "H04_hdr10_highlights_md1000_2160p.mp4",
+   "title": 30211,
+   "text": 30810,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "contrast",
+    "hdr_plus",
+    "hdr_gamma",
+    "colour_space"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "last",
+     "text": 30772,
+     "type": "select",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "500"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "700"
+      },
+      {
+       "value": "800"
+      },
+      {
+       "value": "900"
+      },
+      {
+       "value": "1000"
+      },
+      {
+       "value": "1200"
+      },
+      {
+       "value": "1500"
+      },
+      {
+       "value": "2000"
+      },
+      {
+       "value": "4000"
+      },
+      {
+       "value": "10000"
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H04b",
+   "file": "H04_hdr10_highlights_md4000_2160p.mp4",
+   "title": 30212,
+   "text": 30810,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "contrast",
+    "hdr_plus",
+    "hdr_gamma",
+    "colour_space"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "last",
+     "text": 30772,
+     "type": "select",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "500"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "700"
+      },
+      {
+       "value": "800"
+      },
+      {
+       "value": "900"
+      },
+      {
+       "value": "1000"
+      },
+      {
+       "value": "1200"
+      },
+      {
+       "value": "1500"
+      },
+      {
+       "value": "2000"
+      },
+      {
+       "value": "4000"
+      },
+      {
+       "value": "10000"
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H04c",
+   "file": "H04_hdr10_highlights_md10000_2160p.mp4",
+   "title": 30213,
+   "text": 30810,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "contrast",
+    "hdr_plus",
+    "hdr_gamma",
+    "colour_space"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "last",
+     "text": 30772,
+     "type": "select",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "500"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "700"
+      },
+      {
+       "value": "800"
+      },
+      {
+       "value": "900"
+      },
+      {
+       "value": "1000"
+      },
+      {
+       "value": "1200"
+      },
+      {
+       "value": "1500"
+      },
+      {
+       "value": "2000"
+      },
+      {
+       "value": "4000"
+      },
+      {
+       "value": "10000"
+      },
+      {
+       "label": 30529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "file": "H06_hdr10_grey_steps_2160p.mp4",
+   "title": 30214,
+   "text": 30820,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "dynamic_contrast",
+    "hdr_plus",
+    "hdr_gamma",
+    "colour_space"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "merge",
+     "text": 30773,
+     "type": "select",
+     "options": [
+      {
+       "label": 30780
+      },
+      {
+       "label": 30781
+      },
+      {
+       "label": 30528
+      }
+     ]
+    },
+    {
+     "id": "ramp",
+     "text": 30577,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30563
+      },
+      {
+       "label": 30587
+      },
+      {
+       "label": 30566
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "file": "H07_hdr10_gamut_2160p.mp4",
+   "title": 30215,
+   "text": 30830,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "colour_space",
+    "picture_mode",
+    "hdr_plus"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "same",
+     "text": 30774,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30782
+      },
+      {
+       "label": 30783
+      },
+      {
+       "label": 30566
+      }
+     ]
+    },
+    {
+     "id": "wrong",
+     "text": 30545,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30589
+      },
+      {
+       "label": 30784
+      },
+      {
+       "label": 30566
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "file": "H09_hdr10_channel_clipping_2160p.mp4",
+   "title": 30216,
+   "text": 30840,
+   "format": "HDR10",
+   "width": 3840,
+   "height": 2160,
+   "tv": [
+    "colour_space",
+    "hdr_plus"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ],
+   "questions": [
+    {
+     "id": "rows",
+     "text": 30775,
+     "type": "multi",
+     "options": [
+      {
+       "label": 30580
+      },
+      {
+       "label": 30581
+      },
+      {
+       "label": 30582
+      },
+      {
+       "label": 30530
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,6 +23,12 @@
           <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
           <control type="button" format="path"><heading>30016</heading></control>
         </setting>
+        <setting id="local_hdr_folder" type="path" label="30018">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
+          <control type="button" format="path"><heading>30018</heading></control>
+        </setting>
         <setting id="local_image_folder" type="path" label="30009">
           <level>0</level><default/>
           <constraints><allowempty>true</allowempty><writable>false</writable></constraints>
@@ -46,6 +52,12 @@
           <constraints><allowempty>false</allowempty></constraints>
           <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
           <control type="edit" format="string"><heading>30015</heading></control>
+        </setting>
+        <setting id="hdr_pack_url" type="string" label="30017">
+          <level>2</level><default>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/hdr/</default>
+          <constraints><allowempty>false</allowempty></constraints>
+          <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
+          <control type="edit" format="string"><heading>30017</heading></control>
         </setting>
         <setting id="image_pack_url" type="string" label="30008">
           <level>2</level><default>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/images/</default>

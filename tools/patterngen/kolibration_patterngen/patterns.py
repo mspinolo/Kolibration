@@ -272,4 +272,9 @@ def _sdr_set():
     return sdr_set()
 
 
-SETS = {"probe": probe_set, "images": _image_set, "sdr": _sdr_set}
+def _hdr_set():
+    from .hdr import hdr_set
+    return hdr_set()
+
+
+SETS = {"probe": probe_set, "images": _image_set, "sdr": _sdr_set, "hdr": _hdr_set}

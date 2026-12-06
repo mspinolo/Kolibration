@@ -17,6 +17,7 @@ STR = {
     "where": 30155, "off": 30156,
     "root_images": 30107, "slideshow": 30108, "show_no_instr": 30109, "slideshow_hint": 30146,
     "image_pack_status": 30196, "h_kodi": 30456, "root_sdr": 30198, "sdr_pack_status": 30197,
+    "root_hdr": 30199, "hdr_pack_status": 30207,
     "refresh_off": 30160, "refresh_ok": 30161, "whitelist_missing": 30162, "whitelist_4096": 30163,
     "whitelist_ok": 30164, "mode_always": 30165, "mode_on_start_stop": 30166, "mode_on_start": 30167,
     "whitelist_empty": 30168, "pulldown_on": 30170, "double_on": 30172, "limited_off": 30173, "limited_on": 30174,

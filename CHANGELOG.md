@@ -3,6 +3,21 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.5.0] - 2026-12-06
+### Added
+- *Phase 2: HDR10 calibration patterns* (3840x2160, 23.976 fps, BT.2020, PQ, 10 bit, HEVC Main10 with
+  ST 2086 / CTA-861.3 metadata), generated and verified like the other packs: H02 HDR PLUGE (ITU-R BT.2111
+  levels 48/64/80/99, reference white 203 cd/m² per ITU-R BT.2408, steps 64-99 with cd/m²), H04 highlights
+  100-10000 cd/m² in three files that differ only in metadata (mastering peak and MaxCLL 1000, 4000, 10000),
+  H06 PQ grey steps and ramp, H07 the same colours with BT.709, P3 and BT.2020 primaries, H09 highlight
+  clipping per colour.
+- Pattern generator: HDR maths checked against colour-science and the BT.709 -> BT.2020 matrix of ITU-R
+  BT.2087. Check 2 keeps zero tolerance on every patch; the PQ ramp of H06 allows ±1 code (x265 at QP 0
+  is near-lossless).
+- Samsung profile: HDR+ Mode, ST.2084 level and Colour Space (menu paths from Samsung e-Manuals, not yet
+  checked on the owner's TV). The pack is published under `packs/hdr/`; new settings for its address and
+  local folder.
+
 ## [0.4.0] - 2026-12-06
 ### Added
 - *Phase 2: SDR calibration patterns* (3840x2160, 23.976 fps, BT.709, 8 bit), generated and verified like the
