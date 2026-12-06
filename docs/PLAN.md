@@ -8,7 +8,7 @@
 > Kodi® is a registered trademark of the XBMC Foundation. This project is not
 > affiliated with or endorsed by the XBMC Foundation.
 
-Status: **Phase 0 — foundations** · Last updated: 2026-12-06
+Status: **Phase 1 — field tests (probe set generated and verified, waiting for TV results)** · Last updated: 2026-12-06
 
 ---
 
@@ -147,9 +147,20 @@ Read over SSH on 2026-12-06 (`/sys/class/dmi/id`, `i915_display_info`):
   23.976 Hz.
 - **Consequence**: with the GUI at 1080p, a 2160p pattern is scaled down to
   1080p unless Kodi switches resolution when playback starts (whitelist with
-  the 3840×2160 modes and refresh-rate adjustment enabled). To configure in
-  Phase 1: whitelist 3840×2160 at 23.976 and 24 Hz, adjust refresh rate "On
-  start/stop".
+  the 3840×2160 modes and refresh-rate adjustment enabled).
+- Kodi settings read from `guisettings.xml` on 2026-12-06:
+  - `videoplayer.adjustrefreshrate` = 2 (**On start/stop**);
+  - `videoscreen.screenmode` = 1920×1080 @ 60 Hz (GUI);
+  - `videoscreen.whitelist` already includes 3840×2160 at 23.976, 24, 25,
+    29.97, 30, 50, 59.94, 60 Hz and 1920×1080 at the same rates, but also
+    **4096×2160** modes. Recommendation: remove the 4096×2160 modes, so Kodi
+    can never pick a DCI-width mode that the 3840-wide panel would rescale;
+  - `videoscreen.whitelistpulldown` = false, `videoscreen.whitelistdoublerefreshrate`
+    = false (good: 23.976 content is not shown at 59.94 Hz);
+  - `videoscreen.limitedrange` = **false** (default). Kodi therefore renders
+    full range, while the Intel driver usually sends limited-range RGB to a TV.
+    If both are true, below-black and above-white values are lost in the chain.
+    The first Phase 1 probe pattern measures exactly this.
 
 From the LibreELEC forum, to be confirmed in Phase 1:
 
@@ -272,9 +283,19 @@ ITU-R BT.2111 HLG bars, white clipping, grey ramp.
   restrictions. The text is in `LICENSES/CC0-1.0.txt`.
 
 Encoding note: x264/x265 lossless encoding produces profiles (e.g. High 4:4:4
-Predictive) that player hardware decoders often do not support. We will use
-very high quality lossy encoding compatible with hardware decoders, and verify
-that **the interior of every region** decodes to the exact values (see 5.2).
+Predictive) that player hardware decoders often do not support. We use very
+high quality lossy encoding compatible with hardware decoders, and verify that
+**the interior of every region** decodes to the exact values (see 5.2).
+
+Findings from the Phase 1 probe set (details in `tools/patterngen/README.md`):
+
+- x264 QP 1 without trellis/deadzone and x265 QP 0 without RDOQ, SAO, AQ or
+  psycho-visual tuning keep flat areas **and** 1-pixel detail exact.
+- The first HDR10 attempt left ±1–2 code errors in the frames where flashing
+  bars switch off (predicted from the "on" frame). Check 2 caught it. Fix:
+  flashing patterns place a keyframe at every state change.
+- Measured level regions are aligned to a 32-pixel grid and measured with a
+  32-pixel inner margin; text keeps at least 32 pixels away from them.
 
 ### 5.2 Triple check (plus field validation)
 
@@ -292,7 +313,9 @@ GitHub Actions on every change, plus a validation on the TV.
    The encoded file is decoded to raw format, with no scaling or conversion,
    and every interior pixel of every region is compared with the expected
    value: **zero** tolerance inside regions, edges excluded and reported
-   separately. The check is repeated with a second, independent decoder.
+   separately. A second, independent decoder (openh264 for H.264, libde265
+   for HEVC) must produce bit-identical output, and for HEVC every decoded
+   picture must match the MD5 picture hash written by the encoder.
 3. **Check 3 — metadata and conformance.**
    `ffprobe` and `mediainfo` verify primaries, transfer function, matrix,
    range, profile/level, bit depth, chroma subsampling, frame rate and, for
@@ -423,6 +446,8 @@ Kolibration/
 | 2026-12-06 | Repository and add-on in English only (replaces the earlier Italian + English choice) |
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
+| 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |
+| 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`; CI (GitHub Actions) to be added in Phase 2 |
 
 ## 12. Open questions
 
