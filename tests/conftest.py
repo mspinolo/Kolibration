@@ -20,7 +20,8 @@ def clean_state():
     import support as s
     from resources.lib import hdmi
     s.SETTINGS.clear()
-    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL, image_pack_url=s.IMAGE_SERVER_URL)
+    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL, image_pack_url=s.IMAGE_SERVER_URL,
+                      sdr_pack_url=s.SDR_SERVER_URL)
     for k in s.LOG:
         s.LOG[k].clear()
     s.YESNO["value"] = True

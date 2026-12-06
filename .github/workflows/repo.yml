@@ -1,7 +1,7 @@
 name: Kodi repository
 # Publishes the Kodi repository on the `repo` branch, served by raw.githubusercontent.com (no GitHub Pages needed):
-# the newest *released* add-on zip, the repository add-on from main, and the pattern packs (probe videos, images
-# for photos/slideshows) generated and verified (triple check) in this run. release.yml calls it after every release; it can also be run by hand
+# the newest *released* add-on zip, the repository add-on from main, and the pattern packs (probe videos, Phase 2
+# SDR videos, images for photos/slideshows) generated and verified (triple check) in this run. release.yml calls it after every release; it can also be run by hand
 # (Actions > Kodi repository > Run workflow), e.g. after changing repository.kolibration or the patterns.
 on:
   workflow_dispatch:
@@ -54,6 +54,10 @@ jobs:
              tools/patterngen/out/probe/REPORT.md tools/patterngen/out/probe/manifest.json \
              LICENSES/CC0-1.0.txt dist/repo/packs/probe/
           (cd dist/repo/packs/probe && sha256sum -c SHA256SUMS)
+          mkdir -p dist/repo/packs/sdr
+          cp tools/patterngen/out/sdr/*.mp4 tools/patterngen/out/sdr/SHA256SUMS tools/patterngen/out/sdr/REPORT.md \
+             tools/patterngen/out/sdr/manifest.json LICENSES/CC0-1.0.txt dist/repo/packs/sdr/
+          (cd dist/repo/packs/sdr && sha256sum -c SHA256SUMS)
           mkdir -p dist/repo/packs/images
           cp tools/patterngen/out/images/*.png tools/patterngen/out/images/Kolibration-images.zip \
              tools/patterngen/out/images/SHA256SUMS tools/patterngen/out/images/REPORT.md \

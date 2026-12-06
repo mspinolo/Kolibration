@@ -40,6 +40,8 @@ class Region:
     tolerance: int
     margin: int
     luma: int | None = None  # nominal luma for flat regions
+    cb: int | None = None    # nominal chroma for flat regions (None = neutral)
+    cr: int | None = None
 
     def interior(self) -> tuple[int, int, int, int]:
         m = self.margin
@@ -81,15 +83,26 @@ class Frame:
     # -- drawing -------------------------------------------------------------
 
     def flat(self, name: str, x0: int, y0: int, x1: int, y1: int, luma: int,
-             measure: bool = True) -> None:
-        """Flat grey rectangle (neutral chroma), measured with zero tolerance."""
+             measure: bool = True, cb: int | None = None, cr: int | None = None) -> None:
+        """Flat rectangle, grey (neutral chroma) unless cb/cr are given, measured with zero tolerance."""
         self._check_luma(luma)
         self._check_rect(x0, y0, x1, y1, LEVEL_GRID)
         self.y[y0:y1, x0:x1] = luma
+        n = self.fmt.neutral
+        cb_v, cr_v = (n if cb is None else cb), (n if cr is None else cr)
+        for c in (cb_v, cr_v):
+            self._check_luma(c)  # same valid range for chroma
+        self.cb[y0 // 2:y1 // 2, x0 // 2:x1 // 2] = cb_v
+        self.cr[y0 // 2:y1 // 2, x0 // 2:x1 // 2] = cr_v
         if measure:
             if (x1 - x0) <= 2 * LEVEL_MARGIN or (y1 - y0) <= 2 * LEVEL_MARGIN:
                 raise ValueError(f"region {name} too small to measure")
-            self.regions.append(Region(name, "level", x0, y0, x1, y1, 0, LEVEL_MARGIN, luma))
+            self.regions.append(Region(name, "level", x0, y0, x1, y1, 0, LEVEL_MARGIN, luma, cb_v, cr_v))
+
+    def colour(self, name: str, x0: int, y0: int, x1: int, y1: int, ycbcr: tuple[int, int, int],
+               measure: bool = True) -> None:
+        """Flat colour rectangle from Y'CbCr code values."""
+        self.flat(name, x0, y0, x1, y1, ycbcr[0], measure, ycbcr[1], ycbcr[2])
 
     def detail(self, name: str, x0: int, y0: int, luma: np.ndarray, tolerance: int) -> None:
         """Fine-detail luma block (gratings, borders), measured with an explicit tolerance."""
@@ -134,7 +147,11 @@ class Frame:
             if r.kind == "level":
                 x0, y0, x1, y1 = r.interior()
                 block = self.y[y0:y1, x0:x1]
-                if not (block == r.luma).all():
+                n = self.fmt.neutral
+                cbs = self.cb[y0 // 2:y1 // 2, x0 // 2:x1 // 2]
+                crs = self.cr[y0 // 2:y1 // 2, x0 // 2:x1 // 2]
+                if not ((block == r.luma).all() and (cbs == (n if r.cb is None else r.cb)).all()
+                        and (crs == (n if r.cr is None else r.cr)).all()):
                     raise ValueError(f"region {r.name} was overdrawn")
 
     def tolerance_maps(self) -> tuple[np.ndarray, np.ndarray]:

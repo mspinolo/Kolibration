@@ -80,6 +80,33 @@ def luma_max_valid(bits: int) -> int:
     return (255 << (bits - 8)) - 1
 
 
+# --- R'G'B' -> Y'CbCr, ITU-R BT.709 / BT.2020 (non-constant luminance) ------
+
+# Luma coefficients (Kr, Kb): BT.709 Table 3 item 3.2, BT.2020 Table 4.
+LUMA_COEFFICIENTS = {"bt709": (0.2126, 0.0722), "bt2020nc": (0.2627, 0.0593)}
+
+
+def rgb_to_ycbcr_float(rgb: tuple[float, float, float], matrix: str) -> tuple[float, float, float]:
+    """Non-linear R'G'B' (1.0 = nominal white, may exceed [0, 1]) -> E'Y, E'CB, E'CR."""
+    kr, kb = LUMA_COEFFICIENTS[matrix]
+    r, g, b = rgb
+    y = kr * r + (1 - kr - kb) * g + kb * b
+    return y, (b - y) / (2 * (1 - kb)), (r - y) / (2 * (1 - kr))
+
+
+def rgb_to_ycbcr_codes(rgb: tuple[float, float, float], matrix: str, bits: int) -> tuple[int, int, int]:
+    """Narrow-range code values: Y = Round((219 E'Y + 16) 2^(n-8)), C = Round((224 E'C + 128) 2^(n-8))."""
+    y, cb, cr = rgb_to_ycbcr_float(rgb, matrix)
+    k = 2 ** (bits - 8)
+    return (_round_half_up((219.0 * y + 16.0) * k), _round_half_up((224.0 * cb + 128.0) * k),
+            _round_half_up((224.0 * cr + 128.0) * k))
+
+
+def rgb_codes_to_float(codes: tuple[int, int, int], bits: int) -> tuple[float, float, float]:
+    """Narrow-range R'G'B' code values (black 16, white 235 at 8 bit) -> R'G'B' with 1.0 = white."""
+    return tuple(dequantise_luma_narrow(c, bits) for c in codes)  # type: ignore[return-value]
+
+
 def pq_nits_to_code(luminance: float, bits: int = 10) -> int:
     return quantise_luma_narrow(pq_inverse_eotf(luminance), bits)
 

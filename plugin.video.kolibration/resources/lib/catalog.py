@@ -21,12 +21,24 @@ def images():
     return _load("images.json")
 
 
+def sdr():
+    """The Phase 2 SDR calibration patterns: {"pack": "sdr", "patterns": [...]}."""
+    return _load("sdr.json")
+
+
 def packs():
-    return [probe(), images()]
+    """Every pack, in catalogue order: probe patterns, Phase 2 SDR patterns, test images."""
+    return [probe(), sdr(), images()]
+
+
+def pack_named(name):
+    for pack in packs():
+        if pack["pack"] == name:
+            return pack
+    raise KeyError(name)
 
 
 def all_patterns():
-    """Probe patterns then test images, in catalogue order."""
     return [p for pack in packs() for p in pack["patterns"]]
 
 
@@ -35,7 +47,10 @@ def is_image(p):
 
 
 def pack_of(p):
-    return images() if is_image(p) else probe()
+    for pack in packs():
+        if any(q["id"] == p["id"] for q in pack["patterns"]):
+            return pack
+    raise KeyError(p["id"])
 
 
 def pattern(pattern_id):

@@ -106,7 +106,10 @@ assumption that needs real Kodi or real hardware.
   viewer not watched, results without the images, images sent to the video player, no guard property, no
   Kodi section in the instructions, no image pack status, HDMI mode never captured for images, the second
   pack downloaded after the first failed. In the generator, five mutants on `images.py`; the PNG size check
-  survived at first and led to `test_check3_rejects_the_wrong_size`.
+  survived at first and led to `test_check3_rejects_the_wrong_size`. On 0.4.0, six generator mutants (BT.709
+  Kb, PLUGE +2 % value, chroma not drawn, chroma not validated, gamma exponent, Cr divisor) and five add-on
+  mutants (SDR pack address or folder, SDR pack missing from the catalogue, SDR menu showing the probe list,
+  no SDR status in Support info): all caught.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
 - `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only. Its **schema
@@ -122,6 +125,12 @@ assumption that needs real Kodi or real hardware.
   generated ICC profiles, and converting I07's pixels back to sRGB with LittleCMS gives the same result as the
   exact inverse maths (≤ 1); 8-bit P3 cannot hold every sRGB value, so the round trip differs by up to 3.
   Pillow and FFmpeg decode every PNG to exactly the reference pixels.
+- **[verified]** Phase 2 SDR set (0.4.0): x264 at QP 1 keeps flat colour patches (Y, Cb and Cr), the
+  continuous 16-235 ramp and 1-pixel line surrounds exact: Check 2 passes with zero tolerance on all seven
+  patterns. colour-science's `RGB_to_YCbCr(..., out_int=False)` returns codes divided by 2^n - 1, not codes.
+  75 % yellow comes out at Y'CbCr 168/44/136 (8 bit).
+- **[source]** ITU-R BT.814 (HDTV PLUGE): peak white 235/940, black 16/64, slightly lighter 20/80, slightly
+  darker 12/48 (8/10 bit); ITU-R BT.2111 tables list −2 % 48, +2 % 80, +4 % 99 (10 bit, narrow range).
 - **[verified]** The image pack built by CI (v0.3.0, `packs/images/`) and the one built in the development
   sandbox have identical pixels, identical filtered image data and identical ICC profiles, but different
   file hashes: only the zlib compression differs (different zlib builds). Two builds on the same machine

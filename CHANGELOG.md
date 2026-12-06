@@ -3,6 +3,21 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.4.0] - 2026-12-06
+### Added
+- *Phase 2: SDR calibration patterns* (3840x2160, 23.976 fps, BT.709, 8 bit), generated and verified like the
+  probe set (Check 2 with zero tolerance, chroma included): S02 PLUGE (ITU-R BT.814 levels 12/16/20 and +4 %
+  = 25, white patch, steps 12-25), S03 white clipping in grey, red, green and blue (bars 216-254 on 235),
+  S04 75 % colour bars with the reverse blue bars for blue-only mode, S07 grey steps (10 %), near-black steps
+  (1 %) and a continuous ramp, S08 saturation steps for six colours, S09 uniformity (5 % then 50 % grey),
+  S11 gamma by eye for video (1.8-2.6). Instructions, TV menu paths, Kodi settings and questions for each.
+- Pattern generator: colour patches (R'G'B' to Y'CbCr, BT.709 and BT.2020, checked against colour-science),
+  chroma measured by Check 2; new self-test proving a one-code chroma error is caught.
+- The pack is published under `packs/sdr/`; *Download or update the pattern pack* downloads it too. New
+  settings: calibration pattern address and folder.
+### Not yet
+- HDR10 variants (metadata 1000/4000/10000 cd/m², gamut, per-channel clipping) move to 0.5.0.
+
 ## [0.3.0] - 2026-12-06
 ### Added
 - *Photo and slideshow test images* (I01-I07, PNG, sRGB, full range), generated and verified by the pattern

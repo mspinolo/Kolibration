@@ -29,6 +29,10 @@ python -m kolibration_patterngen generate --set probe --out out/probe
 # Run Check 1 (pytest) + Check 2 + Check 3, write REPORT.md, report.json, SHA256SUMS
 python -m kolibration_patterngen verify --set probe --out out/probe
 
+# Phase 2 SDR calibration patterns (S02-S11, colour patches measured in Y, Cb and Cr)
+python -m kolibration_patterngen generate --set sdr --out out/sdr
+python -m kolibration_patterngen verify --set sdr --out out/sdr
+
 # Test images for photos and slideshows (PNG) and Kolibration-images.zip
 python -m kolibration_patterngen generate --set images --out out/images
 python -m kolibration_patterngen verify --set images --out out/images

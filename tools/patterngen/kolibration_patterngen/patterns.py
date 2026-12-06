@@ -267,4 +267,9 @@ def _image_set():
     return image_set()
 
 
-SETS = {"probe": probe_set, "images": _image_set}
+def _sdr_set():
+    from .phase2 import sdr_set
+    return sdr_set()
+
+
+SETS = {"probe": probe_set, "images": _image_set, "sdr": _sdr_set}

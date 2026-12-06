@@ -12,17 +12,19 @@ an LG OLED48G66LS (G6 2026) will follow. The repository and the add-on are **Eng
 writes in Italian.
 
 ## Current status (keep this section honest and up to date)
-- Add-on **0.3.0** (Phase 1: five probe patterns, TV preparation, structured instructions, results with
-  questions and HDMI capture; 0.3.0: seven test images for photos and slideshows in Kodi's picture viewer),
+- Add-on **0.4.0** (Phase 1: five probe patterns, TV preparation, structured instructions, results with
+  questions and HDMI capture; 0.3.0: seven test images for photos and slideshows in Kodi's picture viewer;
+  0.4.0: seven Phase 2 SDR calibration patterns S02-S11),
   repository add-on `repository.kolibration` **1.0.0**. Licence GPL-3.0.
   The owner installed 0.1.0 from the repository and it works; 0.1.1 fixed patterns left playing in the
   background (knowledge.md §1), 0.1.2 the service declaration rejected by kodi-addon-checker.
-- Roadmap (plan §9): 0.4.0 Phase 2 SDR patterns and HDR variants.
+- Roadmap (plan §9): 0.5.0 HDR10 variants (metadata 1000/4000/10000, gamut, per-channel clipping); then
+  the guided procedure (Phase 4) after the field results.
 - Verified in automation: add-on tests with simulated `xbmc*` modules and a fake pattern server (pytest,
   `tests/`), Hypothesis properties, static checks, tests against the unpacked zip, coverage ≥ 95 %,
-  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0 and 14 on 0.3.0's image features, all caught, see knowledge.md §4).
-- Pattern generator (`tools/patterngen`): triple check passes for the probe set and the image set (see its
-  README); `repo.yml` publishes both under `packs/probe/` and `packs/images/`.
+  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0, 14 on 0.3.0's image features, 5 + 6 on 0.4.0, all caught, see knowledge.md §4).
+- Pattern generator (`tools/patterngen`): triple check passes for the probe, SDR and image sets (see its
+  README); `repo.yml` publishes them under `packs/probe/`, `packs/sdr/` and `packs/images/`.
 - `kodi-addon-checker` needs internet (official add-on lists): it runs in CI only. Check the CI result
   before claiming it passes. First CI run (2026-12-06) green, checker included; v0.1.0 released and the
   Kodi repository + probe pattern pack published on the `repo` branch (knowledge.md §3).
@@ -35,7 +37,7 @@ writes in Italian.
 ```
 plugin.video.kolibration/  the add-on exactly as Kodi sees it (this folder is what gets zipped)
   addon.xml  default.py  service.py  resources/{settings.xml, icon.png, fanart.jpg, language/, data/*.json
-  (probe.json videos, images.json test images, kodi_settings.json, tv_profiles.json),
+  (probe.json videos, sdr.json Phase 2 videos, images.json test images, kodi_settings.json, tv_profiles.json),
   lib/{plugin, service_main, texts, guard, results, catalog, packs, kodi_check, hdmi}.py}
 repository.kolibration/    the repository add-on (points at the `repo` branch), icon, fanart
 tests/                     kodi_mocks.py (fake xbmc) · support.py (fake pattern server, helpers) · conftest.py ·
@@ -73,7 +75,7 @@ make check       # test, test-zip, lint, repo
 - Change `repository.kolibration/` only with a version bump of its addon.xml, then run *Kodi repository*.
   Never name a branch `repo/...`: it blocks the `repo` branch the Kodi repository is served from.
 - Pattern videos and test images are never committed and never go inside the add-on zip: `repo.yml` generates
-  and verifies them, then publishes them under `packs/probe/` and `packs/images/` on the `repo` branch.
+  and verifies them, then publishes them under `packs/<name>/` on the `repo` branch (probe, sdr, images).
 - Tests start from the clean state of `tests/conftest.py`; shared fakes go in `tests/support.py`. A new test
   must pass alone and in a shuffled run. When you add a behaviour, break it on purpose once and check that a
   test fails.
@@ -84,5 +86,5 @@ make check       # test, test-zip, lint, repo
 ## Open items (highest value first)
 1. Phase 1 field test on the Samsung (checklist in `docs/VALIDATION.md`), including installing from the
    repository and the items listed as not verified above.
-2. Phase 2: full SDR pattern generator (plan §4.1) and the guided procedure.
+2. HDR10 variants (0.5.0), then the guided procedure built on the field results.
 3. Record the LG webOS 26 menu paths when the TV arrives (`resources/data/tv_profiles.json`).

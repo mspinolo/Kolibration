@@ -64,6 +64,14 @@ msgctxt "#30014"
 msgid "Other TV"
 msgstr ""
 
+msgctxt "#30015"
+msgid "Calibration pattern address"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Calibration pattern folder"
+msgstr ""
+
 msgctxt "#30030"
 msgid "Phase 1"
 msgstr ""
@@ -366,6 +374,42 @@ msgstr ""
 
 msgctxt "#30196"
 msgid "Image pack: %s"
+msgstr ""
+
+msgctxt "#30197"
+msgid "Calibration pattern pack: %s"
+msgstr ""
+
+msgctxt "#30198"
+msgid "Phase 2: SDR calibration patterns"
+msgstr ""
+
+msgctxt "#30200"
+msgid "S02 - PLUGE, black level (3840x2160)"
+msgstr ""
+
+msgctxt "#30201"
+msgid "S03 - White clipping, also per colour (3840x2160)"
+msgstr ""
+
+msgctxt "#30202"
+msgid "S04 - 75% colour bars (3840x2160)"
+msgstr ""
+
+msgctxt "#30203"
+msgid "S07 - Grey steps and ramp (3840x2160)"
+msgstr ""
+
+msgctxt "#30204"
+msgid "S08 - Saturation steps (3840x2160)"
+msgstr ""
+
+msgctxt "#30205"
+msgid "S09 - Uniformity, 5% and 50% grey (3840x2160)"
+msgstr ""
+
+msgctxt "#30206"
+msgid "S11 - Gamma by eye for video (3840x2160)"
 msgstr ""
 
 msgctxt "#30400"
@@ -716,6 +760,102 @@ msgctxt "#30566"
 msgid "Nothing"
 msgstr ""
 
+msgctxt "#30570"
+msgid "Bottom row: the first step you can see"
+msgstr ""
+
+msgctxt "#30571"
+msgid "Do the -2% bars ever appear?"
+msgstr ""
+
+msgctxt "#30572"
+msgid "Grey row: the last bar distinct from the background"
+msgstr ""
+
+msgctxt "#30573"
+msgid "Which colour rows lose their bars before the grey row?"
+msgstr ""
+
+msgctxt "#30574"
+msgid "Does your TV have a blue-only mode?"
+msgstr ""
+
+msgctxt "#30575"
+msgid "In blue-only mode, the bars:"
+msgstr ""
+
+msgctxt "#30576"
+msgid "Row 2: the first 1% step you can see"
+msgstr ""
+
+msgctxt "#30577"
+msgid "The ramp shows:"
+msgstr ""
+
+msgctxt "#30578"
+msgid "At 5% grey:"
+msgstr ""
+
+msgctxt "#30579"
+msgid "At 50% grey:"
+msgstr ""
+
+msgctxt "#30580"
+msgid "Red"
+msgstr ""
+
+msgctxt "#30581"
+msgid "Green"
+msgstr ""
+
+msgctxt "#30582"
+msgid "Blue"
+msgstr ""
+
+msgctxt "#30583"
+msgid "All match the bars below"
+msgstr ""
+
+msgctxt "#30584"
+msgid "Outer bars differ (Colour)"
+msgstr ""
+
+msgctxt "#30585"
+msgid "Cyan or magenta differ (Tint)"
+msgstr ""
+
+msgctxt "#30586"
+msgid "I did not use blue-only"
+msgstr ""
+
+msgctxt "#30587"
+msgid "A colour tint"
+msgstr ""
+
+msgctxt "#30588"
+msgid "The last steps merge"
+msgstr ""
+
+msgctxt "#30589"
+msgid "The hue changes along a row"
+msgstr ""
+
+msgctxt "#30590"
+msgid "Clouding"
+msgstr ""
+
+msgctxt "#30591"
+msgid "Dark corners"
+msgstr ""
+
+msgctxt "#30592"
+msgid "Vertical bands"
+msgstr ""
+
+msgctxt "#30593"
+msgid "Tinted areas"
+msgstr ""
+
 msgctxt "#30600"
 msgid "Checks black and white levels on the path photos take (Kodi's picture viewer, kodiprism), which is not the video path tested by P01."
 msgstr ""
@@ -810,4 +950,172 @@ msgstr ""
 
 msgctxt "#30635"
 msgid "I06/I07 colour: the two images should look the same; I07 duller = colour profiles ignored. Back closes it."
+msgstr ""
+
+msgctxt "#30700"
+msgid "Sets the TV's Brightness (black level) with the PLUGE signal of ITU-R BT.814."
+msgstr ""
+
+msgctxt "#30701"
+msgid "In your usual viewing light: the +2% bars just visible, the -2% bars as black as the background, the bottom steps from about 18 upwards distinct from black."
+msgstr ""
+
+msgctxt "#30702"
+msgid "Raise Brightness until the -2% bars appear, then lower it until they just disappear while the +2% bars stay visible. If the -2% bars never appear (Kodi usually clips them, see P01), lower Brightness until 17 merges with black and stop while 20 is still visible."
+msgstr ""
+
+msgctxt "#30703"
+msgid "Your Brightness value and the first step you can see on the bottom row."
+msgstr ""
+
+msgctxt "#30704"
+msgid "Let the TV warm up for a few minutes and judge in the light you usually watch in. Brightness and Contrast interact slightly: check S03 afterwards."
+msgstr ""
+
+msgctxt "#30705"
+msgid "S02 PLUGE: +2% bars just visible, -2% bars invisible. Adjust Brightness. Back stops it."
+msgstr ""
+
+msgctxt "#30710"
+msgid "Sets Contrast (white level) and checks that no colour channel clips before white."
+msgstr ""
+
+msgctxt "#30711"
+msgid "In every row the bars from 216 to 234 stay distinct from the background of 235. The bars above white (240, 245, 254) usually look like the background, because Kodi clips them."
+msgstr ""
+
+msgctxt "#30712"
+msgid "Lower Contrast until every bar up to 234 is distinct in the grey row, then look at the red, green and blue rows: if one colour loses its bars earlier, lower Contrast a little more or try another colour tone."
+msgstr ""
+
+msgctxt "#30713"
+msgid "Your Contrast value and, for each row, the last bar still distinct from the background."
+msgstr ""
+
+msgctxt "#30714"
+msgid "Dynamic contrast and energy saving change the white level by themselves: turn them off first (Prepare the TV). Differences near 235 are small by design."
+msgstr ""
+
+msgctxt "#30715"
+msgid "S03 white clipping: bars up to 234 distinct in every row. Adjust Contrast. Back stops it."
+msgstr ""
+
+msgctxt "#30720"
+msgid "Checks Colour (saturation) and Tint with 75% colour bars and the TV's blue-only mode."
+msgstr ""
+
+msgctxt "#30721"
+msgid "With blue only on: grey, cyan, magenta and blue look equally bright and each matches the short bar below it. Without it: clean colours with no visible hue shift."
+msgstr ""
+
+msgctxt "#30722"
+msgid "In blue-only mode, adjust Colour until the outer bars (grey and blue) match their short bars, then Tint until cyan and magenta match theirs. Without a blue-only mode, keep Colour and Tint at the picture mode's default."
+msgstr ""
+
+msgctxt "#30723"
+msgid "Your Colour and Tint values, and whether the TV has a blue-only mode."
+msgstr ""
+
+msgctxt "#30724"
+msgid "Turn the blue-only mode off when done. Adjusting Colour and Tint by eye on normal bars usually makes colours worse, not better."
+msgstr ""
+
+msgctxt "#30725"
+msgid "S04 colour bars: in blue-only mode each bar matches the short bar below it. Back stops it."
+msgstr ""
+
+msgctxt "#30730"
+msgid "Shows the grey scale: even steps from black to white, near-black detail and a smooth ramp."
+msgstr ""
+
+msgctxt "#30731"
+msgid "Row 1: eleven clearly different, evenly spaced steps. Row 2: 1% steps visible from about 2% upwards. Ramp: smooth, with no bands and no colour tint."
+msgstr ""
+
+msgctxt "#30732"
+msgid "Near-black steps missing: Brightness (S02). Uneven steps: Gamma. Greys with a tint: Colour Tone (Warm is closest to the standard white). Bands in the ramp: turn off noise reduction and dynamic contrast."
+msgstr ""
+
+msgctxt "#30733"
+msgid "The first 1% step you can see, and whether the ramp shows bands or a tint."
+msgstr ""
+
+msgctxt "#30734"
+msgid "A very faint stepping in the ramp is normal with 8-bit video; strong bands or colours are not. Do not try to perfect the ramp with the gamma setting by eye."
+msgstr ""
+
+msgctxt "#30735"
+msgid "S07 grey: even steps, near black from 2%, smooth ramp with no bands or tint. Back stops it."
+msgstr ""
+
+msgctxt "#30740"
+msgid "Checks that colours do not clip or bunch up as saturation increases."
+msgstr ""
+
+msgctxt "#30741"
+msgid "In every row the eight steps are all different, from pale to full colour, evenly spaced, with no change of hue along the row."
+msgstr ""
+
+msgctxt "#30742"
+msgid "Steps merging at the saturated end: lower Colour or use a less vivid picture mode. Hue changing along a row: Tint, or the TV's colour space setting."
+msgstr ""
+
+msgctxt "#30743"
+msgid "The rows where the last steps merge, and any change of hue."
+msgstr ""
+
+msgctxt "#30744"
+msgid "The 95% and 100% steps are close by design: judge merging from 80% up. Vivid modes stretch colours and hide the problem."
+msgstr ""
+
+msgctxt "#30745"
+msgid "S08 saturation: eight different steps in every row, no hue change. Back stops it."
+msgstr ""
+
+msgctxt "#30750"
+msgid "Shows how even the panel is: 5 seconds of dark grey (5%), then 5 seconds of mid grey (50%)."
+msgstr ""
+
+msgctxt "#30751"
+msgid "An even grey over the whole screen. Slightly darker corners and light clouding are common on LCD TVs such as the Samsung."
+msgstr ""
+
+msgctxt "#30752"
+msgid "Nothing to adjust: uniformity belongs to the panel. Local dimming changes the dark field: note the setting you use."
+msgstr ""
+
+msgctxt "#30753"
+msgid "Clouding, dark corners, vertical bands or tinted areas, at 5% and at 50%."
+msgstr ""
+
+msgctxt "#30754"
+msgid "Look from your seat in a dark room, a few seconds after each change. Phone photos exaggerate non-uniformity."
+msgstr ""
+
+msgctxt "#30755"
+msgid "S09 uniformity: 5 s dark grey, then 5 s mid grey. Look for clouding and bands. Back stops it."
+msgstr ""
+
+msgctxt "#30760"
+msgid "Estimates the TV's gamma for video by eye. Films and TV are made for ITU-R BT.1886, about 2.4 in a dark room."
+msgstr ""
+
+msgctxt "#30761"
+msgid "From a few metres, the square near 2.4 blends into its lined surround; 2.2 is also common in a brighter room."
+msgstr ""
+
+msgctxt "#30762"
+msgid "If the square that blends is far from 2.2-2.4, change the TV's Gamma one step at a time and look again."
+msgstr ""
+
+msgctxt "#30763"
+msgid "The square that blends best and the TV's Gamma setting."
+msgstr ""
+
+msgctxt "#30764"
+msgid "The lines must be crisp: Kodi must output 3840x2160 (P02 crisp). Sharpness and noise reduction blur them. Step back rather than staring."
+msgstr ""
+
+msgctxt "#30765"
+msgid "S11 gamma: step back until one square blends into its lines; video is made for about 2.4."
 msgstr ""

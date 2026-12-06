@@ -17,6 +17,9 @@ ADDON_ID = "plugin.video.kolibration"
 ADDON = xbmcaddon.Addon()
 
 T = texts.Texts(ADDON.getLocalizedString)
+# pack name -> (setting with the download address, setting with the local folder)
+PACK_SETTINGS = {"probe": ("pack_url", "local_folder"), "sdr": ("sdr_pack_url", "local_sdr_folder"),
+                 "images": ("image_pack_url", "local_image_folder")}
 PLAY_WAIT_STEPS, PLAY_WAIT_SECONDS = 40, 0.25
 
 
@@ -63,9 +66,8 @@ class Plugin(object):
     def folder(self, pack=None):
         """Folder of a pack (default: the probe patterns): the add-on's own copy or the user's folder."""
         pack = pack or catalog.probe()
-        images = pack["pack"] == catalog.images()["pack"]
         if self.local_mode():
-            path = s("local_image_folder") if images else s("local_folder")
+            path = s(PACK_SETTINGS[pack["pack"]][1])
             return xbmcvfs.translatePath(path) if path else ""
         profile = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
         return os.path.join(profile, "packs", pack["pack"])
@@ -91,7 +93,7 @@ class Plugin(object):
     def download(self, pack=None):
         pack = pack or catalog.probe()
         names = [p["file"] for p in pack["patterns"]]
-        url = s("image_pack_url") if pack["pack"] == catalog.images()["pack"] else s("pack_url")
+        url = s(PACK_SETTINGS[pack["pack"]][0])
         dialog = xbmcgui.DialogProgress()
         dialog.create("Kolibration", L("downloading"))
 
@@ -213,6 +215,7 @@ class Plugin(object):
     def root(self):
         self.add_item(L("prep_item"), self.url(action="prep"), False)
         self.add_item(L("root_probe"), self.url(action="probe"), True)
+        self.add_item(L("root_sdr"), self.url(action="sdr"), True)
         self.add_item(L("root_images"), self.url(action="images"), True)
         for key, action in (("root_check", "check_kodi"), ("root_tv", "tv_settings")):
             self.add_item(L(key), self.url(action=action), False)
@@ -222,10 +225,10 @@ class Plugin(object):
             self.add_item(L(key), self.url(action=action), False)
         xbmcplugin.endOfDirectory(self.handle, cacheToDisc=False)
 
-    def probe_list(self):
-        xbmcplugin.setPluginCategory(self.handle, L("root_probe"))
+    def pattern_list(self, pack, title_key):
+        xbmcplugin.setPluginCategory(self.handle, L(title_key))
         xbmcplugin.setContent(self.handle, "videos")
-        for p in catalog.probe()["patterns"]:
+        for p in pack["patterns"]:
             ctx = [(L("play_no_instr"), "RunPlugin(%s)" % self.url(action="play", id=p["id"])),
                    (L("show_instr"), "RunPlugin(%s)" % self.url(action="instructions", id=p["id"]))]
             self.add_item(T.title(p), self.url(action="pattern", id=p["id"]), False, plot=T.plot(p), context=ctx)
@@ -314,6 +317,7 @@ class Plugin(object):
             L("source", L("src_local") if self.local_mode() else L("src_download")),
             L("pattern_folder", folder or "-"),
             L("pack_status", self.pack_status(catalog.probe())),
+            L("sdr_pack_status", self.pack_status(catalog.sdr())),
             L("image_pack_status", self.pack_status(catalog.images())),
         ]
         return "\n".join(lines)
@@ -330,7 +334,9 @@ class Plugin(object):
         if action is None:
             return self.root()
         if action == "probe":
-            return self.probe_list()
+            return self.pattern_list(catalog.probe(), "root_probe")
+        if action == "sdr":
+            return self.pattern_list(catalog.sdr(), "root_sdr")
         if action == "images":
             return self.images_list()
         pattern = catalog.pattern(self.params.get("id", ""))
@@ -360,7 +366,7 @@ class Plugin(object):
             if self.local_mode():
                 notify(L("pattern_folder", self.folder() or "-"), error=False)
             else:
-                for pack in catalog.packs():  # the probe patterns, then the test images
+                for pack in catalog.packs():  # probe patterns, Phase 2 patterns, test images
                     if not self.download(pack):
                         break
         elif action == "support":

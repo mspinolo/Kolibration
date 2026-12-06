@@ -18,7 +18,8 @@ sys.path.insert(0, ADDON_DIR)
 PROFILE = tempfile.mkdtemp(prefix="kolibration-profile-")
 
 DEFAULT_SETTINGS = {"pattern_source": "0", "local_folder": "", "pack_url": "", "timeout": "5", "tv_profile": "0",
-                    "ask_questions": "true", "local_image_folder": "", "image_pack_url": ""}
+                    "ask_questions": "true", "local_image_folder": "", "image_pack_url": "",
+                    "local_sdr_folder": "", "sdr_pack_url": ""}
 SETTINGS = dict(DEFAULT_SETTINGS)
 LOG = {"items": [], "notes": [], "end": [], "klog": [], "text": [], "yesno": [], "progress": [],
        "played": [], "playlist": [], "builtin": [], "category": [], "content": [], "questions": []}

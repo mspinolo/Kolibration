@@ -476,7 +476,8 @@ Kolibration/
 
 Release roadmap decided on 2026-12-06: **0.2.0** P05 cadence, new instructions, TV preparation, hints,
 guided questions and results capture; **0.3.0** image pack for photos and slideshows; **0.4.0** Phase 2 SDR
-patterns (§4.1) and HDR variants (§4.2). The guided procedure (Phase 4) follows the field results.
+patterns (§4.1: S02, S03, S04, S07, S08, S09, S11; S1, S5, S6 are covered by P01-P03, S10 waits for a meter);
+**0.5.0** HDR10 variants (§4.2). The guided procedure (Phase 4) follows the field results.
 | **LG** | When the LG arrives: repeat Phase 1 tests, record webOS 26 menu paths, validate the LG profile and the HDR patterns | LG profile validated |
 
 ## 10. Risks
@@ -508,6 +509,7 @@ patterns (§4.1) and HDR variants (§4.2). The guided procedure (Phase 4) follow
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
 | 2026-12-06 | Add P05 cadence to the probe set; eye gamma check (S11, I04); image pack for photos (§4.4); results capture for Phase 1 |
+| 2026-12-06 | 0.4.0 SDR set: PLUGE levels from ITU-R BT.814 (8-bit 12/16/20/235; +4 % = 99 at 10 bit in BT.2111 → 25), 75 % bars and colour patches computed from R'G'B' with the BT.709 matrix; HDR variants moved to 0.5.0 |
 | 2026-12-06 | 0.3.0 image pack I01–I07 (two sizes for resolution and gamma, I07 = I06 in Display P3 with ICC). Images open with the builtins `ShowPicture` / `SlideShow(dir,notrandom)`, the only builtins allowed (they change no setting); questions asked when the picture viewer closes |
 | 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |
 | 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`, locally and in GitHub Actions |

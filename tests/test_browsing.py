@@ -5,15 +5,15 @@ import support as s
 def test_root_menu():
     s.run("")
     items = s.LOG["items"]
-    assert [i["label"] for i in items] == [s.L("prep_item"), s.L("root_probe"), s.L("root_images"),
-                                           s.L("root_check"), s.L("root_tv"), s.L("results"), s.L("root_download"),
-                                           s.L("root_support")]
-    assert [i["folder"] for i in items] == [False, True, True, False, False, False, False, False], \
+    assert [i["label"] for i in items] == [s.L("prep_item"), s.L("root_probe"), s.L("root_sdr"),
+                                           s.L("root_images"), s.L("root_check"), s.L("root_tv"), s.L("results"),
+                                           s.L("root_download"), s.L("root_support")]
+    assert [i["folder"] for i in items] == [False, True, True, True, False, False, False, False, False], \
         "only the pattern and image lists are folders"
     assert [i["url"] for i in items] == [s.BASE + "?action=" + a for a in
-                                         ("prep", "probe", "images", "check_kodi", "tv_settings", "results",
+                                         ("prep", "probe", "sdr", "images", "check_kodi", "tv_settings", "results",
                                           "download", "support")]
-    assert items[5]["ctx"] == [(s.L("results_clear"), "RunPlugin(%s?action=clear_results)" % s.BASE)]
+    assert items[6]["ctx"] == [(s.L("results_clear"), "RunPlugin(%s?action=clear_results)" % s.BASE)]
     assert all(i["art"]["icon"].endswith("icon.png") for i in items)
     assert s.LOG["end"] == [True]
 
@@ -64,4 +64,4 @@ def test_unknown_action_and_pattern_are_logged():
 def test_missing_handle_is_tolerated():
     from resources.lib import plugin
     plugin.run([s.BASE])
-    assert len(s.LOG["items"]) == 8
+    assert len(s.LOG["items"]) == 9

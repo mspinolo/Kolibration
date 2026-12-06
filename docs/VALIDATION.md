@@ -49,6 +49,20 @@ over SSH) and the observations below.
 | P04 HDR10 levels 2160p | | HDR badge on the TV? Top: first visible bar? Bottom: highest patch still distinct from its neighbour? | |
 | P05 Cadence 1080p | | Even rhythm, smooth (interpolation) or irregular long-short rhythm (3:2 pulldown)? | |
 
+### Phase 2 SDR patterns (0.4.0)
+
+Do these after Phase 1 (P01-P03 must pass: right range, 3840x2160 output, no overscan).
+
+| Pattern | Observations (answers are saved in Results) | Settings found | Verdict |
+|---|---|---|---|
+| S02 PLUGE | Do the -2% bars ever appear? First visible step? | Brightness = | |
+| S03 White clipping | Last distinct bar in grey / red / green / blue | Contrast = | |
+| S04 Colour bars | Blue-only mode available? Bars match? | Colour = , Tint = | |
+| S07 Grey steps | First 1% step visible, bands or tint in the ramp | Gamma = , Colour Tone = | |
+| S08 Saturation | Last steps merging, hue shifts | | |
+| S09 Uniformity | Clouding, corners, bands at 5% and 50% | | |
+| S11 Gamma by eye | Square that blends | Gamma = | |
+
 ### Photo and slideshow test images (0.3.0)
 
 Kodi's GUI on the Beelink is 1920x1080 60 Hz: pictures are expected to be shown at that resolution.
