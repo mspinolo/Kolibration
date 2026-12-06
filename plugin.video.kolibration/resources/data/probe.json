@@ -1,0 +1,13 @@
+{
+  "pack": "probe",
+  "patterns": [
+    {"id": "P01", "file": "P01_sdr_levels_2160p.mp4", "title": 30110, "instructions": 30111,
+     "format": "SDR", "width": 3840, "height": 2160},
+    {"id": "P02", "file": "P02_sdr_geometry_2160p.mp4", "title": 30112, "instructions": 30113,
+     "format": "SDR", "width": 3840, "height": 2160},
+    {"id": "P03", "file": "P03_sdr_geometry_1080p.mp4", "title": 30114, "instructions": 30115,
+     "format": "SDR", "width": 1920, "height": 1080},
+    {"id": "P04", "file": "P04_hdr10_levels_2160p.mp4", "title": 30116, "instructions": 30117,
+     "format": "HDR10", "width": 3840, "height": 2160}
+  ]
+}

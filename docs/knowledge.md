@@ -1,0 +1,63 @@
+# Kolibration — knowledge base
+
+Technical facts gathered while building the project. **[verified]** = run or checked by the session that
+wrote it; **[source]** = taken from documentation or forum posts, not yet tested here; **[unverified]** =
+assumption that needs real Kodi or real hardware.
+
+## 1. Kodi facts used by the add-on
+- **[source]** Kodi 21 setting locations (Kodi wiki, Settings/System/Display and Settings/Player/Videos):
+  *Use limited colour range (16-235)*, *Whitelist*, *Dithering* are in Settings > System > Display at level
+  Expert; *Adjust display refresh rate* is in Settings > Player > Videos at level Standard, options Off /
+  Always / On start/stop / On start. Stored in `resources/data/kodi_settings.json`.
+- **[verified, owner's Kodi]** Setting ids and values from `guisettings.xml` (2026-12-06):
+  `videoplayer.adjustrefreshrate` = 2 (On start/stop), `videoscreen.whitelist` = comma-separated mode ids
+  such as `0384002160023.97602pstd` (`%05i%05i%09.5f` + `pstd`/`istd`), `videoscreen.limitedrange`,
+  `videoscreen.whitelistpulldown`, `videoscreen.whitelistdoublerefreshrate`, `videoscreen.screenmode`.
+- **[unverified]** Through JSON-RPC `Settings.GetSettingValue` the whitelist is expected as a list of
+  strings; `kodi_check` also accepts the comma-separated form. `videoscreen.dither` may not exist on every
+  platform: it is optional and skipped when unreadable.
+- **[unverified]** A non-folder plugin item without `IsPlayable` is run as a script (`handle = -1`). If Kodi
+  opens it as a directory instead, the add-on closes it with `endOfDirectory(succeeded=False)`.
+- **[unverified]** Looping: the add-on plays a one-item video playlist, waits up to 10 s for playback, then
+  sends `PlayerControl(RepeatOne)`.
+- **[source]** Kodi trademark policy: no "Kodi" in the name of add-ons or add-on repositories not hosted in
+  the official repository; a notice that Kodi is a trademark of the XBMC Foundation.
+
+## 2. The Beelink Gemini N (Intel N4100) with LibreELEC 12.2.1
+- **[verified, owner's box]** `i915_display_info` (debugfs) shows the real HDMI mode: GUI at 1920x1080 60 Hz,
+  `bpp=36` (12 bit per channel), `dither=no`, `port_clock=222750`. The TV offers 3840x2160 at 23.976–60 Hz.
+  A copy is in `tests/data/i915_beelink_1080p60.txt`; `resources/lib/hdmi.py` parses it.
+- **[source, LibreELEC forum]** Gemini Lake has native HDMI 2.0; the Intel driver sends RGB (no 4:2:2) and
+  normally limited range to a TV; 4K at 24/25/30 Hz can be 12-bit, 4K 50/60 Hz only 8-bit. Hence all patterns
+  are 23.976 fps.
+- **[unverified]** Whether Kodi (running as root) can read debugfs without mounting it first.
+
+## 3. The Kodi repository
+- Same design as the owner's kodiprism project: `repository.kolibration/addon.xml` points at
+  `https://raw.githubusercontent.com/mspinolo/Kolibration/repo/` (`addons.xml`, `addons.xml.md5`,
+  `<id>/<id>-<version>.zip`, artwork). The `repo` branch is one orphan commit, force-pushed by `repo.yml`.
+- Differences from kodiprism: `release.yml` also runs on pushes to `main` that change the add-on's
+  `addon.xml` and creates the release when the tag does not exist yet (cloud agent sessions cannot push tags
+  or create releases); `repo.yml` also generates the probe pattern pack, runs the triple check and publishes
+  it under `packs/probe/` (plus `SHA256SUMS`, `REPORT.md`, `manifest.json`, the CC0 text).
+- **[unverified]** raw.githubusercontent.com may cache for a few minutes after a publication.
+
+## 4. How the add-on tests are organised [verified]
+- `tests/kodi_mocks.py` installs fake `xbmc*` modules (settings, dialogs, playlist, player that "starts"
+  after N checks, JSON-RPC backed by a dict); `tests/support.py` runs a local HTTP server that serves a fake
+  pattern pack and can corrupt, truncate, delay or 404 single files, or send a hostile `SHA256SUMS`.
+- Independence: every test passes alone in its own process (100/100) and in shuffled orders
+  (`KOLIBRATION_SHUFFLE=<seed>`).
+- Mutation checks (2026-12-06): six injected bugs, each caught: download without hash check, `/` accepted
+  in `SHA256SUMS` names, 4096x2160 modes not flagged, no repeat-one, local folder not verified, stale
+  `SHA256SUMS` kept during an update (this one survived at first and led to
+  `test_cancelled_update_leaves_no_stale_sums`).
+- `tools/test_zip.py` reruns the functional tests against the unpacked release zip
+  (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
+- `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only.
+
+## 5. Pattern generator
+See `tools/patterngen/README.md` and the plan, §5. Key findings: x264 QP 1 without trellis/deadzone and x265
+QP 0 without RDOQ/SAO/AQ/psy keep flat areas and 1-pixel detail exact; flashing patterns need a keyframe at
+every state change; libde265's `-c` option did not report a deliberately corrupted picture, so Check 2
+compares the encoder's MD5 picture hashes itself.

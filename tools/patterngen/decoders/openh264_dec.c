@@ -5,7 +5,7 @@
  * Usage: openh264_dec input.h264 > output.yuv
  * Build: cc -O2 -o openh264_dec openh264_dec.c -lopenh264
  *
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 #include <stdio.h>
 #include <stdlib.h>

@@ -8,7 +8,7 @@
 > Kodi® is a registered trademark of the XBMC Foundation. This project is not
 > affiliated with or endorsed by the XBMC Foundation.
 
-Status: **Phase 1 — field tests (probe set generated and verified, waiting for TV results)** · Last updated: 2026-12-06
+Status: **Phase 1 — field tests.** Probe set generated and verified; add-on 0.1.0 and the Kodi repository ready, waiting for the TV results · Last updated: 2026-12-06
 
 ---
 
@@ -388,20 +388,22 @@ Kolibration/
 │   ├── PLAN.md            ← this document
 │   ├── VALIDATION.md      ← field validation results
 │   └── tv-profiles/       ← notes and menus for each TV
+├── AGENTS.md / CLAUDE.md   ← orientation for agents and contributors
+├── CHANGELOG.md
 ├── plugin.video.kolibration/
 │   ├── addon.xml
 │   ├── default.py
-│   ├── resources/
-│   │   ├── lib/
-│   │   ├── language/
-│   │   ├── skins/default/1080i/
-│   │   └── patterns.json
+│   └── resources/
+│       ├── lib/            ← plugin, catalog, packs, kodi_check, hdmi
+│       ├── data/           ← probe.json, kodi_settings.json, tv_profiles.json
+│       ├── language/       ← resource.language.en_gb only
+│       └── settings.xml, icon.png, fanart.jpg
+├── repository.kolibration/ ← the Kodi repository add-on
 ├── tools/
-│   └── patterngen/
-│       ├── specs/
-│       └── ...
-├── tests/
-└── .github/workflows/
+│   ├── build_zip.py, build_repo.py, test_zip.py, render_assets.py
+│   └── patterngen/         ← generator + triple check
+├── tests/                  ← add-on tests (simulated Kodi, fake pattern server)
+└── .github/workflows/      ← ci.yml, release.yml, repo.yml
 ```
 
 ## 9. Phases
@@ -411,7 +413,7 @@ Kolibration/
 | **0** | Repository, plan, licence | This document |
 | **1** | Field tests on the N4100 mini PC with the Samsung: actual HDMI modes (RGB, bit depth, range) with SDR and HDR10 at 23.976 Hz, refresh-rate switching, behaviour with Input Signal Plus; a few test patterns; confirm the TV menu paths | Chain confirmed, `docs/tv-profiles/` |
 | **2** | SDR generator + triple check + CI | Verified SDR pack |
-| **3** | Add-on skeleton: manifest, browsing, loop, instructions | Add-on installable from zip |
+| **3** | Add-on skeleton: manifest, browsing, loop, instructions | Started early: 0.1.0 plays the probe set, from the Kodi repository |
 | **4** | Guided procedure, TV profiles, Kodi settings check, summary | Complete SDR path |
 | **5** | HDR10 (+ HLG) generator + triple check + TV tests | Complete HDR path |
 | **6** | Optional download of third-party sets | External set manager |
@@ -447,7 +449,10 @@ Kolibration/
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
 | 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |
-| 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`; CI (GitHub Actions) to be added in Phase 2 |
+| 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`, locally and in GitHub Actions |
+| 2026-12-06 | Kodi repository from the start (`repository.kolibration`, `repo` branch via raw.githubusercontent), as in kodiprism; releases created automatically when the add-on version changes on `main` |
+| 2026-12-06 | Add-on 0.1.0 = Phase 1 probe player; pattern packs downloaded from `packs/<name>/` on the `repo` branch and verified with SHA-256, or read from a local folder with SHA256SUMS |
+| 2026-12-06 | Test suite modelled on kodiprism: simulated Kodi modules, fake pattern server, static checks, zip test, coverage ≥ 95 %, lint, kodi-addon-checker in CI |
 
 ## 12. Open questions
 

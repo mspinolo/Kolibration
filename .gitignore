@@ -25,3 +25,11 @@ out/
 Thumbs.db
 .vscode/
 .idea/
+
+# Build and test output
+dist/
+.mypy_cache/
+.coverage
+.coverage.*
+.hypothesis/
+kodi-addon-checker.log

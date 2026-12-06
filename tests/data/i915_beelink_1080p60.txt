@@ -1,0 +1,80 @@
+CRTC info
+---------
+[CRTC:75:pipe A]:
+uapi: enable=yes, active=yes, mode="1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0xa
+hw: enable=yes, active=yes
+adjusted_mode="1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0xa
+pipe__mode="1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0xa
+pipe src=1920x1080+0+0, dither=no, bpp=36
+port_clock=222750, lane_count=4
+num_scalers=2, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0, scalers[1]: use=no, mode=0
+[ENCODER:170:DDI C/PHY C]: connectors:
+	[CONNECTOR:171:HDMI-A-2]
+[PLANE:34:plane 1A]: type=PRI
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=3840.000000x2160.000000+0.000000+0.000000, dst=3840x2160+0+0, rotation=0 (0x00000001)
+[PLANE:43:plane 2A]: type=OVL
+	uapi: [FB:177] XR30 little-endian (0x30335258),0x100000000000001,1920x1080, visible=visible, src=1920.000000x1080.000000+0.000000+0.000000, dst=1920x1080+0+0, rotation=0 (0x00000001)
+	hw: [FB:177] XR30 little-endian (0x30335258),0x100000000000001,1920x1080, visible=yes, src=1920.000000x1080.000000+0.000000+0.000000, dst=1920x1080+0+0, rotation=0 (0x00000001)
+[PLANE:52:plane 3A]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:61:plane 4A]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:70:cursor A]: type=CUR
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+underrun reporting: cpu=yes pch=yes
+[CRTC:117:pipe B]:
+uapi: enable=no, active=no, mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+hw: enable=no, active=no
+adjusted_mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+pipe__mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+pipe src=0x0+0+0, dither=no, bpp=0
+port_clock=0, lane_count=0
+num_scalers=2, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0, scalers[1]: use=no, mode=0
+[PLANE:76:plane 1B]: type=PRI
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:85:plane 2B]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:94:plane 3B]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:103:plane 4B]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:112:cursor B]: type=CUR
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+underrun reporting: cpu=yes pch=yes
+[CRTC:159:pipe C]:
+uapi: enable=no, active=no, mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+hw: enable=no, active=no
+adjusted_mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+pipe__mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+pipe src=0x0+0+0, dither=no, bpp=0
+port_clock=0, lane_count=0
+num_scalers=1, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0
+[PLANE:118:plane 1C]: type=PRI
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:127:plane 2C]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:136:plane 3C]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:145:plane 4C]: type=OVL
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+[PLANE:154:cursor C]: type=CUR
+	uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+underrun reporting: cpu=yes pch=yes
+
+Connector info
+--------------
+[CONNECTOR:161:HDMI-A-1]: status: disconnected
+[CONNECTOR:171:HDMI-A-2]: status: connected
+physical dimensions: 950x540mm
+subpixel order: Unknown
+CEA rev: 3
+audio support: yes
+HDCP version: None
+max bpc: 12
+modes:
+	"3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x5
+	"4096x2160": 60 594000 4096 4184 4272 4400 2160 2168 2178 2250 0x40 0x5
+	"4096x2160": 60 593407 4096 4184 4272 4400 2160 2168 2178 2250 0x40 0x5
+	"4096x2160": 50 594000 4096 5064 5152 5280 2160 2168 2178 2250 0x40 0x5
+	"4096x2160": 30 297000 4096 4184 4272 4400 2160 2168 2178 2250 0x40 0x5
+	"4096x2160": 30 296703 4096 4184 4272 4400 2160 2168 2178 2250 0x40 0x5

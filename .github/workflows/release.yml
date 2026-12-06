@@ -1,0 +1,62 @@
+name: Release
+# A release is made automatically when the version in plugin.video.kolibration/addon.xml changes on main
+# (cloud agent sessions cannot push tags), or by hand: Actions > Release > Run workflow on main.
+# The tag vX.Y.Z is created from addon.xml; then the Kodi repository is rebuilt (repo.yml).
+on:
+  push:
+    branches: [main]
+    paths: ["plugin.video.kolibration/addon.xml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      created: ${{ steps.tag.outputs.created }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Work out the tag from addon.xml
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$GITHUB_REF_NAME" = "main" ] || { echo "releases run from main only (got $GITHUB_REF_NAME)"; exit 1; }
+          v=$(python3 -c "import xml.etree.ElementTree as E; print(E.parse('plugin.video.kolibration/addon.xml').getroot().get('version'))")
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" > /dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/v$v" > /dev/null 2>&1; then
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "::error::v$v already exists: bump the version in addon.xml first"; exit 1
+            fi
+            echo "v$v already released: nothing to do"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.tag.outputs.created == 'true'
+        run: pip install pytest hypothesis pillow
+      - if: steps.tag.outputs.created == 'true'
+        run: make test
+      - if: steps.tag.outputs.created == 'true'
+        run: make build
+      - name: Publish GitHub Release
+        if: steps.tag.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.tag.outputs.tag }}" dist/plugin.video.kolibration-*.zip \
+            --title "${{ steps.tag.outputs.tag }}" --generate-notes --target "$GITHUB_SHA"
+
+  repository:
+    # then publish the new version in the Kodi repository (repo branch), so installed copies update by themselves
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    uses: ./.github/workflows/repo.yml
+    permissions:
+      contents: write

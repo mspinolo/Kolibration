@@ -1,0 +1,317 @@
+# Kodi Media Center language file
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "Patterns"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Pattern source"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Download from the Kolibration repository"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Local or network folder"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Pattern folder"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Pattern server address"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Download the pattern pack now"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Download timeout (seconds)"
+msgstr ""
+
+msgctxt "#30010"
+msgid "TV"
+msgstr ""
+
+msgctxt "#30011"
+msgid "TV model"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Samsung The Frame 2019"
+msgstr ""
+
+msgctxt "#30013"
+msgid "LG OLED evo G6 2026"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Other TV"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Phase 1 probe patterns"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Check Kodi settings"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Where to find the TV settings"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Download or update the pattern pack"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Support info"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Play without instructions"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Show instructions"
+msgstr ""
+
+msgctxt "#30110"
+msgid "P01 - SDR levels (3840x2160)"
+msgstr ""
+
+msgctxt "#30111"
+msgid "SDR levels: 3840x2160, 23.976 fps, BT.709, 8-bit limited range.[CR][CR]TOP ROW: bars on black (code 16), flashing once per second. 4, 8, 12, 14 and 15 are below black; 17, 18, 20, 24 and 32 are above black.[CR]- Set the TV Brightness so that bar 17 is barely visible and bar 15 is not.[CR]- To check the playback chain, raise the TV Brightness a lot for a moment: if bars 4 to 15 appear, below-black detail reaches the TV.[CR][CR]BOTTOM ROW: bars on white (code 235). 216 to 234 are below white, 236 to 254 above white.[CR]- Bars up to 234 must stay visible: lower the TV Contrast if they merge into the white.[CR][CR]Phase 1: note which bars you see, and the HDMI mode shown by Support info while the pattern plays."
+msgstr ""
+
+msgctxt "#30112"
+msgid "P02 - SDR geometry (3840x2160)"
+msgstr ""
+
+msgctxt "#30113"
+msgid "SDR geometry: 3840x2160, 23.976 fps, BT.709.[CR][CR]- The five grids in the middle must show crisp lines. Grey patches or moire mean that the video is being scaled, by Kodi or by the TV.[CR]- The outer border has 4 white lines: count how many you see on each side. Fewer than 4 means overscan: set the TV picture size to Fit to Screen or Just Scan.[CR]- The outlines from the edge inward mark 1%, 2%, 3% and 5% overscan."
+msgstr ""
+
+msgctxt "#30114"
+msgid "P03 - SDR geometry (1920x1080)"
+msgstr ""
+
+msgctxt "#30115"
+msgid "SDR geometry: 1920x1080, 23.976 fps, BT.709.[CR][CR]Kodi should switch to 1920x1080 at 23.976 Hz; the TV then upscales to its panel, so the grids may look softer than in P02.[CR]- Grey patches or moire mean extra scaling somewhere in the chain.[CR]- Count the white border lines on each side (4 means no overscan)."
+msgstr ""
+
+msgctxt "#30116"
+msgid "P04 - HDR10 levels (3840x2160)"
+msgstr ""
+
+msgctxt "#30117"
+msgid "HDR10 levels: 3840x2160, 23.976 fps, BT.2020, PQ, 10-bit limited range. Metadata: P3-D65 mastering display 1000 cd/m2, MaxCLL 1000, MaxFALL 400.[CR][CR]- The TV must switch to HDR: look for its HDR badge.[CR]TOP ROW: bars on black (code 64), flashing. 32 to 60 are below black, 68 to 96 above. Note the first bar you can see.[CR]BOTTOM ROW: patches at 100, 203, 400, 600, 800, 1000, 1500, 2000, 4000 and 10000 cd/m2. Note the brightest patch that is still distinct from its neighbour: above it the TV clips or compresses the highlights."
+msgstr ""
+
+msgctxt "#30130"
+msgid "The pattern pack is missing or incomplete on this device. Download it now?"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Downloading the pattern pack"
+msgstr ""
+
+msgctxt "#30132"
+msgid "File %s of %s: %s"
+msgstr ""
+
+msgctxt "#30133"
+msgid "Pattern pack downloaded and verified (%s files)"
+msgstr ""
+
+msgctxt "#30134"
+msgid "Download failed: %s"
+msgstr ""
+
+msgctxt "#30135"
+msgid "%s failed verification and was removed. Try again."
+msgstr ""
+
+msgctxt "#30136"
+msgid "The pattern server sent an invalid file list"
+msgstr ""
+
+msgctxt "#30137"
+msgid "The pattern server does not offer %s"
+msgstr ""
+
+msgctxt "#30138"
+msgid "Download cancelled"
+msgstr ""
+
+msgctxt "#30139"
+msgid "%s not found in the pattern folder"
+msgstr ""
+
+msgctxt "#30140"
+msgid "No SHA256SUMS file in the pattern folder: the patterns cannot be verified"
+msgstr ""
+
+msgctxt "#30141"
+msgid "%s does not match the SHA256SUMS of the pattern folder"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Choose the pattern folder in the add-on settings first"
+msgstr ""
+
+msgctxt "#30143"
+msgid "Playback did not start"
+msgstr ""
+
+msgctxt "#30144"
+msgid "%s of %s files present and verified"
+msgstr ""
+
+msgctxt "#30145"
+msgid "Pattern folder: %s"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Kodi settings for calibration"
+msgstr ""
+
+msgctxt "#30151"
+msgid "OK"
+msgstr ""
+
+msgctxt "#30152"
+msgid "CHECK"
+msgstr ""
+
+msgctxt "#30153"
+msgid "INFO"
+msgstr ""
+
+msgctxt "#30154"
+msgid "UNKNOWN"
+msgstr ""
+
+msgctxt "#30155"
+msgid "Where: %s (settings level: %s)"
+msgstr ""
+
+msgctxt "#30156"
+msgid "Off"
+msgstr ""
+
+msgctxt "#30157"
+msgid "On"
+msgstr ""
+
+msgctxt "#30160"
+msgid "Off: Kodi will not switch the TV to the resolution and refresh rate of each pattern. Set it to On start/stop."
+msgstr ""
+
+msgctxt "#30161"
+msgid "%s: Kodi switches resolution and refresh rate for each pattern."
+msgstr ""
+
+msgctxt "#30162"
+msgid "Missing %s: add it so that the patterns play in their native mode."
+msgstr ""
+
+msgctxt "#30163"
+msgid "Contains 4096x2160 modes: remove them, a 3840-pixel-wide panel would rescale the picture."
+msgstr ""
+
+msgctxt "#30164"
+msgid "Contains 3840x2160 and 1920x1080 at 23.976 Hz."
+msgstr ""
+
+msgctxt "#30165"
+msgid "Always"
+msgstr ""
+
+msgctxt "#30166"
+msgid "On start/stop"
+msgstr ""
+
+msgctxt "#30167"
+msgid "On start"
+msgstr ""
+
+msgctxt "#30168"
+msgid "Empty: Kodi may keep the menu resolution. Add 3840x2160 and 1920x1080 at 23.976 Hz."
+msgstr ""
+
+msgctxt "#30170"
+msgid "On: 23.976 Hz patterns may be shown at 59.94 Hz (with 8-bit output on some players). Turn it off."
+msgstr ""
+
+msgctxt "#30172"
+msgid "On: 23.976 Hz patterns may be shown at 47.952 Hz. Turn it off."
+msgstr ""
+
+msgctxt "#30173"
+msgid "Off: Kodi renders full range and the graphics driver decides the HDMI range. Probe P01 shows whether below-black detail survives."
+msgstr ""
+
+msgctxt "#30174"
+msgid "On: Kodi renders limited range (16-235). Probe P01 shows whether below-black detail survives."
+msgstr ""
+
+msgctxt "#30175"
+msgid "On: adds fine noise, near-black steps may look grainy."
+msgstr ""
+
+msgctxt "#30176"
+msgid "Could not read this setting (%s)."
+msgstr ""
+
+msgctxt "#30177"
+msgid "Menu resolution: %s."
+msgstr ""
+
+msgctxt "#30178"
+msgid "During playback, in the video OSD > Video settings: keep Brightness at 50 and Contrast at 50, and Non-linear stretch off."
+msgstr ""
+
+msgctxt "#30180"
+msgid "TV settings: %s"
+msgstr ""
+
+msgctxt "#30181"
+msgid "These menu paths come from manuals of the same model years: confirm them on your TV."
+msgstr ""
+
+msgctxt "#30182"
+msgid "The menu paths for this TV will be added once it has been tested."
+msgstr ""
+
+msgctxt "#30190"
+msgid "Kolibration support info"
+msgstr ""
+
+msgctxt "#30191"
+msgid "Pattern pack: %s"
+msgstr ""
+
+msgctxt "#30192"
+msgid "HDMI output: %s"
+msgstr ""
+
+msgctxt "#30193"
+msgid "not available (needs an Intel GPU and debugfs mounted at /sys/kernel/debug)"
+msgstr ""
+
+msgctxt "#30194"
+msgid "Pattern source: %s"
+msgstr ""
+
+msgctxt "#30195"
+msgid "TV model: %s"
+msgstr ""

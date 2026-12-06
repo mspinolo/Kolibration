@@ -65,7 +65,7 @@ python -m kolibration_patterngen verify --set probe --out out/probe
 
 ## Licences
 
-- Code: GPL-3.0-or-later (see repository `LICENSE`).
+- Code: GPL-3.0 (see repository `LICENSE`).
 - Generated pattern videos: CC0 1.0 (see repository `LICENSES/CC0-1.0.txt`).
 - `kolibration_patterngen/fonts/DejaVuSans.ttf`: Bitstream Vera / DejaVu
   licence, see `kolibration_patterngen/fonts/LICENSE-DejaVu.txt`.

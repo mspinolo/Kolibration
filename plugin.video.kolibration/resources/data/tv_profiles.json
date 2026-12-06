@@ -1,0 +1,37 @@
+{
+  "_comment": "TV menu paths, English menu labels. 'verified' becomes true only after checking them on the real TV.",
+  "profiles": [
+    {
+      "id": "samsung_frame_2019",
+      "name": "Samsung The Frame 2019 (LS03R)",
+      "verified": false,
+      "settings": [
+        {"name": "Picture Mode (start from Movie)", "path": "Settings > Picture > Picture Mode"},
+        {"name": "Input Signal Plus (HDMI UHD Color), needed for 4K HDR", "path": "Settings > General > External Device Manager > Input Signal Plus > select the HDMI port"},
+        {"name": "HDMI Black Level (only with an RGB 4:4:4 input)", "path": "Settings > General > External Device Manager > HDMI Black Level"},
+        {"name": "Brightness, Contrast, Sharpness, Colour, Tint (G/R)", "path": "Settings > Picture > Expert Settings"},
+        {"name": "Colour Tone (start from Warm 2), Gamma, RGB Only Mode", "path": "Settings > Picture > Expert Settings"},
+        {"name": "Dynamic Contrast (turn off for calibration)", "path": "Settings > Picture > Expert Settings"},
+        {"name": "Picture Size, Fit to Screen", "path": "Settings > Picture > Picture Size Settings"}
+      ]
+    },
+    {
+      "id": "lg_g6_2026",
+      "name": "LG OLED evo G6 2026 (OLED48G66LS)",
+      "verified": false,
+      "settings": []
+    },
+    {
+      "id": "generic",
+      "name": "Other TV",
+      "verified": false,
+      "settings": [
+        {"name": "Picture mode: start from Movie, Cinema or Filmmaker Mode", "path": "Picture settings"},
+        {"name": "HDMI enhanced format / UHD colour on the port in use, needed for 4K HDR", "path": "General or External device settings"},
+        {"name": "HDMI black level / RGB range: must match the player", "path": "Picture or External device settings"},
+        {"name": "Dynamic contrast, noise reduction, AI picture: turn off for calibration", "path": "Picture settings > Expert or Advanced"},
+        {"name": "Picture size: Just Scan / Fit to Screen / Original", "path": "Picture settings > Picture size or Aspect ratio"}
+      ]
+    }
+  ]
+}

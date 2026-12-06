@@ -20,11 +20,23 @@ happens after the file leaves the generator: Kodi, the HDMI link and the TV.
 | TV Input Signal Plus (HDMI port) | _to fill_ |
 | TV HDMI Black Level | _to fill_ |
 
+### Installation (add-on 0.1.0)
+
+| Check | Result |
+|---|---|
+| `repository.kolibration` installs from zip | |
+| Kolibration installs from the repository | |
+| First pattern: download question, progress, "downloaded and verified" | |
+| Instructions shown, then the pattern plays in a loop | |
+| *Check Kodi settings* report matches the real settings | |
+| *Support info* shows the HDMI mode (i915 debugfs) | |
+| Samsung menu paths in *Where to find the TV settings* are right | |
+
 ### Results
 
-For each clip, record the HDMI mode during playback
-(`grep -E 'uapi: enable=yes|pipe src=|port_clock=' /sys/kernel/debug/dri/0/i915_display_info | head -3`)
-and the observations below.
+For each clip, record the HDMI mode during playback (*Support info* in the add-on once the clip is
+looping, or `grep -E 'uapi: enable=yes|pipe src=|port_clock=' /sys/kernel/debug/dri/0/i915_display_info | head -3`
+over SSH) and the observations below.
 
 | Clip | HDMI mode / bpp / port clock | Observations | Verdict |
 |---|---|---|---|

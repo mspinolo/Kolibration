@@ -1,0 +1,10 @@
+{
+  "_comment": "Where Kodi 21 shows each setting. Names and paths are Kodi's own English menu labels.",
+  "videoplayer.adjustrefreshrate": {"name": "Adjust display refresh rate", "path": "Settings > Player > Videos", "level": "Standard"},
+  "videoscreen.whitelist": {"name": "Whitelist", "path": "Settings > System > Display > Whitelist", "level": "Expert"},
+  "videoscreen.whitelistpulldown": {"name": "Allow 3:2 pulldown refresh rates", "path": "Settings > System > Display > Whitelist", "level": "Expert"},
+  "videoscreen.whitelistdoublerefreshrate": {"name": "Allow double refresh rates", "path": "Settings > System > Display > Whitelist", "level": "Expert"},
+  "videoscreen.limitedrange": {"name": "Use limited colour range (16-235)", "path": "Settings > System > Display > General", "level": "Expert"},
+  "videoscreen.dither": {"name": "Dithering", "path": "Settings > System > Display > General", "level": "Expert"},
+  "videoscreen.screenmode": {"name": "Resolution", "path": "Settings > System > Display > General", "level": "Basic"}
+}

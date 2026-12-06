@@ -1,0 +1,89 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: add-on tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04   # pinned: it still offers Python 3.8, the oldest interpreter Kodi 21 add-ons may meet
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install tools
+        run: pip install pytest hypothesis pillow
+      - name: Tests (source tree)
+        run: make test
+      - name: Tests (the unpacked release zip)
+        run: make test-zip
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install pytest hypothesis pillow coverage pyflakes mypy Kodistubs kodi-addon-checker
+      - name: Coverage (fails below the threshold in the Makefile)
+        run: make coverage
+      - name: Lint (pyflakes + mypy)
+        run: make lint
+      - name: Build zips
+        run: make build
+      - name: Kodi add-on checker (Omega), add-on and repository add-on
+        run: |
+          mkdir -p /tmp/check && for z in dist/*.zip; do unzip -q "$z" -d /tmp/check; done
+          # the checker downloads the official add-on lists from github.com; a timeout there makes it crash,
+          # so each check gets up to 3 attempts (a real finding fails all three)
+          check() { for i in 1 2 3; do kodi-addon-checker --branch omega "$1" && return 0; echo "::warning::checker attempt $i on $1 failed"; sleep 20; done; return 1; }
+          check /tmp/check/plugin.video.kolibration
+          check /tmp/check/repository.kolibration
+      - name: Repository content (what the repo branch would serve, without the pattern pack)
+        run: python3 tools/build_repo.py dist/repo dist/*.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kolibration-zips
+          path: |
+            dist/*.zip
+            dist/repo
+
+  patterns:
+    name: test patterns (generate + triple check)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install encoders, decoders and MediaInfo
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg mediainfo libde265-examples libopenh264-dev
+          ffmpeg -hide_banner -encoders | grep -E "libx264 |libx265 "
+      - name: Install Python packages
+        run: pip install -r tools/patterngen/requirements.txt
+      - name: Check 1 and the self-tests of the checks
+        run: make patterns-test
+      - name: Generate the probe set and run the triple check
+        run: make patterns
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: kolibration-probe-patterns
+          path: |
+            tools/patterngen/out/probe/*.mp4
+            tools/patterngen/out/probe/REPORT.md
+            tools/patterngen/out/probe/report.json
+            tools/patterngen/out/probe/manifest.json
+            tools/patterngen/out/probe/SHA256SUMS

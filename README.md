@@ -5,10 +5,49 @@ contrast, colour, sharpness and overscan, in SDR and HDR10, using test patterns
 generated and verified by this project. Free third-party pattern sets can
 optionally be downloaded.
 
-**Status:** planning phase — see [docs/PLAN.md](docs/PLAN.md).
+**Status:** version 0.1 — Phase 1 of the [plan](docs/PLAN.md): probe patterns that check the
+playback chain (Kodi → HDMI → TV) before any calibration.
 
-- Add-on id: `plugin.video.kolibration`
-- Kodi: 21 "Omega" (target), 22 "Piers" (tested)
+- Add-on id: `plugin.video.kolibration` · Kodi 21 "Omega" (target), 22 "Piers" (tested)
+- Repository add-on: `repository.kolibration`
+
+## Install
+
+**Recommended: from the Kolibration repository**, so Kodi installs updates by itself.
+
+1. Download `repository.kolibration-1.0.0.zip`:
+   `https://raw.githubusercontent.com/mspinolo/Kolibration/repo/repository.kolibration/repository.kolibration-1.0.0.zip`
+   (it is also attached to every [release](https://github.com/mspinolo/Kolibration/releases/latest)).
+2. In Kodi: *Settings > Add-ons > Install from zip file*, pick that zip. The first time, Kodi asks to allow
+   *Unknown sources* in *Settings > System > Add-ons*.
+3. *Settings > Add-ons > Install from repository > Kolibration repository > Video add-ons > Kolibration > Install*.
+
+The add-on downloads its test patterns (about 6 MB) from the same repository the first time you play one,
+and verifies every file with SHA-256. Alternatively, choose *Local or network folder* in the settings and point
+it to a folder holding a pattern pack with its `SHA256SUMS` file.
+
+**Alternative: a single zip** from the [Releases](https://github.com/mspinolo/Kolibration/releases) page with
+*Install from zip file*. Updates are then manual.
+
+## Using it (version 0.1)
+
+- **Phase 1 probe patterns**: four clips (SDR levels, SDR geometry at 2160p and 1080p, HDR10 levels).
+  Each shows its instructions, then plays in a loop. The context menu offers *Play without instructions*.
+- **Check Kodi settings**: refresh-rate switching, whitelist, pulldown, limited colour range, dithering;
+  each item says where the setting is in Kodi and which settings level shows it.
+- **Where to find the TV settings**: menu paths for the chosen TV model (*Settings > TV model*).
+- **Support info**: versions, pattern pack status and, on Intel GPUs, the real HDMI output mode.
+
+## Development
+
+- `make test` runs the add-on tests (pytest with simulated Kodi modules and a fake pattern server);
+  `make test-zip` repeats them against the unpacked release zip; `make coverage` and `make lint` as in CI.
+- `make patterns-test` and `make patterns` run the pattern generator and its triple check
+  (see [tools/patterngen/README.md](tools/patterngen/README.md)).
+- GitHub Actions: `ci.yml` (tests, coverage, lint, `kodi-addon-checker`, pattern generation),
+  `release.yml` (automatic release when the version in `addon.xml` changes on `main`),
+  `repo.yml` (publishes the Kodi repository and the verified pattern pack on the `repo` branch).
+- Contributors and AI agents: read [AGENTS.md](AGENTS.md) first.
 
 ## Licence
 
