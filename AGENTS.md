@@ -18,7 +18,8 @@ writes in Italian.
   pyflakes, mypy+Kodistubs; mutation checks (6 injected bugs, all caught, see knowledge.md §4).
 - Pattern generator (`tools/patterngen`): triple check passes for the probe set (see its README).
 - `kodi-addon-checker` needs internet (official add-on lists): it runs in CI only. Check the CI result
-  before claiming it passes.
+  before claiming it passes. First CI run (2026-12-06) green, checker included; v0.1.0 released and the
+  Kodi repository + probe pattern pack published on the `repo` branch (knowledge.md §3).
 - **Not verified in real Kodi yet**: installing from the repository, the add-on UI, looping playback
   (`PlayerControl(RepeatOne)`), the downloads on LibreELEC, reading i915 debugfs from Kodi. Field results go
   in `docs/VALIDATION.md`.

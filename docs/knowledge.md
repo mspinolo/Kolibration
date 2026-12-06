@@ -41,6 +41,17 @@ assumption that needs real Kodi or real hardware.
   or create releases); `repo.yml` also generates the probe pattern pack, runs the triple check and publishes
   it under `packs/probe/` (plus `SHA256SUMS`, `REPORT.md`, `manifest.json`, the CC0 text).
 - **[unverified]** raw.githubusercontent.com may cache for a few minutes after a publication.
+- **[verified, 2026-12-06]** First publication: push of 0.1.0 to `main` -> Release run 47640673143 created
+  v0.1.0 (assets: the add-on zip and `repository.kolibration-1.0.0.zip`) and published the `repo` branch;
+  CI run 47640673050 green (tests on Python 3.8/3.11/3.13, coverage, lint, `kodi-addon-checker --branch omega`
+  for both add-ons, pattern triple check). Downloaded from raw.githubusercontent.com: `addons.xml.md5` matches
+  `addons.xml`, both zips and the artwork are served, `packs/probe/SHA256SUMS` matches the four videos, and
+  `packs.download()` fetched and verified the pack from the real address.
+- **[verified, 2026-12-06]** The pattern videos encoded on the GitHub runner are **not byte-identical** to the
+  ones encoded in the agent sandbox (same FFmpeg 6.1.1 package, different hardware), but both pass the triple
+  check: the published files were re-checked in the sandbox (Checks 2 and 3) with zero error, bit-identical
+  decoders and matching HEVC picture hashes. Consequence: hashes are only meaningful per publication; the
+  add-on always verifies against the `SHA256SUMS` published with the files.
 
 ## 4. How the add-on tests are organised [verified]
 - `tests/kodi_mocks.py` installs fake `xbmc*` modules (settings, dialogs, playlist, player that "starts"
