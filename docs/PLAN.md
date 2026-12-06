@@ -63,6 +63,7 @@ Therefore:
 ### 2.3 Reference TVs
 
 | | Samsung The Frame 2019 (LS03R) | LG OLED evo G6 48" 2026 (OLED48G66LS) |
+| Availability | Owned, used for all tests now | Not owned yet; planned purchase |
 |---|---|---|
 | Technology | QLED (VA LCD, edge-lit, no local dimming) | OLED |
 | Size | 43" | 48" |
@@ -86,6 +87,41 @@ Practical implications:
   clipping patterns. Here too, the HDMI "Black level" must match Kodi.
 - The guided procedure's instructions will have a **per-TV profile** (menu
   names, starting values, caveats) plus a "generic" profile.
+- Until the LG arrives, all field tests use the Samsung. Nothing in the design
+  may assume Samsung-only behaviour: the LG profile stays in the plan and is
+  validated once the TV is available.
+
+### 2.5 Where the settings live (shown in the add-on)
+
+The add-on must tell the user exactly where to find each setting it refers to,
+both in Kodi and on the TV. Paths are stored as data (per Kodi version and per
+TV profile) and shown in the instruction dialogs and in the settings-check
+warnings.
+
+**Kodi 21** (the settings level is changed with the gear icon at the bottom
+left of any settings screen: Basic / Standard / Advanced / Expert):
+
+| Setting | Path | Level |
+|---|---|---|
+| Use limited colour range (16-235) | Settings → System → Display → General | Expert |
+| Whitelist (allowed resolutions/refresh rates) | Settings → System → Display → Whitelist | Expert |
+| Dithering | Settings → System → Display → General | Expert |
+| Adjust display refresh rate | Settings → Player → Videos | Standard |
+| Video calibration (geometry only) | Settings → System → Display → Calibration | Expert |
+| Brightness / contrast of the player | Video OSD during playback → Video settings | — |
+
+**Samsung The Frame 2019** (English menu labels, Tizen 2019; to be confirmed
+on the TV in Phase 1):
+
+| Setting | Path |
+|---|---|
+| Input Signal Plus (HDMI UHD Color) | Settings → General → External Device Manager → Input Signal Plus → select the HDMI port |
+| HDMI Black Level | Settings → General → External Device Manager → HDMI Black Level (available only with an RGB 4:4:4 input, which is what the Intel mini PC sends) |
+| Picture Mode | Settings → Picture → Picture Mode |
+| Brightness, Contrast, Sharpness, Colour, Tint, Colour Tone, Gamma, RGB Only Mode, Dynamic Contrast | Settings → Picture → Expert Settings |
+| Picture Size / Fit to Screen | Settings → Picture → Picture Size Settings |
+
+**LG OLED48G66LS (webOS 26)**: paths to be recorded when the TV is available.
 
 ### 2.4 Kodi hardware
 
@@ -308,6 +344,9 @@ Rules:
 - **Instructions**: a `WindowXMLDialog` shown before the pattern and callable
   during playback (Info key); hidden while observing.
 - **TV profiles**: Samsung The Frame 2019, LG G6 2026, generic.
+- **Settings locations**: every instruction or warning that mentions a Kodi or
+  TV setting also shows where to find it (section 2.5), including the Kodi
+  settings level needed to see it.
 - **Settings check**: read via JSON-RPC (section 3.4).
 - **Summary**: the values set on the TV at each step can be noted and saved
   per TV and mode (SDR/HDR).
@@ -347,13 +386,14 @@ Kolibration/
 | Phase | Content | Outcome |
 |---|---|---|
 | **0** | Repository, plan, licence | This document |
-| **1** | Field tests on the N4100 mini PC: actual HDMI modes (RGB, bit depth, range) with SDR and HDR10 at 23.976 Hz, refresh-rate switching, Samsung behaviour with UHD Color; a few test patterns on both TVs; record the TV menus | Chain confirmed, `docs/tv-profiles/` |
+| **1** | Field tests on the N4100 mini PC with the Samsung: actual HDMI modes (RGB, bit depth, range) with SDR and HDR10 at 23.976 Hz, refresh-rate switching, behaviour with Input Signal Plus; a few test patterns; confirm the TV menu paths | Chain confirmed, `docs/tv-profiles/` |
 | **2** | SDR generator + triple check + CI | Verified SDR pack |
 | **3** | Add-on skeleton: manifest, browsing, loop, instructions | Add-on installable from zip |
 | **4** | Guided procedure, TV profiles, Kodi settings check, summary | Complete SDR path |
 | **5** | HDR10 (+ HLG) generator + triple check + TV tests | Complete HDR path |
 | **6** | Optional download of third-party sets | External set manager |
 | **7** | Polish, icon, release, optional installable repository | Version 1.0 |
+| **LG** | When the LG arrives: repeat Phase 1 tests, record webOS 26 menu paths, validate the LG profile and the HDR patterns | LG profile validated |
 
 ## 10. Risks
 
@@ -381,6 +421,8 @@ Kolibration/
 | 2026-12-06 | Patterns at 23.976 fps |
 | 2026-12-06 | Generated pattern video files under CC0 1.0; code under GPL-3.0 |
 | 2026-12-06 | Repository and add-on in English only (replaces the earlier Italian + English choice) |
+| 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
+| 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
 
 ## 12. Open questions
 
