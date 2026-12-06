@@ -90,9 +90,27 @@ Implicazioni pratiche:
 
 ### 2.4 Hardware Kodi
 
-Mini PC con **Intel Celeron N4100** (Gemini Lake, grafica UHD 600) e LibreELEC
-12.2.1 Generic (GBM). Cosa risulta dal forum di LibreELEC, da confermare sul
-campo in Fase 1:
+Mini PC **Beelink Gemini N** (N41): **Intel Celeron N4100** (Gemini Lake,
+grafica UHD 600 `8086:3185`), due uscite HDMI 2.0, BIOS 0.07 del 22/10/2018,
+LibreELEC 12.2.1 Generic (GBM).
+
+Rilevato via SSH il 2026-12-06 (`/sys/class/dmi/id`, `i915_display_info`):
+
+- TV collegato su **HDMI-A-2** (HDMI-A-1 libero); il driver annuncia
+  `max bpc: 12`.
+- Interfaccia di Kodi a **1920×1080 a 60 Hz**, uscita a **12 bit per canale**
+  (`bpp=36`, `port_clock=222750` = 148,5 MHz × 1,5) e **senza dithering**
+  (`dither=no`).
+- Il piano grafico dell'interfaccia è a 10 bit (`XR30`, XRGB2101010).
+- Il TV annuncia anche i modi 4K a 60 Hz a 594 MHz (HDMI 2.0 ad alta
+  velocità).
+- **Conseguenza**: con l'interfaccia a 1080p, un pattern 2160p viene
+  ridimensionato a 1080p, a meno che Kodi non cambi risoluzione all'avvio del
+  video (whitelist con i modi 3840×2160 e adattamento della frequenza attivo).
+  Va configurato e verificato in Fase 1, insieme all'elenco completo dei modi
+  4K a 23,976/24 Hz.
+
+Cosa risulta dal forum di LibreELEC, da confermare sul campo in Fase 1:
 
 - Gemini Lake ha un'uscita **HDMI 2.0 nativa**, senza il convertitore
   DisplayPort→HDMI (LSPCON) che crea problemi con l'HDR su altri Intel. In
@@ -363,12 +381,10 @@ Kolibration/
 | 2026-12-06 | Nome add-on "Kolibration", id `plugin.video.kolibration` (policy marchi Kodi) |
 | 2026-12-06 | Obiettivo Kodi 21 "Omega", compatibilità con Kodi 22 "Piers" |
 | 2026-12-06 | Repository `mspinolo/Kolibration`, licenza GPL-3.0 (aggiunta da Michele) |
-| 2026-12-06 | Hardware di prova: mini PC Intel N4100 con LibreELEC 12.2.1; Samsung The Frame 2019 da 43" |
+| 2026-12-06 | Hardware di prova: Beelink Gemini N (Intel N4100) con LibreELEC 12.2.1; Samsung The Frame 2019 da 43" |
 | 2026-12-06 | Pattern a 23,976 fps |
 | 2026-12-06 | File video dei pattern generati in CC0 1.0; codice in GPL-3.0 |
 
 ## 12. Domande aperte
 
 - Sonda colorimetrica disponibile, ora o in futuro?
-- Modello esatto del mini PC (utile per il firmware e per eventuali problemi
-  HDMI noti).
