@@ -102,13 +102,19 @@ Rilevato via SSH il 2026-12-06 (`/sys/class/dmi/id`, `i915_display_info`):
   (`bpp=36`, `port_clock=222750` = 148,5 MHz × 1,5) e **senza dithering**
   (`dither=no`).
 - Il piano grafico dell'interfaccia è a 10 bit (`XR30`, XRGB2101010).
-- Il TV annuncia anche i modi 4K a 60 Hz a 594 MHz (HDMI 2.0 ad alta
+- Modi 3840×2160 disponibili: 23,976 (296,703 MHz), 24, 25, 29,97, 30, 50,
+  59,94 e 60 Hz; quello preferito dal TV è 4K a 60 Hz (594 MHz, HDMI 2.0 ad alta
   velocità).
+- Calcolo della banda: in 4K a 23,976 Hz a 12 bit servono 296,703 × 1,5 ≈
+  445 MHz, entro il limite HDMI 2.0 di 600 MHz. In 4K a 60 Hz a 12 bit ne
+  servirebbero 891, quindi lì si resta a 8 bit. Va verificato durante la
+  riproduzione (`bpp=36` in `i915_display_info`) che a 23,976 Hz il driver
+  scelga davvero i 12 bit.
 - **Conseguenza**: con l'interfaccia a 1080p, un pattern 2160p viene
   ridimensionato a 1080p, a meno che Kodi non cambi risoluzione all'avvio del
   video (whitelist con i modi 3840×2160 e adattamento della frequenza attivo).
-  Va configurato e verificato in Fase 1, insieme all'elenco completo dei modi
-  4K a 23,976/24 Hz.
+  Da configurare in Fase 1: whitelist con 3840×2160 a 23,976 e 24 Hz,
+  adattamento della frequenza "all'avvio/arresto".
 
 Cosa risulta dal forum di LibreELEC, da confermare sul campo in Fase 1:
 
