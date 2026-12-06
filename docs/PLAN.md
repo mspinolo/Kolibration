@@ -66,7 +66,8 @@ ufficiale. Quindi:
 | | Samsung The Frame 2019 (LS03R) | LG OLED evo G6 48" 2026 (OLED48G66LS) |
 |---|---|---|
 | Tecnologia | QLED (LCD VA, retroilluminazione edge, nessun local dimming) | OLED |
-| Risoluzione | 3840×2160 | 3840×2160, fino a 165 Hz |
+| Taglia | 43" | 48" |
+| Risoluzione | 3840×2160, pannello a 60 Hz | 3840×2160, fino a 165 Hz |
 | Formati HDR | HDR10, HDR10+, HLG | Dolby Vision, HDR10, HLG (no HDR10+) |
 | Picco HDR indicativo | ~450 cd/m² (finestra 10%, misura RTINGS) | molto più alto (dato da misurare) |
 | Modalità consigliata di partenza | Film / Movie, tonalità colore Caldo 2 | Filmmaker Mode (o Cinema) |
@@ -89,9 +90,28 @@ Implicazioni pratiche:
 
 ### 2.4 Hardware Kodi
 
-Da definire: su quale dispositivo gira LibreELEC. La capacità di uscire in HDR10
-e HLG via HDMI, e la gestione di range e profondità colore, dipendono
-dall'hardware e dal driver. Va verificato nella Fase 1.
+Mini PC con **Intel Celeron N4100** (Gemini Lake, grafica UHD 600) e LibreELEC
+12.2.1 Generic (GBM). Cosa risulta dal forum di LibreELEC, da confermare sul
+campo in Fase 1:
+
+- Gemini Lake ha un'uscita **HDMI 2.0 nativa**, senza il convertitore
+  DisplayPort→HDMI (LSPCON) che crea problemi con l'HDR su altri Intel. In
+  LibreELEC l'uscita HDR10 e HLG funziona.
+- Il driver Intel esce in **RGB** (niente YCbCr 4:2:2) e per un TV sceglie
+  normalmente l'**RGB a range limitato**.
+- L'hardware non ha un'uscita a 10 bit: in 4K a 24/25/30 Hz si ottiene **RGB a
+  12 bit**, mentre in 4K a 50/60 Hz si scende a **RGB a 8 bit**. Per l'HDR
+  conviene quindi riprodurre i pattern a 23,976 Hz con il cambio automatico di
+  frequenza attivo.
+- Segnalati sul forum: brevi schermate nere con HDMI 2.0 su Gemini Lake in
+  4K24 HDR RGB 12 bit (anche con TV LG), e TV Samsung che non mostrano segnale
+  nei modi 4K "ad alta velocità" (594 MHz) attivati da UHD Color. Il Samsung
+  The Frame 2019 va provato con attenzione.
+- La decodifica hardware di HEVC Main10 (VAAPI) è supportata da Gemini Lake.
+
+Conseguenza: la conversione Y'CbCr→RGB e il sovracampionamento della crominanza
+li fa Kodi sulla GPU. Il pattern di verifica della catena dei livelli è quindi
+ancora più importante.
 
 ## 3. Scelte tecniche chiave
 
@@ -107,6 +127,10 @@ in loop dal player video:
   range limitato (64–940), metadati SMPTE ST 2086 (mastering display) e
   MaxCLL/MaxFALL ripetuti in ogni IDR.
 - HLG: HEVC Main10, BT.2020, ARIB STD-B67 (obiettivo secondario).
+- Frequenza dei fotogrammi: **23,976 fps** per tutti i pattern, così Kodi
+  (con il cambio automatico di frequenza) porta l'uscita a 4K 23,976 Hz, dove
+  il mini PC Gemini Lake esce in RGB a 12 bit invece che a 8 bit. Varianti a
+  50/60 fps solo se servono in seguito.
 
 ### 3.2 Risoluzione nativa
 
@@ -132,6 +156,11 @@ avvisa se non sono neutre. Da verificare con i nomi esatti in Kodi 21/22:
   stretch non lineare, metodo di scaling, deinterlacciamento);
 - gestione HDR (passthrough vs tone mapping verso SDR);
 - dithering, se presente sulla piattaforma.
+
+Sul mini PC Intel il segnale HDMI è RGB: sul TV il livello del nero HDMI deve
+corrispondere al range effettivamente in uscita (di norma limitato). Come
+l'impostazione di Kodi sul range interagisce con il driver su GBM va verificato
+in Fase 1.
 
 ## 4. Pattern
 
@@ -183,6 +212,10 @@ Barre ITU-R BT.2111 HLG, clipping del bianco, rampa di grigio.
 - Clip brevi (10–30 s) riprodotte in loop dall'add-on.
 - I pattern generati sono distribuiti come allegati delle release GitHub, non
   dentro lo zip dell'add-on (troppo pesanti).
+- **Licenze**: il codice (add-on e generatore) è GPL-3.0 come tutto il
+  repository; i file video dei pattern generati sono rilasciati in **CC0 1.0**
+  (pubblico dominio), così chiunque può usarli con qualsiasi lettore senza
+  vincoli. Il testo è in `LICENSES/CC0-1.0.txt`.
 
 Nota sulla codifica: la codifica lossless di x264/x265 produce profili (es.
 High 4:4:4 Predictive) che i decoder hardware dei lettori spesso non
@@ -271,7 +304,9 @@ Regole:
 ```
 Kolibration/
 ├── README.md
-├── LICENSE                ← GPL-3.0
+├── LICENSE                ← GPL-3.0 (codice)
+├── LICENSES/
+│   └── CC0-1.0.txt        ← pattern generati
 ├── docs/
 │   ├── PLAN.md            ← questo documento
 │   ├── VALIDATION.md      ← esiti della verifica sul campo
@@ -297,7 +332,7 @@ Kolibration/
 | Fase | Contenuto | Risultato |
 |---|---|---|
 | **0** | Repository, piano, licenza | Questo documento |
-| **1** | Prove sul campo: hardware Kodi, uscita HDR10/HLG, range; pochi pattern SDR e HDR10 di prova sui due TV; annotare i menu dei TV | Catena confermata, `docs/tv-profiles/` |
+| **1** | Prove sul campo sul mini PC N4100: modi HDMI effettivi (RGB, bit, range) con SDR e HDR10 a 23,976 Hz, cambio di frequenza, comportamento del Samsung con UHD Color; pochi pattern di prova sui due TV; annotare i menu dei TV | Catena confermata, `docs/tv-profiles/` |
 | **2** | Generatore SDR + triplo controllo + CI | Pacchetto SDR verificato |
 | **3** | Scheletro dell'add-on: manifest, navigazione, loop, istruzioni, IT/EN | Add-on installabile da zip |
 | **4** | Procedura guidata, profili TV, controllo impostazioni di Kodi, riepilogo | Percorso SDR completo |
@@ -310,6 +345,7 @@ Kolibration/
 | Rischio | Mitigazione |
 |---|---|
 | L'hardware Kodi non esce in HDR10/HLG o converte il range | Verifica in Fase 1 prima di scrivere codice HDR |
+| Gemini Lake: 8 bit in 4K60, schermate nere in 4K24 12 bit, incompatibilità con modi HDMI dei Samsung | Pattern a 23,976 fps; prove dedicate in Fase 1; eventuale ripiego su 1080p per il Samsung |
 | Codifica lossy altera i valori | Controllo 2 a tolleranza zero sull'interno delle regioni |
 | Kodi riscala il video | Pattern a 1080p e 2160p, avviso se la risoluzione non coincide |
 | Licenze dei set esterni | Solo download su richiesta dalla fonte originale |
@@ -327,11 +363,12 @@ Kolibration/
 | 2026-12-06 | Nome add-on "Kolibration", id `plugin.video.kolibration` (policy marchi Kodi) |
 | 2026-12-06 | Obiettivo Kodi 21 "Omega", compatibilità con Kodi 22 "Piers" |
 | 2026-12-06 | Repository `mspinolo/Kolibration`, licenza GPL-3.0 (aggiunta da Michele) |
+| 2026-12-06 | Hardware di prova: mini PC Intel N4100 con LibreELEC 12.2.1; Samsung The Frame 2019 da 43" |
+| 2026-12-06 | Pattern a 23,976 fps |
+| 2026-12-06 | File video dei pattern generati in CC0 1.0; codice in GPL-3.0 |
 
 ## 12. Domande aperte
 
-- Su quale hardware gira LibreELEC 12.2.1?
-- Taglia del Samsung The Frame 2019 (43" e 49" hanno pannello a 60 Hz).
 - Sonda colorimetrica disponibile, ora o in futuro?
-- Licenza dei pattern generati: restano sotto GPL-3.0 come il resto del
-  repository, oppure una licenza dedicata ai contenuti (es. CC0 o CC BY 4.0)?
+- Modello esatto del mini PC (utile per il firmware e per eventuali problemi
+  HDMI noti).
