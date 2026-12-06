@@ -230,12 +230,22 @@ setting interacts with the driver on GBM is to be verified in Phase 1.
 
 ## 4. Patterns
 
+### 4.0 Probe set (Phase 1: the playback chain)
+
+| # | Pattern | Purpose |
+|---|---|---|
+| P01 | SDR levels 2160p: flashing bars 4–15 / 17–32 on black, 216–234 / 236–254 on white | Range of the chain, brightness and contrast at a glance |
+| P02 | SDR geometry 2160p: 1-pixel gratings, 4-line border, overscan outlines | Scaling anywhere in the chain, overscan |
+| P03 | SDR geometry 1080p | Same at 1080p (Kodi switches to 1080p 23.976) |
+| P04 | HDR10 levels 2160p: PQ near-black bars, highlight patches 100–10,000 cd/m² | HDR switching, black level, highlight clipping |
+| P05 | Cadence 1080p: a bar moving one step per frame and a 12-box ticker | Whether Kodi really outputs 23.976 Hz (judder pattern), motion interpolation of the TV |
+
 ### 4.1 SDR (BT.709, 8-bit)
 
 | # | Pattern | Purpose |
 |---|---|---|
 | S1 | Level chain: flashing bars 1–15 and 236–254 | Check that Kodi does not clip below black / above white |
-| S2 | Black clipping (PLUGE style), bars 12–25 on a 16 background | Set **brightness** |
+| S2 | PLUGE as in ITU-R BT.814 (bars just below and just above black) plus fine steps 12–25 | Set **brightness** |
 | S3 | White clipping, bars 230–254, also per R/G/B channel | Set **contrast** and check per-channel clipping |
 | S4 | 75% colour bars + version for blue filter / "blue only" mode | Check **colour** and **tint** |
 | S5 | 1-pixel lines and grids, zone plates | Set **sharpness** |
@@ -244,6 +254,7 @@ setting interacts with the driver on GBM is to be verified in Phase 1.
 | S8 | Saturation ramps for primaries and secondaries | Colour clipping |
 | S9 | Full fields, 5% and 50% grey | Uniformity (OLED vignetting, VA "dirty screen effect") |
 | S10 | 10% grey windows (0–100% in 5% steps) and 75%/100% colours | Future meter measurements |
+| S11 | Eye gamma check: alternating black/white lines next to solid grey patches for gamma 1.8–2.6 | Estimate the TV's real gamma without a meter (BT.1886 ≈ 2.4 for video) |
 
 ### 4.2 HDR10 (BT.2020 + PQ, 10-bit)
 
@@ -261,6 +272,31 @@ setting interacts with the driver on GBM is to be verified in Phase 1.
 ### 4.3 HLG (secondary)
 
 ITU-R BT.2111 HLG bars, white clipping, grey ramp.
+
+### 4.4 Photos and slideshows (image pack)
+
+Photos in Kodi do not go through the video player: the picture viewer draws them in the GUI at the GUI
+resolution, without colour management (Kodi ignores ICC profiles), with the sRGB transfer curve as encoded,
+in full range. The video patterns therefore say nothing about photos. Found on the owner's setup:
+
+- the Kodi GUI is 1920x1080, so photos reach the TV at 1080p;
+- kodiprism asks PhotoPrism for `fit_1920` by default;
+- PhotoPrism pre-generates thumbnails only up to 1920 px by default (`PHOTOPRISM_THUMB_SIZE`) and renders
+  larger ones on demand only with `PHOTOPRISM_THUMB_UNCACHED=true`; `PHOTOPRISM_THUMB_COLOR=auto` converts
+  Display P3 to sRGB but keeps other profiles.
+
+Image pack (PNG, 8-bit RGB, full range, sRGB unless stated), generated and verified like the videos:
+
+| # | Image | Purpose |
+|---|---|---|
+| I01 | Levels: steps 1–20 on black (0), 235–254 on white (255) | Range of the GUI/picture path |
+| I02 | Resolution 3840x2160: 1-pixel gratings, border, overscan outlines | Do photos reach the TV in 4K? |
+| I03 | Resolution 1920x1080 | Same at 1080p |
+| I04 | Eye gamma check (lines vs solid patches, gamma 1.8–2.6 and the sRGB curve) | Photos are sRGB (≈ 2.2): how does the TV render them? |
+| I05 | Colour patches in sRGB, and the same picture converted to Display P3 with an embedded ICC profile | Does anything in the chain apply colour management? |
+
+Two ways to use it: from Kolibration (Kodi's picture viewer: the Kodi path), and uploaded to a PhotoPrism
+album viewed with kodiprism (the whole real chain, including PhotoPrism's resizing and JPEG re-encoding).
 
 ## 5. Pattern generator and triple check
 
@@ -362,10 +398,19 @@ Rules:
   GitHub releases, and the optional external sets; stores them in
   `special://profile/addon_data/plugin.video.kolibration/` or uses a folder
   chosen by the user.
-- **Playback**: `xbmc.Player` with single-item repeat (JSON-RPC
-  `Player.SetRepeat`).
-- **Instructions**: a `WindowXMLDialog` shown before the pattern and callable
-  during playback (Info key); hidden while observing.
+- **Playback**: one-item video playlist; the add-on's service loops it by
+  seeking and stops it when its full-screen view is left (0.1.1). Kodi's repeat
+  mode is never changed.
+- **Instructions**: same structure for every pattern: purpose, what you should
+  see, what to adjust (with the menu path for the chosen TV), what to record,
+  common mistakes. Shown before the pattern; a one-line hint appears when it
+  starts. A `WindowXMLDialog` overlay remains a later option.
+- **Results capture (Phase 1)**: when a pattern is stopped, a few quick
+  multiple-choice questions; while it plays, the service records the real HDMI
+  mode (i915 debugfs). Answers, HDMI mode and Kodi settings are saved per pattern
+  in `addon_data` and shown as a text summary the owner can pass on.
+- **TV preparation**: a checklist before any pattern (picture mode, ambient light
+  sensor and energy saving off, dynamic processing off, HDMI settings).
 - **TV profiles**: Samsung The Frame 2019, LG G6 2026, generic.
 - **Settings locations**: every instruction or warning that mentions a Kodi or
   TV setting also shows where to find it (section 2.5), including the Kodi
@@ -418,6 +463,11 @@ Kolibration/
 | **5** | HDR10 (+ HLG) generator + triple check + TV tests | Complete HDR path |
 | **6** | Optional download of third-party sets | External set manager |
 | **7** | Polish, icon, release, optional installable repository | Version 1.0 |
+| **Photos** | Image pack (§4.4) in the add-on and as a zip for PhotoPrism; kodiprism changes for 4K slideshows (separate project) | Photo path measured |
+
+Release roadmap decided on 2026-12-06: **0.2.0** P05 cadence, new instructions, TV preparation, hints,
+guided questions and results capture; **0.3.0** image pack for photos and slideshows; **0.4.0** Phase 2 SDR
+patterns (§4.1) and HDR variants (§4.2). The guided procedure (Phase 4) follows the field results.
 | **LG** | When the LG arrives: repeat Phase 1 tests, record webOS 26 menu paths, validate the LG profile and the HDR patterns | LG profile validated |
 
 ## 10. Risks
@@ -448,6 +498,7 @@ Kolibration/
 | 2026-12-06 | Repository and add-on in English only (replaces the earlier Italian + English choice) |
 | 2026-12-06 | Field tests on the Samsung only for now; the LG (not owned yet) stays a design target, validated when available |
 | 2026-12-06 | The add-on shows where to find every Kodi and TV setting it mentions |
+| 2026-12-06 | Add P05 cadence to the probe set; eye gamma check (S11, I04); image pack for photos (§4.4); results capture for Phase 1 |
 | 2026-12-06 | Phase 1 probe set: P01 SDR levels 2160p, P02/P03 SDR geometry 2160p/1080p, P04 HDR10 levels 2160p (10 s, 23.976 fps, MP4) |
 | 2026-12-06 | Generated files are verified by `python -m kolibration_patterngen verify`, locally and in GitHub Actions |
 | 2026-12-06 | Kodi repository from the start (`repository.kolibration`, `repo` branch via raw.githubusercontent), as in kodiprism; releases created automatically when the add-on version changes on `main` |
