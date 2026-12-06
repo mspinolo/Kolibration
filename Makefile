@@ -9,7 +9,7 @@ test-zip:
 
 coverage:
 	rm -f .coverage .coverage.*
-	$(PY) -m coverage run -p --source=plugin.video.kolibration --omit=*/default.py -m pytest -q
+	$(PY) -m coverage run -p --source=plugin.video.kolibration --omit=*/default.py,*/service.py -m pytest -q
 	$(PY) -m coverage combine -q
 	$(PY) -m coverage report -m --fail-under=95
 

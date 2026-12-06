@@ -24,10 +24,13 @@ happens after the file leaves the generator: Kodi, the HDMI link and the TV.
 
 | Check | Result |
 |---|---|
-| `repository.kolibration` installs from zip | |
-| Kolibration installs from the repository | |
+| `repository.kolibration` installs from zip | Yes (owner, 2026-12-06) |
+| Kolibration installs from the repository | Yes (0.1.0, owner, 2026-12-06) |
 | First pattern: download question, progress, "downloaded and verified" | |
 | Instructions shown, then the pattern plays in a loop | |
+| 0.1.1: the loop point has no visible glitch | |
+| 0.1.1: Back from a pattern stops it within about 1 s; the menu is back to its normal mode (no HDR, normal brightness) | |
+| 0.1.1: opening the OSD or the info over a pattern does not stop it | |
 | *Check Kodi settings* report matches the real settings | |
 | *Support info* shows the HDMI mode (i915 debugfs) | |
 | Samsung menu paths in *Where to find the TV settings* are right | |

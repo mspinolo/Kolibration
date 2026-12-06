@@ -24,13 +24,13 @@ def main():
         assert all(n.startswith(ADDON_ID + "/") for n in names), "everything must be inside the %s/ folder" % ADDON_ID
         junk = [n for n in names if "__pycache__" in n or n.endswith((".pyc", ".orig", ".rej")) or ".mypy_cache" in n]
         assert not junk, "junk inside the zip: %s" % junk
-        for need in ("addon.xml", "default.py", "resources/settings.xml", "resources/icon.png", "resources/fanart.jpg",
+        for need in ("addon.xml", "default.py", "service.py", "resources/settings.xml", "resources/icon.png", "resources/fanart.jpg",
                      "resources/language/resource.language.en_gb/strings.po", "resources/data/probe.json",
                      "resources/data/kodi_settings.json", "resources/data/tv_profiles.json"):
             assert "%s/%s" % (ADDON_ID, need) in names, "missing from the zip: " + need
         assert not [n for n in names if n.endswith((".mp4", ".mkv"))], "pattern videos are never inside the add-on zip"
         lib = {os.path.basename(n)[:-3] for n in names if "/resources/lib/" in n and n.endswith(".py")}
-        need_lib = {"catalog", "hdmi", "kodi_check", "packs", "plugin"}
+        need_lib = {"catalog", "guard", "hdmi", "kodi_check", "packs", "plugin", "service_main"}
         assert need_lib <= lib, "library modules missing from the zip: %s" % sorted(need_lib - lib)
         tmp = tempfile.mkdtemp()
         z.extractall(tmp)

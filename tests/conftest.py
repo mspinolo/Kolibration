@@ -25,8 +25,11 @@ def clean_state():
         s.LOG[k].clear()
     s.YESNO["value"] = True
     s.PROGRESS.update(cancel_after=None, updates=0)
-    s.PLAYER.update(start_after=1, checks=0, playing=False)
-    s.MONITOR.update(abort=False, waits=0)
+    s.PLAYER.update({"start_after": 1, "checks": 0, "playing": False, "file": None, "time": 0.0, "total": 0.0,
+                     "stops": 0, "seeks": [], "raise": False})
+    s.MONITOR.update(abort=False, waits=0, ticks=None, hook=None)
+    s.COND["fullscreen"] = True
+    s.WINDOW.clear()
     s.KODI_SETTINGS.clear()
     s.KODI_SETTINGS.update({k: (list(v) if isinstance(v, list) else v)
                             for k, v in kodi_mocks.DEFAULT_KODI_SETTINGS.items()})

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Kolibration: routing and user interface."""
 import os
+import time
 from urllib.parse import parse_qsl, urlencode
 from urllib.request import urlopen
 
@@ -10,7 +11,7 @@ import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
-from resources.lib import catalog, hdmi, kodi_check, packs
+from resources.lib import catalog, guard, hdmi, kodi_check, packs
 
 ADDON_ID = "plugin.video.kolibration"
 ADDON = xbmcaddon.Addon()
@@ -157,6 +158,9 @@ class Plugin(object):
         title = ADDON.getLocalizedString(pattern["title"])
         li = xbmcgui.ListItem(title, path=path)
         li.getVideoInfoTag().setTitle(title)
+        # The service loops the pattern and stops it when the user leaves it (guard.py):
+        # Kodi's own repeat is not used, so nothing changes for the user's other videos.
+        xbmcgui.Window(10000).setProperty(guard.PROPERTY, guard.encode(path, time.time()))
         playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
         playlist.clear()
         playlist.add(path, li)
@@ -169,9 +173,9 @@ class Plugin(object):
             if monitor.waitForAbort(PLAY_WAIT_SECONDS):
                 return False
         if not player.isPlayingVideo():
+            xbmcgui.Window(10000).clearProperty(guard.PROPERTY)
             notify(L("playback_failed"))
             return False
-        xbmc.executebuiltin("PlayerControl(RepeatOne)")
         log("playing %s in a loop" % pattern["file"])
         return True
 

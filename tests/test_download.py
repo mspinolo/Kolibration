@@ -25,7 +25,7 @@ def test_accepted_download_then_plays():
         with open(os.path.join(s.pack_dir(), name), "rb") as fh:
             assert fh.read() == s.FILES[name]
     assert (("info", s.L("download_ok", 4))) in s.LOG["notes"]
-    assert s.LOG["played"] and s.LOG["builtin"] == ["PlayerControl(RepeatOne)"]
+    assert s.LOG["played"] and s.LOG["builtin"] == []
 
 
 def test_progress_dialog():

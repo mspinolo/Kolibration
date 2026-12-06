@@ -18,8 +18,19 @@ assumption that needs real Kodi or real hardware.
   platform: it is optional and skipped when unreadable.
 - **[unverified]** A non-folder plugin item without `IsPlayable` is run as a script (`handle = -1`). If Kodi
   opens it as a directory instead, the add-on closes it with `endOfDirectory(succeeded=False)`.
-- **[unverified]** Looping: the add-on plays a one-item video playlist, waits up to 10 s for playback, then
-  sends `PlayerControl(RepeatOne)`.
+- **[owner report, 2026-12-06]** With 0.1.0, after playing patterns and leaving them, Kodi's menu was very
+  bright with wrong colours. Cause (deduced from the code, consistent with LibreELEC forum reports that the
+  display stays in HDR while Kodi is still in a playback state): leaving with Back keeps the video playing in
+  the background, and 0.1.0 looped it forever with `PlayerControl(RepeatOne)`, so the TV stayed in the
+  pattern's mode (4K 23.976 Hz, HDR after P04). `RepeatOne` is also a playlist setting that can affect the
+  user's other videos.
+- **[unverified in real Kodi]** Since 0.1.1 the plugin no longer changes the repeat mode: it writes the
+  pattern path to the Home-window property `kolibration.pattern`, and the service (`service.py`,
+  `resources/lib/guard.py`) seeks back to 0 just before the end and stops playback about 1 s after the
+  full-screen video is left (`VideoPlayer.IsFullscreen | Window.IsActive(fullscreenvideo)`). To confirm in the
+  field: no visible glitch at the loop point, OSD and info dialogs do not stop the pattern, Back stops it.
+- **[unverified]** Whether 0.1.0's `RepeatOne` persists across Kodi restarts (Kodi stores playlist repeat
+  states). If a normal video restarts at its end, set repeat off in the player OSD.
 - **[source]** Kodi trademark policy: no "Kodi" in the name of add-ons or add-on repositories not hosted in
   the official repository; a notice that Kodi is a trademark of the XBMC Foundation.
 
@@ -59,10 +70,12 @@ assumption that needs real Kodi or real hardware.
   pattern pack and can corrupt, truncate, delay or 404 single files, or send a hostile `SHA256SUMS`.
 - Independence: every test passes alone in its own process (100/100) and in shuffled orders
   (`KOLIBRATION_SHUFFLE=<seed>`).
-- Mutation checks (2026-12-06): six injected bugs, each caught: download without hash check, `/` accepted
+- Mutation checks: six injected bugs on 0.1.0, each caught: download without hash check, `/` accepted
   in `SHA256SUMS` names, 4096x2160 modes not flagged, no repeat-one, local folder not verified, stale
   `SHA256SUMS` kept during an update (this one survived at first and led to
-  `test_cancelled_update_leaves_no_stale_sums`).
+  `test_cancelled_update_leaves_no_stale_sums`). On 0.1.1, eleven mutants, all caught, including: the plugin
+  not handing the pattern to the service, the guard never stopping or never looping, the service ignoring
+  STOP, the guard touching the user's own videos, and the plugin calling Kodi's repeat again.
 - `tools/test_zip.py` reruns the functional tests against the unpacked release zip
   (`KOLIBRATION_ADDON_DIR`) and checks that no pattern video is inside the zip.
 - `kodi-addon-checker` hung in the sandbox (it downloads the official lists): CI only.

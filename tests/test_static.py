@@ -34,10 +34,17 @@ def test_addon_identity():
     assert ext.get("library") == "default.py" and ext.findtext("provides") == "video"
 
 
-def test_entry_point_is_thin():
-    lines = [ln for ln in open(os.path.join(ADDON, "default.py"), encoding="utf-8").read().splitlines()
-             if ln.strip() and not ln.strip().startswith("#")]
-    assert len(lines) <= 15
+def test_entry_points_are_thin():
+    for name in ("default.py", "service.py"):
+        lines = [ln for ln in open(os.path.join(ADDON, name), encoding="utf-8").read().splitlines()
+                 if ln.strip() and not ln.strip().startswith("#")]
+        assert len(lines) <= 15, name
+
+
+def test_service_extension():
+    ext = addon.find("extension[@point='xbmc.service']")
+    assert ext is not None and ext.get("library") == "service.py" and ext.get("start") == "login"
+    assert "executebuiltin" not in code, "the add-on never changes Kodi's player state through builtins (repeat...)"
 
 
 def test_only_english():
@@ -157,5 +164,5 @@ def test_no_print_or_xbmc_log_outside_the_logger():
         if name.endswith(".py"):
             text = open(os.path.join(RES, "lib", name), encoding="utf-8").read()
             assert "print(" not in text, name
-            if name != "plugin.py":
+            if name not in ("plugin.py", "service_main.py"):
                 assert "xbmc" not in text.replace("xbmc.python", ""), "%s stays independent of Kodi" % name

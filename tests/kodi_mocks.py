@@ -23,8 +23,11 @@ LOG = {"items": [], "notes": [], "end": [], "klog": [], "text": [], "yesno": [],
        "played": [], "playlist": [], "builtin": [], "category": [], "content": []}
 YESNO = {"value": True}                          # answer of Dialog().yesno()
 PROGRESS = {"cancel_after": None, "updates": 0}  # DialogProgress.iscanceled() after N updates
-PLAYER = {"start_after": 1, "checks": 0, "playing": False}  # isPlayingVideo() turns True after N checks
-MONITOR = {"abort": False, "waits": 0}
+PLAYER = {"start_after": 1, "checks": 0, "playing": False,  # isPlayingVideo() turns True after N checks
+          "file": None, "time": 0.0, "total": 0.0, "stops": 0, "seeks": [], "raise": False}  # service view
+MONITOR = {"abort": False, "waits": 0, "ticks": None, "hook": None}  # ticks: abort after N waits; hook(n) per wait
+COND = {"fullscreen": True}
+WINDOW = {}  # Home window (10000) properties
 INFO = {"System.BuildVersion": "21.2 (test)", "System.OSVersionInfo": "LibreELEC (test)",
         "System.ScreenResolution": "1920x1080 @ 60.00Hz - Full Screen"}
 DEFAULT_KODI_SETTINGS = {
@@ -53,6 +56,7 @@ x.PLAYLIST_VIDEO = 1
 x.log = lambda msg, level=1: LOG["klog"].append((level, msg))
 x.executebuiltin = lambda cmd, wait=False: LOG["builtin"].append(cmd)
 x.getInfoLabel = lambda key: INFO.get(key, "")
+x.getCondVisibility = lambda cond: COND["fullscreen"] if ("Fullscreen" in cond or "fullscreenvideo" in cond) else False
 
 
 def _rpc(raw):
@@ -78,6 +82,10 @@ class Monitor(object):
 
     def waitForAbort(self, timeout=-1):
         MONITOR["waits"] += 1
+        if MONITOR["hook"] is not None:
+            MONITOR["hook"](MONITOR["waits"])
+        if MONITOR["ticks"] is not None and MONITOR["waits"] > MONITOR["ticks"]:
+            return True
         return MONITOR["abort"]
 
 
@@ -98,10 +106,33 @@ class Player(object):
         LOG["played"].append(item)
 
     def isPlayingVideo(self):
+        if PLAYER["raise"]:
+            raise RuntimeError("Kodi is not playing any media file")
+        if PLAYER["file"] is not None:
+            return True
         PLAYER["checks"] += 1
         start = PLAYER["start_after"]
         PLAYER["playing"] = start is not None and bool(LOG["played"]) and PLAYER["checks"] >= start
         return PLAYER["playing"]
+
+    def getPlayingFile(self):
+        if PLAYER["file"] is None:
+            raise RuntimeError("Kodi is not playing any media file")
+        return PLAYER["file"]
+
+    def getTime(self):
+        return PLAYER["time"]
+
+    def getTotalTime(self):
+        return PLAYER["total"]
+
+    def stop(self):
+        PLAYER["stops"] += 1
+        PLAYER["file"] = None
+
+    def seekTime(self, seconds):
+        PLAYER["seeks"].append(seconds)
+        PLAYER["time"] = seconds
 
 
 x.Monitor, x.PlayList, x.Player = Monitor, PlayList, Player
@@ -200,7 +231,21 @@ class DialogProgress(object):
         LOG["progress"].append(("close",))
 
 
-g.ListItem, g.Dialog, g.DialogProgress = ListItem, Dialog, DialogProgress
+class Window(object):
+    def __init__(self, window_id):
+        assert window_id == 10000, "only the Home window is used"
+
+    def getProperty(self, key):
+        return WINDOW.get(key, "")
+
+    def setProperty(self, key, value):
+        WINDOW[key] = value
+
+    def clearProperty(self, key):
+        WINDOW.pop(key, None)
+
+
+g.ListItem, g.Dialog, g.DialogProgress, g.Window = ListItem, Dialog, DialogProgress, Window
 
 # -- xbmcplugin / xbmcvfs ---------------------------------------------------------------------
 p = _mod("xbmcplugin")

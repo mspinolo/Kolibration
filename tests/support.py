@@ -13,6 +13,7 @@ ADDON_DIR = km.ADDON_DIR
 PROFILE = km.PROFILE
 SETTINGS, LOG, KODI_SETTINGS, RPC = km.SETTINGS, km.LOG, km.KODI_SETTINGS, km.RPC
 YESNO, PROGRESS, PLAYER, MONITOR, INFO = km.YESNO, km.PROGRESS, km.PLAYER, km.MONITOR, km.INFO
+COND, WINDOW = km.COND, km.WINDOW
 BASE = "plugin://plugin.video.kolibration/"
 
 with open(os.path.join(ADDON_DIR, "resources", "data", "probe.json"), encoding="utf-8") as _fh:

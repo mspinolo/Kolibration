@@ -12,23 +12,25 @@ an LG OLED48G66LS (G6 2026) will follow. The repository and the add-on are **Eng
 writes in Italian.
 
 ## Current status (keep this section honest and up to date)
-- Add-on **0.1.0** (Phase 1 probe player), repository add-on `repository.kolibration` **1.0.0**. Licence GPL-3.0.
+- Add-on **0.1.1** (Phase 1 probe player + pattern guard service), repository add-on
+  `repository.kolibration` **1.0.0**. Licence GPL-3.0. The owner installed 0.1.0 from the repository and it
+  works; 0.1.1 fixes patterns left playing in the background (knowledge.md §1).
 - Verified in automation: add-on tests with simulated `xbmc*` modules and a fake pattern server (pytest,
   `tests/`), Hypothesis properties, static checks, tests against the unpacked zip, coverage ≥ 95 %,
-  pyflakes, mypy+Kodistubs; mutation checks (6 injected bugs, all caught, see knowledge.md §4).
+  pyflakes, mypy+Kodistubs; mutation checks (11 injected bugs, all caught, see knowledge.md §4).
 - Pattern generator (`tools/patterngen`): triple check passes for the probe set (see its README).
 - `kodi-addon-checker` needs internet (official add-on lists): it runs in CI only. Check the CI result
   before claiming it passes. First CI run (2026-12-06) green, checker included; v0.1.0 released and the
   Kodi repository + probe pattern pack published on the `repo` branch (knowledge.md §3).
-- **Not verified in real Kodi yet**: installing from the repository, the add-on UI, looping playback
-  (`PlayerControl(RepeatOne)`), the downloads on LibreELEC, reading i915 debugfs from Kodi. Field results go
-  in `docs/VALIDATION.md`.
+- **Not verified in real Kodi yet**: the service (loop by seeking, stop when the full-screen video is left),
+  reading i915 debugfs from Kodi, the Phase 1 measurements. Verified by the owner: installing from the
+  repository, the add-on UI, downloading the patterns. Field results go in `docs/VALIDATION.md`.
 
 ## Repository map
 ```
 plugin.video.kolibration/  the add-on exactly as Kodi sees it (this folder is what gets zipped)
-  addon.xml  default.py  resources/{settings.xml, icon.png, fanart.jpg, language/, data/*.json,
-  lib/{plugin, catalog, packs, kodi_check, hdmi}.py}
+  addon.xml  default.py  service.py  resources/{settings.xml, icon.png, fanart.jpg, language/, data/*.json,
+  lib/{plugin, service_main, guard, catalog, packs, kodi_check, hdmi}.py}
 repository.kolibration/    the repository add-on (points at the `repo` branch), icon, fanart
 tests/                     kodi_mocks.py (fake xbmc) · support.py (fake pattern server, helpers) · conftest.py ·
                            test_*.py · data/ (real i915_display_info output from the owner's Beelink)
@@ -56,7 +58,8 @@ make check       # test, test-zip, lint, repo
 - UI strings: ids 30000–31999 in `resources/language/resource.language.en_gb/strings.po`, used through the
   `STR` table and `L()` in `plugin.py`; never hard-code UI text. Kodi and TV menu paths are data
   (`resources/data/*.json`), in the menus' own English labels. `tests/test_static.py` enforces this.
-- Only `plugin.py` imports Kodi modules; `catalog`, `packs`, `kodi_check`, `hdmi` stay pure and unit-tested.
+- Only `plugin.py` and `service_main.py` import Kodi modules; `guard`, `catalog`, `packs`, `kodi_check`,
+  `hdmi` stay pure and unit-tested. Never change Kodi's player state for the user (repeat, shuffle, ...).
 - Bump `version` in `addon.xml`, update `<news>` and add a `## [x.y.z]` entry to `CHANGELOG.md` together
   (enforced). Pushing a new version to `main` creates the release and republishes the Kodi repository.
 - Change `repository.kolibration/` only with a version bump of its addon.xml, then run *Kodi repository*.
