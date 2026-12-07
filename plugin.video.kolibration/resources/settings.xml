@@ -23,18 +23,6 @@
           <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
           <control type="button" format="path"><heading>30016</heading></control>
         </setting>
-        <setting id="local_hdr_folder" type="path" label="30018">
-          <level>0</level><default/>
-          <constraints><allowempty>true</allowempty><writable>false</writable></constraints>
-          <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
-          <control type="button" format="path"><heading>30018</heading></control>
-        </setting>
-        <setting id="local_image_folder" type="path" label="30009">
-          <level>0</level><default/>
-          <constraints><allowempty>true</allowempty><writable>false</writable></constraints>
-          <dependencies><dependency type="visible" setting="pattern_source">1</dependency></dependencies>
-          <control type="button" format="path"><heading>30009</heading></control>
-        </setting>
         <setting id="download_now" type="action" label="30006">
           <level>0</level><data>RunPlugin(plugin://plugin.video.kolibration/?action=download)</data>
           <constraints><allowempty>true</allowempty></constraints>
@@ -53,30 +41,10 @@
           <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
           <control type="edit" format="string"><heading>30015</heading></control>
         </setting>
-        <setting id="hdr_pack_url" type="string" label="30017">
-          <level>2</level><default>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/hdr/</default>
-          <constraints><allowempty>false</allowempty></constraints>
-          <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
-          <control type="edit" format="string"><heading>30017</heading></control>
-        </setting>
-        <setting id="image_pack_url" type="string" label="30008">
-          <level>2</level><default>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/images/</default>
-          <constraints><allowempty>false</allowempty></constraints>
-          <dependencies><dependency type="visible" setting="pattern_source">0</dependency></dependencies>
-          <control type="edit" format="string"><heading>30008</heading></control>
-        </setting>
         <setting id="timeout" type="integer" label="30007">
           <level>2</level><default>30</default>
           <constraints><minimum>5</minimum><step>5</step><maximum>300</maximum></constraints>
           <control type="slider" format="integer"/>
-        </setting>
-      </group>
-    </category>
-    <category id="phase1" label="30030">
-      <group id="1">
-        <setting id="ask_questions" type="boolean" label="30031">
-          <level>0</level><default>true</default>
-          <control type="toggle"/>
         </setting>
       </group>
     </category>

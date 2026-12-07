@@ -20,18 +20,10 @@ with open(os.path.join(ADDON_DIR, "resources", "data", "probe.json"), encoding="
     PROBE = json.load(_fh)
 NAMES = [p["file"] for p in PROBE["patterns"]]
 FILES = {n: (b"\x00\x00\x00\x18ftypisom fake pattern " + n.encode()) * 50 for n in NAMES}
-with open(os.path.join(ADDON_DIR, "resources", "data", "images.json"), encoding="utf-8") as _fh:
-    IMAGES = json.load(_fh)
-IMAGE_NAMES = [p["file"] for p in IMAGES["patterns"]]
-IMAGE_FILES = {n: (b"\x89PNG\r\n\x1a\n fake image " + n.encode()) * 40 for n in IMAGE_NAMES}
 with open(os.path.join(ADDON_DIR, "resources", "data", "sdr.json"), encoding="utf-8") as _fh:
     SDR = json.load(_fh)
 SDR_NAMES = [p["file"] for p in SDR["patterns"]]
 SDR_FILES = {n: (b"\x00\x00\x00\x18ftypisom fake sdr " + n.encode()) * 50 for n in SDR_NAMES}
-with open(os.path.join(ADDON_DIR, "resources", "data", "hdr.json"), encoding="utf-8") as _fh:
-    HDR = json.load(_fh)
-HDR_NAMES = [p["file"] for p in HDR["patterns"]]
-HDR_FILES = {n: (b"\x00\x00\x00\x18ftypisom fake hdr " + n.encode()) * 50 for n in HDR_NAMES}
 
 
 def sums_text(files):
@@ -40,13 +32,11 @@ def sums_text(files):
 
 # -- fake pattern server -------------------------------------------------------------------------
 
-SERVER = {"files": {}, "image_files": {}, "sdr_files": {}, "hdr_files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
+SERVER = {"files": {}, "sdr_files": {}, "sums": None, "mode": {}, "requests": [], "delay": 0.0}
 
 
 def reset_server():
-    SERVER.update(files=dict(FILES), image_files=dict(IMAGE_FILES), sdr_files=dict(SDR_FILES),
-                  hdr_files=dict(HDR_FILES), sums=None, mode={},
-                  requests=[], delay=0.0)
+    SERVER.update(files=dict(FILES), sdr_files=dict(SDR_FILES), sums=None, mode={}, requests=[], delay=0.0)
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -55,9 +45,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.rsplit("/", 1)[-1]
-        files = (SERVER["image_files"] if self.path.startswith("/packs/images/")
-                 else SERVER["sdr_files"] if self.path.startswith("/packs/sdr/")
-                 else SERVER["hdr_files"] if self.path.startswith("/packs/hdr/") else SERVER["files"])
+        files = SERVER["sdr_files"] if self.path.startswith("/packs/sdr/") else SERVER["files"]
         SERVER["requests"].append(name)
         mode = SERVER["mode"].get(name)
         if mode == "slow" or SERVER["delay"]:
@@ -88,9 +76,7 @@ class _Handler(BaseHTTPRequestHandler):
 _httpd = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
 threading.Thread(target=_httpd.serve_forever, daemon=True).start()
 SERVER_URL = "http://127.0.0.1:%d/packs/probe/" % _httpd.server_address[1]
-IMAGE_SERVER_URL = "http://127.0.0.1:%d/packs/images/" % _httpd.server_address[1]
 SDR_SERVER_URL = "http://127.0.0.1:%d/packs/sdr/" % _httpd.server_address[1]
-HDR_SERVER_URL = "http://127.0.0.1:%d/packs/hdr/" % _httpd.server_address[1]
 reset_server()
 
 # -- packs on disk -------------------------------------------------------------------------------------
@@ -100,16 +86,10 @@ def pack_dir():
     return os.path.join(PROFILE, "packs", PROBE["pack"])
 
 
-def image_dir():
-    return os.path.join(PROFILE, "packs", IMAGES["pack"])
-
 
 def sdr_dir():
     return os.path.join(PROFILE, "packs", SDR["pack"])
 
-
-def hdr_dir():
-    return os.path.join(PROFILE, "packs", HDR["pack"])
 
 
 def install_pack(folder, files=None, with_sums=True, corrupt=()):
@@ -135,9 +115,24 @@ def run(query="", handle=1):
     return plugin
 
 
+STEP_OF = {"P01": "range", "P02": "size", "S02": "brightness", "S03": "contrast", "S04": "colour",
+           "S07": "backlight", "S11": "gamma"}
+
+
+def show(pattern_id, handle=-1):
+    """Open the setup step that uses this pattern on its own and choose "Show the pattern" once."""
+    ANSWERS[:] = [0]
+    return run("?action=step&id=" + STEP_OF[pattern_id], handle=handle)
+
+
 def L(key, *args):
     from resources.lib import plugin
     return plugin.L(key, *args)
+
+
+def L_id(string_id):
+    """English text of a string id."""
+    return km.PO[string_id]
 
 
 def notes():

@@ -145,6 +145,18 @@ assumption that needs real Kodi or real hardware.
 - **[verified]** Review of 0.5.0 (2026-12-07): `results.load` keeps every entry but *Results* shows only
   the latest per pattern, so an all-"not answered" entry hid real answers; fixed in 0.5.1 by recording
   nothing when the first question is dismissed. AGENTS.md still said 0.4.0 after the 0.5.0 release.
+- **[source]** 0.6.0 TV profiles. Samsung: a 2019 e-Manual of the same platform (Q75R, QA55Q75RAWXXY) lists
+  in Settings > Picture > Expert Settings: Backlight, Brightness, Contrast, Sharpness, Color, Tint (G/R),
+  Apply Picture Settings, Digital Clean View, Auto Motion Plus Settings, Local Dimming (model dependent),
+  Contrast Enhancer, Film Mode (1080i only), Color Tone, White Balance, Gamma, RGB Only Mode, Color Space
+  Settings, Reset Picture; Settings > General > Eco Solution: Ambient Light Detection, Minimum Backlight,
+  Power Saving Mode, Motion Lighting; Settings > General > Intelligent Mode Settings: Adaptive Brightness;
+  External Device Manager: Game Mode, Input Signal Plus, HDMI Black Level (RGB 4:4:4 only). HDR+ Mode from
+  Samsung support pages. LG: 2025-2026 OLED menu names from FlatpanelsHD's G6/C6 list and reviewers
+  (Energy Saving Step, Aspect Ratio / Just Scan, OLED Pixel Brightness, Adjust Contrast, Black Level, Auto
+  Dynamic Contrast, Peak Brightness, Gamma, Video Range, Motion Eye Care, Colour Depth, Tint, Colour Gamut,
+  Sharpness, Super Resolution, Noise Reduction, MPEG Noise Reduction, Smooth Gradation, TruMotion, OLED
+  Motion); the menu paths for the G6 are **[unverified]**.
 - **[verified]** Mutation testing pitfall: a mutant with the same length as the original, written within the
   same second as the restored file, can run from a stale `__pycache__` and look like a survivor. Run mutants
   with `python -B` / `PYTHONDONTWRITEBYTECODE=1`. A stale cache can only fake survivors, never kills, so

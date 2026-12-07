@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Static data shipped with the add-on: pattern lists, Kodi setting locations, TV menu paths."""
+"""Static data shipped with the add-on: setup steps, pattern files, Kodi setting locations, TV menu paths."""
 import json
 import os
 
@@ -12,43 +12,25 @@ def _load(name):
 
 
 def probe():
-    """The Phase 1 probe pack: {"pack": "probe", "patterns": [...]}."""
+    """Probe patterns used by the setup (range and picture size): {"pack": "probe", "patterns": [...]}."""
     return _load("probe.json")
 
 
-def images():
-    """The test images for photos and slideshows: {"pack": "images", "patterns": [...]}."""
-    return _load("images.json")
-
-
 def sdr():
-    """The Phase 2 SDR calibration patterns: {"pack": "sdr", "patterns": [...]}."""
+    """SDR calibration patterns used by the setup: {"pack": "sdr", "patterns": [...]}."""
     return _load("sdr.json")
 
 
-def hdr():
-    """The Phase 2 HDR10 calibration patterns: {"pack": "hdr", "patterns": [...]}."""
-    return _load("hdr.json")
-
-
 def packs():
-    """Every pack, in catalogue order: probe patterns, Phase 2 SDR and HDR10 patterns, test images."""
-    return [probe(), sdr(), hdr(), images()]
+    return [probe(), sdr()]
 
 
-def pack_named(name):
+def pattern(pattern_id):
     for pack in packs():
-        if pack["pack"] == name:
-            return pack
-    raise KeyError(name)
-
-
-def all_patterns():
-    return [p for pack in packs() for p in pack["patterns"]]
-
-
-def is_image(p):
-    return p["file"].endswith(".png")
+        for p in pack["patterns"]:
+            if p["id"] == pattern_id:
+                return p
+    return None
 
 
 def pack_of(p):
@@ -58,18 +40,9 @@ def pack_of(p):
     raise KeyError(p["id"])
 
 
-def pattern(pattern_id):
-    for p in all_patterns():
-        if p["id"] == pattern_id:
-            return p
-    return None
-
-
-def pattern_by_file(name):
-    for p in all_patterns():
-        if p["file"] == name:
-            return p
-    return None
+def setup():
+    """{"steps": [...], "why": {tv setting id: string id}}."""
+    return _load("setup.json")
 
 
 def kodi_setting_locations():
@@ -82,13 +55,15 @@ def tv_profiles():
     return _load("tv_profiles.json")["profiles"]
 
 
-def tv_prep():
-    """Setting ids of the TV preparation checklist."""
-    return _load("tv_profiles.json")["prep"]
-
-
 def tv_profile(index):
     profiles = tv_profiles()
     if not 0 <= index < len(profiles):
         index = len(profiles) - 1  # the generic profile is last
     return profiles[index]
+
+
+def steps_for(profile):
+    """The setup steps that apply to this TV: a step without a pattern and without any of the TV's settings
+    is skipped (e.g. motion processing that the TV does not have)."""
+    ids = {s["id"] for s in profile["settings"]}
+    return [st for st in setup()["steps"] if st.get("pattern") or ids & set(st["tv"])]

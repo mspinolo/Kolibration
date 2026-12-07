@@ -1,0 +1,209 @@
+{
+ "_comment": "SDR setup steps, in order. 'pattern' is a pattern id (probe.json / sdr.json); 'tv' lists TV setting ids (tv_profiles.json), 'kodi' Kodi setting ids (kodi_settings.json).",
+ "steps": [
+  {
+   "id": "mode",
+   "title": 30400,
+   "text": 30401,
+   "tv": [
+    "picture_mode",
+    "apply_settings"
+   ],
+   "kodi": []
+  },
+  {
+   "id": "automatic",
+   "title": 30410,
+   "text": 30411,
+   "tv": [
+    "eco_sensor",
+    "power_saving",
+    "motion_lighting",
+    "adaptive_brightness",
+    "dynamic_contrast",
+    "hdr_plus",
+    "peak_brightness",
+    "motion_eye_care"
+   ],
+   "kodi": []
+  },
+  {
+   "id": "processing",
+   "title": 30420,
+   "text": 30421,
+   "tv": [
+    "noise_reduction",
+    "mpeg_nr",
+    "smooth_gradation",
+    "super_resolution",
+    "film_mode",
+    "game_mode"
+   ],
+   "kodi": []
+  },
+  {
+   "id": "motion",
+   "title": 30430,
+   "text": 30431,
+   "tv": [
+    "motion",
+    "motion_extra"
+   ],
+   "kodi": [
+    "videoplayer.adjustrefreshrate"
+   ]
+  },
+  {
+   "id": "range",
+   "title": 30440,
+   "text": 30441,
+   "tv": [
+    "hdmi_black_level",
+    "input_signal_plus"
+   ],
+   "kodi": [
+    "videoscreen.limitedrange"
+   ],
+   "pattern": "P01",
+   "hint": 30442
+  },
+  {
+   "id": "size",
+   "title": 30450,
+   "text": 30451,
+   "tv": [
+    "picture_size"
+   ],
+   "kodi": [
+    "videoscreen.whitelist"
+   ],
+   "pattern": "P02",
+   "hint": 30452
+  },
+  {
+   "id": "backlight",
+   "title": 30460,
+   "text": 30461,
+   "tv": [
+    "backlight"
+   ],
+   "kodi": [],
+   "pattern": "S07",
+   "hint": 30462
+  },
+  {
+   "id": "brightness",
+   "title": 30470,
+   "text": 30471,
+   "tv": [
+    "brightness"
+   ],
+   "kodi": [],
+   "pattern": "S02",
+   "hint": 30472
+  },
+  {
+   "id": "contrast",
+   "title": 30480,
+   "text": 30481,
+   "tv": [
+    "contrast"
+   ],
+   "kodi": [],
+   "pattern": "S03",
+   "hint": 30482
+  },
+  {
+   "id": "sharpness",
+   "title": 30490,
+   "text": 30491,
+   "tv": [
+    "sharpness"
+   ],
+   "kodi": [],
+   "pattern": "P02",
+   "hint": 30492
+  },
+  {
+   "id": "colour",
+   "title": 30500,
+   "text": 30501,
+   "tv": [
+    "colour",
+    "tint",
+    "rgb_only"
+   ],
+   "kodi": [],
+   "pattern": "S04",
+   "hint": 30502
+  },
+  {
+   "id": "colour_tone",
+   "title": 30510,
+   "text": 30511,
+   "tv": [
+    "colour_tone"
+   ],
+   "kodi": [],
+   "pattern": "S07",
+   "hint": 30512
+  },
+  {
+   "id": "gamma",
+   "title": 30520,
+   "text": 30521,
+   "tv": [
+    "gamma"
+   ],
+   "kodi": [],
+   "pattern": "S11",
+   "hint": 30522
+  },
+  {
+   "id": "finish",
+   "title": 30530,
+   "text": 30531,
+   "tv": [
+    "colour_space",
+    "white_balance",
+    "local_dimming"
+   ],
+   "kodi": []
+  }
+ ],
+ "why": {
+  "picture_mode": 30600,
+  "apply_settings": 30601,
+  "eco_sensor": 30602,
+  "power_saving": 30603,
+  "motion_lighting": 30604,
+  "adaptive_brightness": 30605,
+  "dynamic_contrast": 30606,
+  "hdr_plus": 30607,
+  "peak_brightness": 30608,
+  "motion_eye_care": 30609,
+  "noise_reduction": 30610,
+  "mpeg_nr": 30611,
+  "smooth_gradation": 30612,
+  "super_resolution": 30613,
+  "film_mode": 30614,
+  "game_mode": 30615,
+  "motion": 30616,
+  "motion_extra": 30617,
+  "hdmi_black_level": 30618,
+  "input_signal_plus": 30619,
+  "picture_size": 30620,
+  "backlight": 30621,
+  "brightness": 30622,
+  "contrast": 30623,
+  "sharpness": 30624,
+  "colour": 30625,
+  "tint": 30626,
+  "rgb_only": 30627,
+  "colour_tone": 30628,
+  "gamma": 30629,
+  "colour_space": 30630,
+  "white_balance": 30631,
+  "local_dimming": 30632
+ }
+}

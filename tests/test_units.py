@@ -32,12 +32,12 @@ def test_parse_sums_refuses(bad):
 
 def test_status_counts(tmp_path):
     folder = str(tmp_path / "p")
-    assert packs.status(folder, s.NAMES) == (0, 5)
+    assert packs.status(folder, s.NAMES) == (0, 2)
     s.install_pack(folder, corrupt=("P01_sdr_levels_2160p.mp4",))
-    assert packs.status(folder, s.NAMES) == (4, 5)
+    assert packs.status(folder, s.NAMES) == (1, 2)
     with open(os.path.join(folder, "SHA256SUMS"), "w") as fh:
         fh.write("broken")
-    assert packs.status(folder, s.NAMES) == (0, 5)
+    assert packs.status(folder, s.NAMES) == (0, 2)
 
 
 def test_check_file_kinds(tmp_path):
@@ -155,16 +155,22 @@ def test_hdmi_read_skips_unreadable(tmp_path):
 
 
 def test_catalog():
-    assert [p["id"] for p in catalog.probe()["patterns"]] == ["P01", "P02", "P03", "P04", "P05"]
-    assert catalog.pattern_by_file("P05_cadence_1080p.mp4")["id"] == "P05" and catalog.pattern_by_file("x") is None
-    assert set(catalog.tv_prep()) <= {e["id"] for e in catalog.tv_profiles()[0]["settings"]}
-    assert catalog.pattern("P03")["width"] == 1920 and catalog.pattern("nope") is None
+    assert [p["id"] for p in catalog.probe()["patterns"]] == ["P01", "P02"]
+    assert [p["id"] for p in catalog.sdr()["patterns"]] == ["S02", "S03", "S04", "S07", "S11"]
+    assert catalog.pattern("S04")["file"] == "S04_sdr_colour_bars_2160p.mp4" and catalog.pattern("nope") is None
+    assert catalog.pack_of(catalog.pattern("S11"))["pack"] == "sdr"
+    with pytest.raises(KeyError):
+        catalog.pack_of({"id": "nope"})
     assert set(kodi_check.SETTINGS) <= set(catalog.kodi_setting_locations()), "every checked setting has a location"
     assert catalog.tv_profile(99)["id"] == "generic" and catalog.tv_profile(-1)["id"] == "generic"
     assert json.dumps(catalog.tv_profiles())
 
 
-def test_results_plain_text():
-    from resources.lib import results
-    assert results.plain("[B]P01 - Levels[/B]  (x)\n[I]a[/I] [COLOR red]b[/COLOR] [OK] [WARNING] [b]") == \
-        "P01 - Levels  (x)\na b [OK] [WARNING] [b]"
+def test_steps_for_skips_steps_without_settings_or_pattern():
+    steps = catalog.setup()["steps"]
+    nothing = {"id": "x", "settings": []}
+    assert [st["id"] for st in catalog.steps_for(nothing)] == [st["id"] for st in steps if "pattern" in st], \
+        "a TV with no known settings still gets every pattern step"
+    only_mode = {"id": "x", "settings": [{"id": "picture_mode", "name": "a: b", "path": "c"}]}
+    assert catalog.steps_for(only_mode)[0]["id"] == "mode"
+    assert [st["id"] for st in catalog.steps_for(catalog.tv_profile(0))] == [st["id"] for st in steps]

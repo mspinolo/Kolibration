@@ -22,10 +22,11 @@ service_code = open(os.path.join(RES, "lib", "service_main.py"), encoding="utf-8
 po_text = open(os.path.join(LANG, "resource.language.en_gb", "strings.po"), encoding="utf-8").read()
 PO = {int(i): en for i, en in re.findall(r'msgctxt "#(\d+)"\nmsgid "(.*)"\nmsgstr ""', po_text)}
 probe = json.load(open(os.path.join(RES, "data", "probe.json"), encoding="utf-8"))
-images = json.load(open(os.path.join(RES, "data", "images.json"), encoding="utf-8"))
 sdr = json.load(open(os.path.join(RES, "data", "sdr.json"), encoding="utf-8"))
-hdr = json.load(open(os.path.join(RES, "data", "hdr.json"), encoding="utf-8"))
-ALL = probe["patterns"] + sdr["patterns"] + hdr["patterns"] + images["patterns"]
+setup = json.load(open(os.path.join(RES, "data", "setup.json"), encoding="utf-8"))
+profiles = json.load(open(os.path.join(RES, "data", "tv_profiles.json"), encoding="utf-8"))["profiles"]
+kodi_locations = json.load(open(os.path.join(RES, "data", "kodi_settings.json"), encoding="utf-8"))
+PATTERNS = probe["patterns"] + sdr["patterns"]
 
 
 def test_addon_identity():
@@ -53,17 +54,10 @@ def test_service_extension():
 
 
 
-def test_builtins_only_show_pictures():
-    """The add-on never changes Kodi's player state or settings through builtins (repeat, shuffle...):
-    the only builtins are the two that open the picture viewer."""
+def test_no_builtins():
+    """The add-on never changes Kodi's player state or settings through builtins (repeat, shuffle...)."""
     for text in (code, service_code):
-        calls = re.findall(r"executebuiltin\((.*)\)", text)
-        names = [re.match(r"""['"](\w+)\(""", c) for c in calls]
-        assert all(names), calls
-        assert {n.group(1) for n in names} <= {"ShowPicture", "SlideShow"}, calls
-    slideshow = re.findall(r"executebuiltin\((.*SlideShow.*)\)", code)
-    assert slideshow and all("notrandom" in c and "random," not in c and "recursive" not in c for c in slideshow), \
-        "the slideshow keeps its order without touching the Randomise setting"
+        assert "executebuiltin" not in text
 
 
 def test_only_english():
@@ -87,13 +81,12 @@ ALL_CODE = code + TEXTS + SERVICE
 
 def test_ui_strings_exist():
     used = {int(i) for i in STR_IDS.values()}
-    for p in ALL:
-        used |= {p["title"]} | {p["text"] + k for k in range(6)}
-        for q in p["questions"]:
-            used |= {q["text"]} | {o["label"] for o in q["options"] if "label" in o}
-            assert q["type"] in ("select", "multi") and q["options"]
-            assert all(("label" in o) != ("value" in o) for o in q["options"])
+    for step in setup["steps"]:
+        used |= {step["title"], step["text"]} | ({step["hint"]} if "hint" in step else set())
+    used |= set(setup["why"].values())
     assert used <= set(PO), "every string id used exists (missing: %s)" % sorted(used - set(PO))
+    labels = {int(el.get("label")) for el in settings.iter() if (el.get("label") or "").isdigit()}
+    assert set(PO) <= used | labels, "no unused strings in strings.po: %s" % sorted(set(PO) - used - labels)
     called = set(re.findall(r'\bL\("([a-z0-9_]+)"', ALL_CODE))
     prefixes = {k for k in called if k.endswith("_")}  # keys built at run time, e.g. L("mode_" + name)
     assert (called - prefixes) <= set(STR_IDS), "L() keys are declared in STR (missing: %s)" % sorted(
@@ -126,13 +119,36 @@ def test_placeholders_match_the_calls():
         assert given == expected, "L(%r) passes %d argument(s), the text has %d" % (key, given, expected)
 
 
-def test_pattern_texts_are_complete():
-    """Every pattern and test image has its six texts, and its hint is short enough for a notification."""
-    for p in ALL:
-        texts = [PO[p["text"] + k] for k in range(6)]
-        assert all(len(t) > 20 for t in texts), p["id"]
-        assert len(texts[5]) <= 120, "%s: the hint must fit a notification" % p["id"]
-        assert p["tv"], "%s names the TV settings it needs" % p["id"]
+def test_setup_steps_are_complete():
+    """Every step has its title and text, a short hint when it plays a pattern, and settings that exist."""
+    ids = [st["id"] for st in setup["steps"]]
+    assert len(ids) == len(set(ids))
+    pattern_ids = {p["id"] for p in PATTERNS}
+    for step in setup["steps"]:
+        assert len(PO[step["title"]]) < 40 and len(PO[step["text"]]) > 80, step["id"]
+        if "pattern" in step:
+            assert step["pattern"] in pattern_ids, step["id"]
+            assert 20 < len(PO[step["hint"]]) <= 120, "%s: the hint must fit a notification" % step["id"]
+        else:
+            assert "hint" not in step
+        assert step["tv"], step["id"]
+        assert set(step["tv"]) <= set(setup["why"]), "every TV setting has its reason: %s" % step["id"]
+        assert set(step["kodi"]) <= set(kodi_locations), step["id"]
+    assert {p["id"] for p in PATTERNS} == {st["pattern"] for st in setup["steps"] if "pattern" in st}, \
+        "the packs hold exactly the patterns the setup uses"
+
+
+def test_tv_profiles_cover_the_steps():
+    used = {i for st in setup["steps"] for i in st["tv"]}
+    for profile in profiles:
+        ids = [x["id"] for x in profile["settings"]]
+        assert len(ids) == len(set(ids)) and set(ids) <= used, profile["id"]
+        assert all(x["name"] and x["path"] and ":" in x["name"] for x in profile["settings"]), \
+            "%s: each entry reads 'Menu label: recommended value'" % profile["id"]
+    core = {"picture_mode", "hdmi_black_level", "picture_size", "backlight", "brightness", "contrast", "sharpness",
+            "colour", "tint", "colour_tone", "gamma"}
+    for profile in profiles:
+        assert core <= {x["id"] for x in profile["settings"]}, profile["id"]
 
 
 def test_settings_labels_exist():
@@ -163,74 +179,34 @@ def test_tv_profiles_match_the_settings_list():
 
 
 def test_pattern_files_match_the_generator():
-    """probe.json must name exactly the files tools/patterngen produces for the probe set."""
-    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "patterns.py"),
-               encoding="utf-8").read()
-    generated = sorted(re.findall(r'"(P\d\d_[a-z0-9_]+)"', src))
-    assert sorted(p["file"][:-4] for p in probe["patterns"]) == generated
-    assert all(p["file"].endswith(".mp4") for p in probe["patterns"])
+    """probe.json and sdr.json name files that tools/patterngen produces and repo.yml publishes."""
+    gen = os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen")
+    for pack, src in ((probe, "patterns.py"), (sdr, "phase2.py")):
+        text = open(os.path.join(gen, src), encoding="utf-8").read()
+        for p in pack["patterns"]:
+            assert '"%s"' % p["file"][:-4] in text and p["file"].endswith(".mp4"), p["file"]
+            assert p["file"].startswith(p["id"] + "_")
 
 
 def test_pack_url_points_at_the_repository_branch():
     repo = ET.parse(os.path.join(ROOT, "repository.kolibration", "addon.xml")).getroot()
     datadir = repo.find(".//datadir").text
-    for setting, pack in (("pack_url", probe), ("image_pack_url", images), ("sdr_pack_url", sdr),
-                          ("hdr_pack_url", hdr)):
+    for setting, pack in (("pack_url", probe), ("sdr_pack_url", sdr)):
         default = settings.find(".//setting[@id='%s']" % setting).findtext("default")
         assert default == datadir + "packs/%s/" % pack["pack"]
         assert default.startswith("https://")
     workflow = open(os.path.join(ROOT, ".github", "workflows", "repo.yml"), encoding="utf-8").read()
-    for pack in (images, sdr, hdr):
-        assert "dist/repo/packs/%s/" % pack["pack"] in workflow, "repo.yml publishes %s where the add-on looks" % pack["pack"]
-
-
-def test_sdr_files_match_the_generator():
-    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "phase2.py"),
-               encoding="utf-8").read()
-    generated = sorted(set(re.findall(r'"(S\d\d_sdr_[a-z0-9_]+)"', src)))
-    assert sorted(p["file"][:-4] for p in sdr["patterns"]) == generated
-    assert all(p["file"].endswith(".mp4") for p in sdr["patterns"])
-
-
-def test_hdr_files_match_the_generator():
-    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "hdr.py"), encoding="utf-8").read()
-    peaks = re.search(r"METADATA_PEAKS = \[([0-9, ]+)\]", src).group(1).split(", ")
-    generated = set(re.findall(r'"(H\d\d_hdr10_[a-z_]+_2160p)"', src))
-    generated |= {"H04_hdr10_highlights_md%s_2160p" % p for p in peaks}
-    assert sorted(p["file"][:-4] for p in hdr["patterns"]) == sorted(generated)
+    for pack in (probe, sdr):
+        assert "dist/repo/packs/%s" % pack["pack"] in workflow, "repo.yml publishes %s where the add-on looks" % pack["pack"]
 
 
 def test_every_pack_has_its_settings():
     """PACK_SETTINGS in plugin.py names a declared address and folder setting for every pack."""
     ids = {el.get("id") for el in settings.iter("setting")}
     table = {m[0]: (m[1], m[2]) for m in re.findall(r'"([a-z]+)": \("([a-z_]+)", "([a-z_]+)"\)', code)}
-    assert set(table) == {probe["pack"], sdr["pack"], hdr["pack"], images["pack"]}
+    assert set(table) == {probe["pack"], sdr["pack"]}
     for url, folder in table.values():
         assert url in ids and folder in ids
-
-
-def test_image_files_match_the_generator():
-    """images.json names exactly the PNG files tools/patterngen produces for the image set."""
-    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "images.py"),
-               encoding="utf-8").read()
-    generated = sorted(set(re.findall(r'"(I\d\d_[a-z0-9_]+)"', src)))
-    assert sorted(p["file"][:-4] for p in images["patterns"]) == generated
-    assert all(p["file"].endswith(".png") for p in images["patterns"])
-    assert len({p["id"] for p in ALL}) == len(ALL), "ids are unique across probe patterns and images"
-
-
-def test_pattern_settings_exist():
-    """Every Kodi and TV setting a pattern or image names has a location in the data files."""
-    kodi = json.load(open(os.path.join(RES, "data", "kodi_settings.json"), encoding="utf-8"))
-    profiles = json.load(open(os.path.join(RES, "data", "tv_profiles.json"), encoding="utf-8"))["profiles"]
-    samsung = {s["id"] for s in profiles[0]["settings"]}
-    generic = {s["id"] for s in profiles[-1]["settings"]}
-    for p in ALL:
-        assert set(p.get("kodi", [])) <= set(kodi), p["id"]
-        assert set(p["tv"]) <= samsung and set(p["tv"]) <= generic, p["id"]
-        for q in p["questions"]:
-            assert q["text"] in PO and q["type"] in ("select", "multi")
-            assert all(("label" in o and o["label"] in PO) or o.get("value") for o in q["options"])
 
 
 def test_artwork():
@@ -275,19 +251,3 @@ def test_addon_xml_passes_the_checker_schema_validation():
         report = Report(os.path.basename(folder))
         sv.schemas(report, ET.parse(os.path.join(folder, "addon.xml")).getroot(), "omega")
         assert report.problem_count == 0, "%s/addon.xml fails the Omega schemas (see the printed errors)" % folder
-
-
-def test_highlight_answers_cover_every_patch():
-    """The H04 answer list offers every patch value the pattern shows from 300 cd/m² up."""
-    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "hdr.py"), encoding="utf-8").read()
-    block = src[src.index("HIGHLIGHT_ROWS = "):src.index("METADATA_PEAKS")]
-    patches = sorted(int(v) for v in re.findall(r"\d+", block) if int(v) >= 300)
-    for p in hdr["patterns"]:
-        if p["id"].startswith("H04"):
-            offered = [int(o["value"]) for o in p["questions"][0]["options"] if "value" in o]
-            assert offered == patches, p["id"]
-
-
-def test_no_answer_offers_the_background_itself():
-    s02 = [p for p in sdr["patterns"] if p["id"] == "S02"][0]
-    assert "16" not in [o.get("value") for o in s02["questions"][0]["options"]], "16 is the black background"

@@ -18,18 +18,18 @@ sys.path.insert(0, ADDON_DIR)
 PROFILE = tempfile.mkdtemp(prefix="kolibration-profile-")
 
 DEFAULT_SETTINGS = {"pattern_source": "0", "local_folder": "", "pack_url": "", "timeout": "5", "tv_profile": "0",
-                    "ask_questions": "true", "local_image_folder": "", "image_pack_url": "",
-                    "local_sdr_folder": "", "sdr_pack_url": "", "local_hdr_folder": "", "hdr_pack_url": ""}
+                    "local_sdr_folder": "", "sdr_pack_url": ""}
 SETTINGS = dict(DEFAULT_SETTINGS)
 LOG = {"items": [], "notes": [], "end": [], "klog": [], "text": [], "yesno": [], "progress": [],
        "played": [], "playlist": [], "builtin": [], "category": [], "content": [], "questions": []}
 YESNO = {"value": True}                          # answer of Dialog().yesno()
-ANSWERS = []  # scripted answers for select (int, -1 = cancel) / multiselect (list, None = cancel); default: first option
+ANSWERS = []  # scripted answers for select (int, -1 = cancel); when they run out, select() is cancelled (-1)
 PROGRESS = {"cancel_after": None, "updates": 0}  # DialogProgress.iscanceled() after N updates
 PLAYER = {"start_after": 1, "checks": 0, "playing": False,  # isPlayingVideo() turns True after N checks
+          "plays_for": 3, "played_checks": 0,  # ...and False again after N more checks (None: plays forever)
           "file": None, "time": 0.0, "total": 0.0, "stops": 0, "seeks": [], "raise": False}  # service view
 MONITOR = {"abort": False, "waits": 0, "ticks": None, "hook": None}  # ticks: abort after N waits; hook(n) per wait
-COND = {"fullscreen": True, "slideshow": False}  # full-screen video shown / picture viewer open
+COND = {"fullscreen": True}  # full-screen video shown
 WINDOW = {}  # Home window (10000) properties
 INFO = {"System.BuildVersion": "21.2 (test)", "System.OSVersionInfo": "LibreELEC (test)",
         "System.ScreenResolution": "1920x1080 @ 60.00Hz - Full Screen"}
@@ -59,8 +59,7 @@ x.PLAYLIST_VIDEO = 1
 x.log = lambda msg, level=1: LOG["klog"].append((level, msg))
 x.executebuiltin = lambda cmd, wait=False: LOG["builtin"].append(cmd)
 x.getInfoLabel = lambda key: INFO.get(key, "")
-x.getCondVisibility = lambda cond: (COND["fullscreen"] if ("Fullscreen" in cond or "fullscreenvideo" in cond)
-                                   else COND["slideshow"] if cond == "Window.IsActive(slideshow)" else False)
+x.getCondVisibility = lambda cond: COND["fullscreen"] if ("Fullscreen" in cond or "fullscreenvideo" in cond) else False
 
 
 def _rpc(raw):
@@ -108,6 +107,7 @@ class PlayList(object):
 class Player(object):
     def play(self, item="", listitem=None, windowed=False, startpos=-1):
         LOG["played"].append(item)
+        PLAYER["checks"] = PLAYER["played_checks"] = 0  # a new playback starts
 
     def isPlayingVideo(self):
         if PLAYER["raise"]:
@@ -116,8 +116,13 @@ class Player(object):
             return True
         PLAYER["checks"] += 1
         start = PLAYER["start_after"]
-        PLAYER["playing"] = start is not None and bool(LOG["played"]) and PLAYER["checks"] >= start
-        return PLAYER["playing"]
+        started = start is not None and bool(LOG["played"]) and PLAYER["checks"] >= start
+        if started:
+            PLAYER["played_checks"] += 1
+            limit = PLAYER["plays_for"]
+            started = limit is None or PLAYER["played_checks"] <= limit
+        PLAYER["playing"] = started
+        return started
 
     def getPlayingFile(self):
         if PLAYER["file"] is None:
@@ -218,8 +223,8 @@ class Dialog(object):
         return YESNO["value"]
 
     def select(self, heading, items, autoclose=0, preselect=-1, useDetails=False):
-        LOG["questions"].append(("select", heading, list(items)))
-        answer = ANSWERS.pop(0) if ANSWERS else 0
+        LOG["questions"].append(("select", heading, list(items), preselect))
+        answer = ANSWERS.pop(0) if ANSWERS else -1
         assert isinstance(answer, int) and -1 <= answer < len(items)
         return answer
 

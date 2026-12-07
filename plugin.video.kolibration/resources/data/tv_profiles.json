@@ -1,19 +1,11 @@
 {
- "_comment": "TV menu paths, English menu labels, one entry per setting id. 'verified' becomes true only after checking them on the real TV. PREP lists the ids of the preparation checklist.",
- "prep": [
-  "picture_mode",
-  "eco_sensor",
-  "dynamic_contrast",
-  "motion",
-  "input_signal_plus",
-  "hdmi_black_level",
-  "picture_size"
- ],
+ "_comment": "TV menu paths and recommended values (menus' own English labels). 'verified' becomes true once checked on the TV itself.",
  "profiles": [
   {
    "id": "samsung_frame_2019",
    "name": "Samsung The Frame 2019 (LS03R)",
    "verified": false,
+   "source": "Samsung 2019 e-Manual (same platform) and Samsung support pages",
    "settings": [
     {
      "id": "picture_mode",
@@ -21,84 +13,139 @@
      "path": "Settings > Picture > Picture Mode"
     },
     {
+     "id": "apply_settings",
+     "name": "Apply Picture Settings: Current Source",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
      "id": "eco_sensor",
-     "name": "Ambient Light Detection and the other Eco Solution options: off",
+     "name": "Ambient Light Detection: Off",
      "path": "Settings > General > Eco Solution"
     },
     {
+     "id": "power_saving",
+     "name": "Power Saving Mode: Off",
+     "path": "Settings > General > Eco Solution"
+    },
+    {
+     "id": "motion_lighting",
+     "name": "Motion Lighting: Off",
+     "path": "Settings > General > Eco Solution"
+    },
+    {
+     "id": "adaptive_brightness",
+     "name": "Adaptive Brightness: Off",
+     "path": "Settings > General > Intelligent Mode Settings"
+    },
+    {
      "id": "dynamic_contrast",
-     "name": "Contrast Enhancer (dynamic contrast): off",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "motion",
-     "name": "Auto Motion Plus (motion interpolation)",
-     "path": "Settings > Picture > Expert Settings > Auto Motion Plus Settings"
-    },
-    {
-     "id": "input_signal_plus",
-     "name": "Input Signal Plus (HDMI UHD Color): on for the HDMI port of the player, needed for 4K HDR",
-     "path": "Settings > General > External Device Manager > Input Signal Plus"
-    },
-    {
-     "id": "hdmi_black_level",
-     "name": "HDMI Black Level: must match the player's output range (only with an RGB 4:4:4 input)",
-     "path": "Settings > General > External Device Manager > HDMI Black Level"
-    },
-    {
-     "id": "picture_size",
-     "name": "Picture Size 16:9 Standard, Fit to Screen: on",
-     "path": "Settings > Picture > Picture Size Settings"
-    },
-    {
-     "id": "brightness",
-     "name": "Brightness",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "contrast",
-     "name": "Contrast",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "sharpness",
-     "name": "Sharpness",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "colour_tint",
-     "name": "Colour and Tint (G/R)",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "colour_tone",
-     "name": "Colour Tone: Warm 2",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "gamma",
-     "name": "Gamma",
-     "path": "Settings > Picture > Expert Settings"
-    },
-    {
-     "id": "rgb_only",
-     "name": "RGB Only Mode",
+     "name": "Contrast Enhancer: Off",
      "path": "Settings > Picture > Expert Settings"
     },
     {
      "id": "hdr_plus",
-     "name": "HDR+ Mode: off",
+     "name": "HDR+ Mode: Off",
      "path": "Settings > Picture > Expert Settings"
     },
     {
-     "id": "hdr_gamma",
-     "name": "Gamma: ST.2084 level (shown while HDR plays)",
+     "id": "noise_reduction",
+     "name": "Digital Clean View: Off",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "film_mode",
+     "name": "Film Mode: Off (shown only with 1080i signals)",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "game_mode",
+     "name": "Game Mode: Off",
+     "path": "Settings > General > External Device Manager"
+    },
+    {
+     "id": "motion",
+     "name": "Auto Motion Plus: Off",
+     "path": "Settings > Picture > Expert Settings > Auto Motion Plus Settings"
+    },
+    {
+     "id": "motion_extra",
+     "name": "LED Clear Motion: Off",
+     "path": "Settings > Picture > Expert Settings > Auto Motion Plus Settings"
+    },
+    {
+     "id": "hdmi_black_level",
+     "name": "HDMI Black Level: Low for a limited-range player (the usual Kodi case), Normal for full range; the pattern decides",
+     "path": "Settings > General > External Device Manager"
+    },
+    {
+     "id": "input_signal_plus",
+     "name": "Input Signal Plus: On for the Beelink's HDMI input",
+     "path": "Settings > General > External Device Manager"
+    },
+    {
+     "id": "picture_size",
+     "name": "Picture Size: 16:9 Standard, Fit to Screen: On",
+     "path": "Settings > Picture > Picture Size Settings"
+    },
+    {
+     "id": "backlight",
+     "name": "Backlight: comfortable for your room",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "brightness",
+     "name": "Brightness: start from the default",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "contrast",
+     "name": "Contrast: start from the default",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "sharpness",
+     "name": "Sharpness: start at 0",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "colour",
+     "name": "Colour: start from the default",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "tint",
+     "name": "Tint (G/R): centre (default)",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "rgb_only",
+     "name": "RGB Only Mode: Blue while you adjust, then Off",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "colour_tone",
+     "name": "Colour Tone: Warm2",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "gamma",
+     "name": "Gamma: BT.1886, level 0 in a dark room, or 2.2 in a lit room",
      "path": "Settings > Picture > Expert Settings"
     },
     {
      "id": "colour_space",
      "name": "Colour Space: Auto",
      "path": "Settings > Picture > Expert Settings > Colour Space Settings"
+    },
+    {
+     "id": "white_balance",
+     "name": "White Balance: leave at the defaults",
+     "path": "Settings > Picture > Expert Settings"
+    },
+    {
+     "id": "local_dimming",
+     "name": "Local Dimming (only on some models): Standard, or to taste",
+     "path": "Settings > Picture > Expert Settings"
     }
    ]
   },
@@ -106,67 +153,210 @@
    "id": "lg_g6_2026",
    "name": "LG OLED evo G6 2026 (OLED48G66LS)",
    "verified": false,
-   "settings": []
+   "source": "LG 2025-2026 OLED menus as listed by reviewers and LG help pages",
+   "settings": [
+    {
+     "id": "picture_mode",
+     "name": "Picture Mode: Filmmaker Mode",
+     "path": "Settings > Picture > Mode Select"
+    },
+    {
+     "id": "eco_sensor",
+     "name": "Energy Saving Step: Off",
+     "path": "Settings > General > OLED Care > Device Self Care > Energy Saving"
+    },
+    {
+     "id": "dynamic_contrast",
+     "name": "Auto Dynamic Contrast: Off",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "peak_brightness",
+     "name": "Peak Brightness: Off",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "motion_eye_care",
+     "name": "Motion Eye Care: Off",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "noise_reduction",
+     "name": "Noise Reduction: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "mpeg_nr",
+     "name": "MPEG Noise Reduction: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "smooth_gradation",
+     "name": "Smooth Gradation: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "super_resolution",
+     "name": "Super Resolution: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "motion",
+     "name": "TruMotion: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "motion_extra",
+     "name": "OLED Motion: Off",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "hdmi_black_level",
+     "name": "Video Range: Auto; Limited or Full only if the pattern says the TV and Kodi disagree",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "input_signal_plus",
+     "name": "HDMI Deep Colour: 4K for the Beelink's HDMI input",
+     "path": "Settings > General > Devices > HDMI Settings"
+    },
+    {
+     "id": "picture_size",
+     "name": "Aspect Ratio: 16:9, Just Scan: On",
+     "path": "Settings > Picture > Aspect Ratio Settings"
+    },
+    {
+     "id": "backlight",
+     "name": "OLED Pixel Brightness: comfortable for your room",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "brightness",
+     "name": "Black Level: start at 50",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "contrast",
+     "name": "Adjust Contrast: start at 85",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "sharpness",
+     "name": "Sharpness: start at 10",
+     "path": "Settings > Picture > Clarity"
+    },
+    {
+     "id": "colour",
+     "name": "Colour Depth: 50",
+     "path": "Settings > Picture > Colour"
+    },
+    {
+     "id": "tint",
+     "name": "Tint: 0",
+     "path": "Settings > Picture > Colour"
+    },
+    {
+     "id": "colour_tone",
+     "name": "Colour Temperature: leave Filmmaker Mode's warm default",
+     "path": "Settings > Picture > Colour"
+    },
+    {
+     "id": "gamma",
+     "name": "Gamma: BT.1886 in a dark room, 2.2 in a lit room",
+     "path": "Settings > Picture > Brightness"
+    },
+    {
+     "id": "colour_space",
+     "name": "Colour Gamut: Auto Detect",
+     "path": "Settings > Picture > Colour"
+    },
+    {
+     "id": "white_balance",
+     "name": "White Balance: leave at the defaults",
+     "path": "Settings > Picture > Colour"
+    }
+   ]
   },
   {
    "id": "generic",
    "name": "Other TV",
    "verified": false,
+   "source": "generic names",
    "settings": [
     {
      "id": "picture_mode",
-     "name": "Picture mode: Movie, Cinema or Filmmaker Mode",
+     "name": "Picture mode: Filmmaker Mode, Movie or Cinema",
      "path": "Picture settings"
     },
     {
      "id": "eco_sensor",
-     "name": "Ambient light sensor and energy saving: off",
+     "name": "Room light sensor and energy saving: off",
      "path": "General or Eco settings"
     },
     {
      "id": "dynamic_contrast",
-     "name": "Dynamic contrast, noise reduction, AI picture: off",
+     "name": "Dynamic contrast: off",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "noise_reduction",
+     "name": "Noise reduction: off",
      "path": "Picture settings > Expert or Advanced"
     },
     {
      "id": "motion",
-     "name": "Motion interpolation (motion smoothing)",
+     "name": "Motion interpolation (motion smoothing): off",
      "path": "Picture settings > Expert or Advanced"
     },
     {
-     "id": "input_signal_plus",
-     "name": "HDMI enhanced format / UHD colour on the port in use, needed for 4K HDR",
-     "path": "General or External device settings"
+     "id": "hdmi_black_level",
+     "name": "HDMI black level / RGB range: auto; change it only if the pattern says so",
+     "path": "Picture or External device settings"
     },
     {
-     "id": "hdmi_black_level",
-     "name": "HDMI black level / RGB range: must match the player",
-     "path": "Picture or External device settings"
+     "id": "input_signal_plus",
+     "name": "HDMI enhanced format / UHD colour: on for the player's input",
+     "path": "General or External device settings"
     },
     {
      "id": "picture_size",
      "name": "Picture size: Just Scan, Fit to Screen or Original",
-     "path": "Picture settings > Picture size or Aspect ratio"
+     "path": "Picture settings > Picture size"
+    },
+    {
+     "id": "backlight",
+     "name": "Backlight or OLED light: comfortable for your room",
+     "path": "Picture settings"
     },
     {
      "id": "brightness",
-     "name": "Brightness (black level)",
+     "name": "Brightness (black level): start from the default",
      "path": "Picture settings"
     },
     {
      "id": "contrast",
-     "name": "Contrast (white level)",
+     "name": "Contrast (white level): start from the default",
      "path": "Picture settings"
     },
     {
      "id": "sharpness",
-     "name": "Sharpness",
+     "name": "Sharpness: start at the lowest value",
      "path": "Picture settings"
     },
     {
-     "id": "colour_tint",
-     "name": "Colour and Tint",
+     "id": "colour",
+     "name": "Colour (saturation): default",
      "path": "Picture settings"
+    },
+    {
+     "id": "tint",
+     "name": "Tint: default (centre)",
+     "path": "Picture settings"
+    },
+    {
+     "id": "rgb_only",
+     "name": "Blue only / RGB only mode (if present): Blue while you adjust, then Off",
+     "path": "Picture settings > Expert or Advanced"
     },
     {
      "id": "colour_tone",
@@ -175,27 +365,17 @@
     },
     {
      "id": "gamma",
-     "name": "Gamma",
-     "path": "Picture settings > Expert or Advanced"
-    },
-    {
-     "id": "rgb_only",
-     "name": "Blue only / RGB only mode, if present",
-     "path": "Picture settings > Expert or Advanced"
-    },
-    {
-     "id": "hdr_plus",
-     "name": "HDR enhancement modes (HDR+, dynamic tone mapping): off to start",
-     "path": "Picture settings > Expert or Advanced"
-    },
-    {
-     "id": "hdr_gamma",
-     "name": "HDR brightness or ST.2084 / PQ level",
+     "name": "Gamma: 2.4 / BT.1886 in a dark room, 2.2 in a lit room",
      "path": "Picture settings > Expert or Advanced"
     },
     {
      "id": "colour_space",
-     "name": "Colour space / colour gamut: Auto",
+     "name": "Colour space / gamut: Auto",
+     "path": "Picture settings > Expert or Advanced"
+    },
+    {
+     "id": "white_balance",
+     "name": "White balance: leave at the defaults",
      "path": "Picture settings > Expert or Advanced"
     }
    ]

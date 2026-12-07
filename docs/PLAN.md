@@ -499,6 +499,7 @@ H8 for a meter). The guided procedure (Phase 4) follows the field results.
 
 | Date | Decision |
 |---|---|
+| 2026-12-07 | Owner's direction (0.6.0): first a simple setup of the basic display parameters instead of a series of tests with a report. *Set up my TV* (step by step) and *TV settings one by one* (same steps as a list); every picture setting of The Frame 2019 and the LG G6 in order, settings without a pattern get the recommended value and why; SDR first, HDR later. The probe, Phase 2, photo menus, questions and Results are removed from the add-on; the generator keeps every set. The sections below describe the earlier test-based design and remain as background |
 | 2026-12-06 | Reference TVs: Samsung The Frame 2019 and LG OLED48G66LS (G6 2026) |
 | 2026-12-06 | SDR and HDR10 (HLG secondary); Dolby Vision and HDR10+ excluded for now |
 | 2026-12-06 | Project-generated patterns with triple check; external sets as optional download only |

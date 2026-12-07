@@ -1,12 +1,11 @@
 # Kolibration
 
-A Kodi® add-on that guides you through calibrating your TV's brightness,
-contrast, colour, sharpness and overscan, in SDR and HDR10, using test patterns
-generated and verified by this project. Free third-party pattern sets can
-optionally be downloaded.
+A Kodi® add-on that sets up your TV step by step: picture mode, automatic adjustments and processing to
+turn off, HDMI black level, picture size, backlight, brightness, contrast, sharpness, colour and tint,
+colour tone and gamma, with test patterns generated and verified by this project.
 
-**Status:** version 0.5 — probe patterns that check the playback chain (Kodi → HDMI → TV), Phase 2 SDR and
-HDR10 calibration patterns, and test images for photos and slideshows. See the [plan](docs/PLAN.md).
+**Status:** version 0.6 — the SDR setup for Samsung The Frame 2019, LG OLED G6 2026 and a generic TV.
+HDR setup comes next. See the [plan](docs/PLAN.md).
 
 - Add-on id: `plugin.video.kolibration` · Kodi 21 "Omega" (target), 22 "Piers" (tested)
 - Repository add-on: `repository.kolibration`
@@ -22,41 +21,33 @@ HDR10 calibration patterns, and test images for photos and slideshows. See the [
    *Unknown sources* in *Settings > System > Add-ons*.
 3. *Settings > Add-ons > Install from repository > Kolibration repository > Video add-ons > Kolibration > Install*.
 
-The add-on downloads its test patterns (four packs, about 15 MB in all) from the same repository the
-first time you use them, and verifies every file with SHA-256. Alternatively, choose *Local or network
+The add-on downloads the seven test patterns it uses (about 6 MB) from the same repository the first time
+you use them, and verifies every file with SHA-256. Alternatively, choose *Local or network
 folder* in the settings and point it to folders holding the packs with their `SHA256SUMS` files.
 
 **Alternative: a single zip** from the [Releases](https://github.com/mspinolo/Kolibration/releases) page with
 *Install from zip file*. Updates are then manual.
 
-## Using it (version 0.5)
+## Using it (version 0.6)
 
-- **Prepare the TV first**: a checklist with the menu paths of your TV model.
-- **Phase 1 probe patterns**: five clips (SDR levels, SDR geometry at 2160p and 1080p, HDR10 levels,
-  cadence). Each shows its instructions (what it is for, what you should see, what to adjust and where on
-  your TV, what to write down, common mistakes), then plays in a loop; Back stops it.
-- **Phase 2: SDR calibration patterns**: PLUGE (Brightness), white clipping per colour (Contrast), 75 %
-  colour bars with blue-only mode (Colour, Tint), grey steps and ramp, saturation steps, uniformity, gamma by
-  eye. Use them after the probe patterns pass.
-- **Phase 2: HDR10 calibration patterns**: HDR PLUGE, highlights with three metadata versions (how the TV
-  tone-maps), PQ grey steps and ramp, gamut (BT.709 / P3 / BT.2020 colours), highlight clipping per colour.
-  Use them after P04 shows that the TV switches to HDR.
-- **Photo and slideshow test images**: levels, resolution (3840x2160 and 1920x1080), gamma by eye, colour
-  (sRGB, and Display P3 with an ICC profile), shown in Kodi's picture viewer one by one or as a slideshow.
-- **Results**: when a pattern stops or an image is closed, a few quick questions; the answers are saved with
-  the real HDMI mode and the Kodi settings, ready to be passed on.
+Choose your TV in the add-on settings (*TV model*), then:
+
+- **Set up my TV (step by step)**: fourteen steps in the right order. Each shows the TV settings involved
+  (menu label, the value to start from, where it is and why), the Kodi settings that matter, and how to
+  adjust; where a pattern helps, *Show the pattern* plays it in a loop with a one-line hint, and Back
+  returns to the step. *Next* and *Previous* move through the steps.
+- **TV settings one by one**: the same steps as a list, to adjust a single setting later.
 - **Check Kodi settings**: refresh-rate switching, whitelist, pulldown, limited colour range, dithering;
   each item says where the setting is in Kodi and which settings level shows it.
-- **Where to find the TV settings**: menu paths for the chosen TV model (*Settings > TV model*).
-- **Support info**: versions, pattern and image pack status and, on Intel GPUs, the real HDMI output mode.
+- **Download or update the patterns** and **Support info** (versions, pattern status, real HDMI mode on
+  Intel GPUs).
 
-### Test images for a photo server (PhotoPrism)
+The menu paths for both TVs come from manuals and reviews of the same model years and are not yet confirmed
+on the TVs themselves; the add-on says so in each step.
 
-`Kolibration-images.zip` (attached to every [release](https://github.com/mspinolo/Kolibration/releases/latest),
-also at `https://raw.githubusercontent.com/mspinolo/Kolibration/repo/packs/images/Kolibration-images.zip`)
-holds the same images with a README: upload them to an album and view it as you view your photos (for
-example with kodiprism), then compare with what Kolibration shows. Differences come from the photo server
-(resizing, re-encoding, colour conversion).
+The pattern generator also produces HDR10 patterns and test images for photos (`Kolibration-images.zip`,
+attached to every [release](https://github.com/mspinolo/Kolibration/releases/latest)); the add-on does not
+use them in this version.
 
 ## Development
 

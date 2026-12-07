@@ -29,19 +29,11 @@ msgid "Probe pattern address"
 msgstr ""
 
 msgctxt "#30006"
-msgid "Download all the pattern packs now"
+msgid "Download the patterns now"
 msgstr ""
 
 msgctxt "#30007"
 msgid "Download timeout (seconds)"
-msgstr ""
-
-msgctxt "#30008"
-msgid "Test image address"
-msgstr ""
-
-msgctxt "#30009"
-msgid "Test image folder"
 msgstr ""
 
 msgctxt "#30010"
@@ -72,24 +64,8 @@ msgctxt "#30016"
 msgid "SDR pattern folder"
 msgstr ""
 
-msgctxt "#30017"
-msgid "HDR pattern address"
-msgstr ""
-
-msgctxt "#30018"
-msgid "HDR pattern folder"
-msgstr ""
-
-msgctxt "#30030"
-msgid "Results"
-msgstr ""
-
-msgctxt "#30031"
-msgid "Ask what you saw when a pattern or a test image is closed"
-msgstr ""
-
 msgctxt "#30100"
-msgid "Phase 1 probe patterns"
+msgid "Set up my TV (step by step)"
 msgstr ""
 
 msgctxt "#30101"
@@ -97,91 +73,23 @@ msgid "Check Kodi settings"
 msgstr ""
 
 msgctxt "#30102"
-msgid "Where to find the TV settings"
+msgid "TV settings one by one"
 msgstr ""
 
 msgctxt "#30103"
-msgid "Download or update all the pattern packs"
+msgid "Download or update the patterns"
 msgstr ""
 
 msgctxt "#30104"
 msgid "Support info"
 msgstr ""
 
-msgctxt "#30105"
-msgid "Play without instructions"
-msgstr ""
-
-msgctxt "#30106"
-msgid "Show instructions"
-msgstr ""
-
-msgctxt "#30107"
-msgid "Photo and slideshow test images"
-msgstr ""
-
-msgctxt "#30108"
-msgid "Slideshow of all the test images"
-msgstr ""
-
-msgctxt "#30109"
-msgid "Show without instructions"
-msgstr ""
-
-msgctxt "#30110"
-msgid "P01 - SDR levels (3840x2160)"
-msgstr ""
-
-msgctxt "#30112"
-msgid "P02 - SDR geometry (3840x2160)"
-msgstr ""
-
-msgctxt "#30114"
-msgid "P03 - SDR geometry (1920x1080)"
-msgstr ""
-
-msgctxt "#30116"
-msgid "P04 - HDR10 levels (3840x2160)"
-msgstr ""
-
-msgctxt "#30118"
-msgid "P05 - Cadence (1920x1080)"
-msgstr ""
-
-msgctxt "#30120"
-msgid "I01 - Levels for photos (3840x2160)"
-msgstr ""
-
-msgctxt "#30121"
-msgid "I02 - Resolution for photos (3840x2160)"
-msgstr ""
-
-msgctxt "#30122"
-msgid "I03 - Resolution for photos (1920x1080)"
-msgstr ""
-
-msgctxt "#30123"
-msgid "I04 - Gamma by eye (3840x2160)"
-msgstr ""
-
-msgctxt "#30124"
-msgid "I05 - Gamma by eye (1920x1080)"
-msgstr ""
-
-msgctxt "#30125"
-msgid "I06 - Colour (sRGB)"
-msgstr ""
-
-msgctxt "#30126"
-msgid "I07 - Colour (Display P3 with ICC profile)"
-msgstr ""
-
 msgctxt "#30130"
-msgid "The pattern pack is missing or incomplete on this device. Download it now?"
+msgid "The patterns are missing or incomplete on this device. Download them now?"
 msgstr ""
 
 msgctxt "#30131"
-msgid "Downloading the pattern pack"
+msgid "Downloading the patterns"
 msgstr ""
 
 msgctxt "#30132"
@@ -189,7 +97,7 @@ msgid "File %s of %s: %s"
 msgstr ""
 
 msgctxt "#30133"
-msgid "Pattern pack downloaded and verified (%s files)"
+msgid "Patterns downloaded and verified (%s files)"
 msgstr ""
 
 msgctxt "#30134"
@@ -240,12 +148,8 @@ msgctxt "#30145"
 msgid "Folder: %s"
 msgstr ""
 
-msgctxt "#30146"
-msgid "Slideshow of the test images, in order. Back ends it."
-msgstr ""
-
 msgctxt "#30147"
-msgid "All pattern packs downloaded and verified (%s files)"
+msgid "All patterns downloaded and verified (%s files)"
 msgstr ""
 
 msgctxt "#30148"
@@ -278,10 +182,6 @@ msgstr ""
 
 msgctxt "#30156"
 msgid "Off"
-msgstr ""
-
-msgctxt "#30157"
-msgid "On"
 msgstr ""
 
 msgctxt "#30160"
@@ -329,11 +229,11 @@ msgid "On: 23.976 Hz patterns may be shown at 47.952 Hz. Turn it off."
 msgstr ""
 
 msgctxt "#30173"
-msgid "Off: Kodi renders full range and the graphics driver decides the HDMI range. Probe P01 shows whether below-black detail survives."
+msgid "Off: Kodi renders full range and the graphics driver decides the HDMI range. The Range step of the setup shows whether the TV and Kodi agree."
 msgstr ""
 
 msgctxt "#30174"
-msgid "On: Kodi renders limited range (16-235). Probe P01 shows whether below-black detail survives."
+msgid "On: Kodi renders limited range (16-235). The Range step of the setup shows whether the TV and Kodi agree."
 msgstr ""
 
 msgctxt "#30175"
@@ -360,16 +260,12 @@ msgctxt "#30181"
 msgid "These menu paths come from manuals of the same model years: confirm them on your TV."
 msgstr ""
 
-msgctxt "#30182"
-msgid "The menu paths for this TV will be added once it has been tested."
-msgstr ""
-
 msgctxt "#30190"
 msgid "Kolibration support info"
 msgstr ""
 
 msgctxt "#30191"
-msgid "Pattern pack: %s"
+msgid "Probe patterns (P01, P02): %s"
 msgstr ""
 
 msgctxt "#30192"
@@ -389,949 +285,341 @@ msgid "TV model: %s"
 msgstr ""
 
 msgctxt "#30196"
-msgid "Image pack: %s"
+msgid "Calibration patterns (S02-S11): %s"
 msgstr ""
 
-msgctxt "#30197"
-msgid "SDR pattern pack: %s"
+msgctxt "#30300"
+msgid "Step %s of %s: %s"
 msgstr ""
 
-msgctxt "#30198"
-msgid "Phase 2: SDR calibration patterns"
+msgctxt "#30301"
+msgid "Show the pattern"
 msgstr ""
 
-msgctxt "#30199"
-msgid "Phase 2: HDR10 calibration patterns"
+msgctxt "#30302"
+msgid "Next: %s"
 msgstr ""
 
-msgctxt "#30200"
-msgid "S02 - PLUGE, black level (3840x2160)"
+msgctxt "#30303"
+msgid "Previous: %s"
 msgstr ""
 
-msgctxt "#30201"
-msgid "S03 - White clipping, also per colour (3840x2160)"
+msgctxt "#30304"
+msgid "Read the instructions again"
 msgstr ""
 
-msgctxt "#30202"
-msgid "S04 - 75% colour bars (3840x2160)"
+msgctxt "#30305"
+msgid "Finish"
 msgstr ""
 
-msgctxt "#30203"
-msgid "S07 - Grey steps and ramp (3840x2160)"
+msgctxt "#30306"
+msgid "Close"
 msgstr ""
 
-msgctxt "#30204"
-msgid "S08 - Saturation steps (3840x2160)"
+msgctxt "#30307"
+msgid "Setup finished. You can adjust any setting again from TV settings one by one."
 msgstr ""
 
-msgctxt "#30205"
-msgid "S09 - Uniformity, 5% and 50% grey (3840x2160)"
+msgctxt "#30310"
+msgid "Settings on %s"
 msgstr ""
 
-msgctxt "#30206"
-msgid "S11 - Gamma by eye for video (3840x2160)"
-msgstr ""
-
-msgctxt "#30207"
-msgid "HDR pattern pack: %s"
-msgstr ""
-
-msgctxt "#30210"
-msgid "H02 - HDR PLUGE, black level"
-msgstr ""
-
-msgctxt "#30211"
-msgid "H04 - Highlights, metadata 1000 cd/m²"
-msgstr ""
-
-msgctxt "#30212"
-msgid "H04 - Highlights, metadata 4000 cd/m²"
-msgstr ""
-
-msgctxt "#30213"
-msgid "H04 - Highlights, metadata 10000 cd/m²"
-msgstr ""
-
-msgctxt "#30214"
-msgid "H06 - PQ grey steps and ramp"
-msgstr ""
-
-msgctxt "#30215"
-msgid "H07 - Gamut: BT.709, P3 and BT.2020 colours"
-msgstr ""
-
-msgctxt "#30216"
-msgid "H09 - Highlight clipping per colour"
-msgstr ""
-
-msgctxt "#30400"
-msgid "Checks that black and white pass through Kodi, the HDMI link and the TV unchanged, and gives a first setting for brightness and contrast."
-msgstr ""
-
-msgctxt "#30401"
-msgid "Top row, bars on black (code 16): 17, 18, 20, 24 and 32 flash, with 17 barely visible; 4 to 15 stay invisible.[CR]Bottom row, bars on white (code 235): 216 to 234 flash. Bars 236 to 254 may or may not show: both are acceptable."
-msgstr ""
-
-msgctxt "#30402"
-msgid "Brightness: lower it until bar 15 disappears, then raise it until bar 17 is just visible.[CR]Contrast: raise it until bars 230 to 234 start to merge into the white, then go back one or two steps."
-msgstr ""
-
-msgctxt "#30403"
-msgid "Which top bars flash at your normal brightness; whether bars 4 to 15 appear when you raise the TV brightness a lot for a moment (it shows whether below-black detail reaches the TV); which bottom bars flash."
-msgstr ""
-
-msgctxt "#30404"
-msgid "Look from straight in front, with the room as dark as when you watch films. Turn off the TV's ambient light sensor first, or the brightness changes by itself. If bars 4 to 15 never appear even at maximum brightness, the chain clips below black: common with full-range RGB output, not a TV fault."
-msgstr ""
-
-msgctxt "#30405"
-msgid "P01 levels: bar 17 barely visible = Brightness OK; bars up to 234 visible = Contrast OK. Back stops the pattern."
-msgstr ""
-
-msgctxt "#30410"
-msgid "Shows whether the picture is scaled anywhere between Kodi and the panel, and whether the TV crops the edges (overscan)."
-msgstr ""
-
-msgctxt "#30411"
-msgid "The five grids in the middle show crisp black and white lines. The outer border shows 4 white lines on every side."
-msgstr ""
-
-msgctxt "#30412"
-msgid "Picture size: choose the mode that shows every pixel (Fit to Screen, Just Scan or Original). Sharpness: lower it if the lines show halos or look harsh."
-msgstr ""
-
-msgctxt "#30413"
-msgid "Whether the grids are crisp, partly grey or all grey/moire, and how many border lines you see on the worst side. The HDMI mode is recorded automatically."
-msgstr ""
-
-msgctxt "#30414"
-msgid "Look closely, from about one metre. Grey or patterned grids mean scaling: the HDMI mode should be 3840x2160 at 23.976 Hz (see Support info)."
-msgstr ""
-
-msgctxt "#30415"
-msgid "P02 geometry 4K: crisp grids = no scaling; 4 border lines on every side = no overscan. Back stops the pattern."
-msgstr ""
-
-msgctxt "#30420"
-msgid "The same checks at 1920x1080. Kodi should switch the output to 1920x1080 at 23.976 Hz; the TV then upscales to its 4K panel."
-msgstr ""
-
-msgctxt "#30421"
-msgid "Grids clean but softer than in P02, because the TV upscales; 4 border lines on every side."
-msgstr ""
-
-msgctxt "#30422"
-msgid "The same settings as for P02: picture size and sharpness."
-msgstr ""
-
-msgctxt "#30423"
-msgid "Grids and border lines as for P02. The HDMI mode is recorded automatically and should be 1920x1080 at 23.976 Hz."
-msgstr ""
-
-msgctxt "#30424"
-msgid "Softer than P02 is normal. Moire, uneven line widths or missing border lines are not."
-msgstr ""
-
-msgctxt "#30425"
-msgid "P03 geometry 1080p: softer than P02 is normal (the TV upscales). Back stops the pattern."
-msgstr ""
-
-msgctxt "#30430"
-msgid "Checks that the TV switches to HDR10, shows where it clips or compresses the highlights, and gives a first look at black in HDR."
-msgstr ""
-
-msgctxt "#30431"
-msgid "The TV shows its HDR badge or switches to its HDR picture mode.[CR]Top row, bars on black (code 64): 68 and above flash; 32 to 60 stay invisible.[CR]Bottom row: the patches get brighter from left to right up to the TV's limit, then look alike."
-msgstr ""
-
-msgctxt "#30432"
-msgid "Nothing yet: Phase 1 only records how the TV behaves in HDR. If the TV does not switch to HDR, check the HDMI setting for 4K HDR below."
-msgstr ""
-
-msgctxt "#30433"
-msgid "Whether the TV switched to HDR; the first top bar you can see; the brightest bottom patch that is still distinct from the next one."
-msgstr ""
-
-msgctxt "#30434"
-msgid "A TV that peaks at a few hundred cd/m2 shows the brightest patches alike: that is expected. Detail near black in HDR is very faint: give your eyes a minute."
-msgstr ""
-
-msgctxt "#30435"
-msgid "P04 HDR10: HDR badge? First visible top bar? Brightest patch still distinct? Back stops the pattern."
-msgstr ""
-
-msgctxt "#30440"
-msgid "Checks that Kodi really outputs 23.976 Hz for film-rate video, and shows what the TV's motion processing does."
-msgstr ""
-
-msgctxt "#30441"
-msgid "The bar moves from left to right with an even rhythm, and the boxes light up one after the other, each for the same time."
-msgstr ""
-
-msgctxt "#30442"
-msgid "Motion interpolation (motion smoothing): off, or a film-friendly setting, is usual for films. When it is on, motion looks unnaturally smooth."
-msgstr ""
-
-msgctxt "#30443"
-msgid "Whether the motion is smooth, evenly stepped (normal for 24 frames per second) or jerky with an irregular long-short rhythm."
-msgstr ""
-
-msgctxt "#30444"
-msgid "24 frames per second always looks slightly stepped: the rhythm is what matters. An irregular long-short rhythm means 3:2 pulldown (output at 59.94 Hz): check Adjust display refresh rate and the whitelist."
-msgstr ""
-
-msgctxt "#30445"
-msgid "P05 cadence: even rhythm = 23.976 Hz output; irregular long-short rhythm = 3:2 pulldown. Back stops the pattern."
-msgstr ""
-
-msgctxt "#30450"
-msgid "What it is for"
-msgstr ""
-
-msgctxt "#30451"
-msgid "What you should see"
-msgstr ""
-
-msgctxt "#30452"
-msgid "What to adjust"
-msgstr ""
-
-msgctxt "#30453"
-msgid "On your TV (%s)"
-msgstr ""
-
-msgctxt "#30454"
-msgid "Write down"
-msgstr ""
-
-msgctxt "#30455"
-msgid "Watch out"
-msgstr ""
-
-msgctxt "#30456"
+msgctxt "#30311"
 msgid "In Kodi"
 msgstr ""
 
+msgctxt "#30312"
+msgid "How to adjust"
+msgstr ""
+
+msgctxt "#30313"
+msgid "Pattern: %s. It loops until you press Back."
+msgstr ""
+
+msgctxt "#30314"
+msgid "Why: %s"
+msgstr ""
+
+msgctxt "#30315"
+msgid "Not on this TV: skipped."
+msgstr ""
+
+msgctxt "#30400"
+msgid "Picture mode"
+msgstr ""
+
+msgctxt "#30401"
+msgid "Start from the most accurate preset. Every later step fine-tunes this mode, so choose it first; the settings you change are kept for this picture mode and this HDMI input."
+msgstr ""
+
+msgctxt "#30410"
+msgid "Automatic adjustments off"
+msgstr ""
+
+msgctxt "#30411"
+msgid "These features change brightness and contrast on their own, depending on the room light or on the picture. Turn them off: otherwise the patterns in the next steps look different from one minute to the next."
+msgstr ""
+
+msgctxt "#30420"
+msgid "Picture processing off"
+msgstr ""
+
+msgctxt "#30421"
+msgid "Noise reduction and enhancement filters remove fine detail and add artefacts to clean sources such as Kodi. Turn them off; you can try a low level later for poor-quality broadcasts."
+msgstr ""
+
+msgctxt "#30430"
+msgid "Motion"
+msgstr ""
+
+msgctxt "#30431"
+msgid "Motion interpolation makes films look like video (the soap-opera effect) and adds delay. With Kodi switching the TV to the film's own refresh rate, films move as they were shot."
+msgstr ""
+
+msgctxt "#30440"
+msgid "Black and white range (HDMI)"
+msgstr ""
+
+msgctxt "#30441"
+msgid "Kodi and the TV must agree on where black and white are in the HDMI signal. Top half: the bars from 17 to 32 must flash slightly above black (the ones below 16 usually stay invisible). Bottom half: the bars from 216 to 234 must flash slightly below white. If no bar flashes near black, or black looks grey, change HDMI Black Level (or Video Range) and look again. Keep Brightness and Contrast for the next steps."
+msgstr ""
+
+msgctxt "#30442"
+msgid "Range: bars from 17 flash above black, up to 234 below white. Change HDMI black level if not."
+msgstr ""
+
+msgctxt "#30450"
+msgid "Picture size (no overscan)"
+msgstr ""
+
+msgctxt "#30451"
+msgid "The TV must show the whole picture without enlarging it. On the pattern you must see all four thin white lines of the outer frame on every side, and the fine grids in the centre must look like sharp lines, not grey or patterned."
+msgstr ""
+
+msgctxt "#30452"
+msgid "Size: the outer white frame visible on all sides, fine grids sharp. Back returns to the setup."
+msgstr ""
+
 msgctxt "#30460"
-msgid "Prepare the TV first"
+msgid "Backlight (light output)"
 msgstr ""
 
 msgctxt "#30461"
-msgid "Prepare the TV: %s"
+msgid "Backlight sets how much light the screen gives; it does not change black level or contrast on its own. Set it so that the white step is bright but not glaring in your room: lower in a dark room, higher in daylight."
 msgstr ""
 
 msgctxt "#30462"
-msgid "Do this once before using the patterns: start from the TV's most accurate picture mode and turn off everything that changes the picture by itself."
-msgstr ""
-
-msgctxt "#30463"
-msgid "In Kodi: open Check Kodi settings in Kolibration and fix every CHECK item."
+msgid "Backlight: white step bright but comfortable for your room."
 msgstr ""
 
 msgctxt "#30470"
-msgid "Results"
+msgid "Brightness (black level)"
 msgstr ""
 
 msgctxt "#30471"
-msgid "No results yet: show a probe pattern or a test image and answer the questions when you close it."
+msgid "Brightness sets black. Lower it until the -2% bars disappear into the background while the +2% bars stay just visible. Kodi usually cuts everything below black, so the -2% bars may never appear: then lower Brightness until step 17 merges with black, keeping 20 visible."
 msgstr ""
 
 msgctxt "#30472"
-msgid "Clear the results"
+msgid "Brightness: +2% bars just visible, -2% bars invisible. Back returns to the setup."
 msgstr ""
 
-msgctxt "#30473"
-msgid "Delete all the saved results?"
+msgctxt "#30480"
+msgid "Contrast (white level)"
 msgstr ""
 
-msgctxt "#30474"
-msgid "Answers saved in Results"
+msgctxt "#30481"
+msgid "Contrast sets white. Raise it until the bars up to 234 start to merge with the background, then lower it until every bar is distinct again in all four rows. Bars above 235 usually look like the background: that is normal. Then go back to the Brightness step once, the two interact slightly."
 msgstr ""
 
-msgctxt "#30475"
-msgid "not answered"
+msgctxt "#30482"
+msgid "Contrast: every bar up to 234 distinct from the background in all four rows."
 msgstr ""
 
-msgctxt "#30476"
-msgid "HDMI output while it was shown: %s"
+msgctxt "#30490"
+msgid "Sharpness"
 msgstr ""
 
-msgctxt "#30477"
-msgid "Saved in: %s"
+msgctxt "#30491"
+msgid "Sharpness adds edge enhancement; a 4K source needs none. Look at the fine lines and the white frame: lower Sharpness until no light or dark halo outlines them, but stop before the finest grid turns grey."
 msgstr ""
 
-msgctxt "#30478"
-msgid "Kodi settings:"
-msgstr ""
-
-msgctxt "#30479"
-msgid "not recorded"
+msgctxt "#30492"
+msgid "Sharpness: no halos around lines and edges, finest grid still sharp."
 msgstr ""
 
 msgctxt "#30500"
-msgid "Top row: which bars flash at your normal brightness?"
+msgid "Colour and Tint"
 msgstr ""
 
 msgctxt "#30501"
-msgid "With the TV brightness raised a lot for a moment, do bars 4 to 15 appear?"
+msgid "With the TV's blue-only mode on, the bars become shades of blue. Adjust Colour until the outer bars (grey and blue) match the short bars below them, then Tint until cyan and magenta match theirs. Without a blue-only mode, leave Colour and Tint at the picture mode's defaults: adjusting them by eye usually makes things worse."
 msgstr ""
 
 msgctxt "#30502"
-msgid "Bottom row: which bars flash?"
+msgid "Colour/Tint: with blue only, each top bar matches the short bar under it."
 msgstr ""
 
-msgctxt "#30503"
-msgid "The grids in the middle look:"
+msgctxt "#30510"
+msgid "Colour tone (white point)"
 msgstr ""
 
-msgctxt "#30504"
-msgid "How many border lines do you see on the worst side?"
+msgctxt "#30511"
+msgid "Films are made for a white slightly warmer than most TVs show by default. Choose the warm setting given above; the greys of the pattern must look neutral, with no green or pink cast."
 msgstr ""
 
-msgctxt "#30505"
-msgid "Did the TV switch to HDR?"
-msgstr ""
-
-msgctxt "#30506"
-msgid "Top row: the first bar you can see"
-msgstr ""
-
-msgctxt "#30507"
-msgid "Bottom row: the brightest patch still distinct from the next one (cd/m²)"
-msgstr ""
-
-msgctxt "#30508"
-msgid "The motion of the bar and the boxes is:"
+msgctxt "#30512"
+msgid "Colour tone: greys neutral, no green or pink cast."
 msgstr ""
 
 msgctxt "#30520"
-msgid "Yes, all of them"
+msgid "Gamma"
 msgstr ""
 
 msgctxt "#30521"
-msgid "Some of them"
+msgid "Gamma sets how quickly the picture rises from black to white. From a few metres, find the square that blends into its lined surround: aim for 2.4 in a dark room, 2.2 in a lit room. Change the TV's Gamma one step at a time and look again."
 msgstr ""
 
 msgctxt "#30522"
-msgid "No, never"
-msgstr ""
-
-msgctxt "#30523"
-msgid "I did not try"
-msgstr ""
-
-msgctxt "#30524"
-msgid "All crisp"
-msgstr ""
-
-msgctxt "#30525"
-msgid "Some grey or with moire"
-msgstr ""
-
-msgctxt "#30526"
-msgid "All grey or with moire"
-msgstr ""
-
-msgctxt "#30527"
-msgid "Yes"
-msgstr ""
-
-msgctxt "#30528"
-msgid "No"
-msgstr ""
-
-msgctxt "#30529"
-msgid "Not sure"
+msgid "Gamma: step back until one square blends into its lines; aim for 2.4 (dark room) or 2.2."
 msgstr ""
 
 msgctxt "#30530"
-msgid "None of them"
+msgid "Last settings"
 msgstr ""
 
 msgctxt "#30531"
-msgid "Smooth (motion interpolation)"
-msgstr ""
-
-msgctxt "#30532"
-msgid "Evenly stepped"
-msgstr ""
-
-msgctxt "#30533"
-msgid "Jerky, irregular rhythm"
-msgstr ""
-
-msgctxt "#30540"
-msgid "Top row: the first step you can see"
-msgstr ""
-
-msgctxt "#30541"
-msgid "Bottom row: the last step still distinct from white"
-msgstr ""
-
-msgctxt "#30542"
-msgid "Which square blends into its lines?"
-msgstr ""
-
-msgctxt "#30543"
-msgid "Are the lines around the squares crisp?"
-msgstr ""
-
-msgctxt "#30544"
-msgid "Do I06 and I07 look the same?"
-msgstr ""
-
-msgctxt "#30545"
-msgid "What looks wrong?"
-msgstr ""
-
-msgctxt "#30560"
-msgid "Between two squares"
-msgstr ""
-
-msgctxt "#30561"
-msgid "I07 is duller"
-msgstr ""
-
-msgctxt "#30562"
-msgid "I07 is more saturated"
-msgstr ""
-
-msgctxt "#30563"
-msgid "Bands in the ramps"
-msgstr ""
-
-msgctxt "#30564"
-msgid "Flat patches (clipped colours)"
-msgstr ""
-
-msgctxt "#30565"
-msgid "Skin tones look wrong"
-msgstr ""
-
-msgctxt "#30566"
-msgid "Nothing"
-msgstr ""
-
-msgctxt "#30570"
-msgid "Bottom row: the first step you can see"
-msgstr ""
-
-msgctxt "#30571"
-msgid "Do the -2% bars ever appear?"
-msgstr ""
-
-msgctxt "#30572"
-msgid "Grey row: the last bar distinct from the background"
-msgstr ""
-
-msgctxt "#30573"
-msgid "Which colour rows lose their bars before the grey row?"
-msgstr ""
-
-msgctxt "#30574"
-msgid "Does your TV have a blue-only mode?"
-msgstr ""
-
-msgctxt "#30575"
-msgid "In blue-only mode, the bars:"
-msgstr ""
-
-msgctxt "#30576"
-msgid "Row 2: the first 1% step you can see"
-msgstr ""
-
-msgctxt "#30577"
-msgid "The ramp shows:"
-msgstr ""
-
-msgctxt "#30578"
-msgid "At 5% grey:"
-msgstr ""
-
-msgctxt "#30579"
-msgid "At 50% grey:"
-msgstr ""
-
-msgctxt "#30580"
-msgid "Red"
-msgstr ""
-
-msgctxt "#30581"
-msgid "Green"
-msgstr ""
-
-msgctxt "#30582"
-msgid "Blue"
-msgstr ""
-
-msgctxt "#30583"
-msgid "All match the bars below"
-msgstr ""
-
-msgctxt "#30584"
-msgid "Outer bars differ (Colour)"
-msgstr ""
-
-msgctxt "#30585"
-msgid "Cyan or magenta differ (Tint)"
-msgstr ""
-
-msgctxt "#30586"
-msgid "I did not use blue-only"
-msgstr ""
-
-msgctxt "#30587"
-msgid "A colour tint"
-msgstr ""
-
-msgctxt "#30588"
-msgid "The last steps merge"
-msgstr ""
-
-msgctxt "#30589"
-msgid "The hue changes along a row"
-msgstr ""
-
-msgctxt "#30590"
-msgid "Clouding"
-msgstr ""
-
-msgctxt "#30591"
-msgid "Dark corners"
-msgstr ""
-
-msgctxt "#30592"
-msgid "Vertical bands"
-msgstr ""
-
-msgctxt "#30593"
-msgid "Tinted areas"
+msgid "Colour space on Auto shows normal (BT.709) colours as they were made. White balance and colour management need a meter: leave them at their defaults. Local dimming, where present, is a matter of taste."
 msgstr ""
 
 msgctxt "#30600"
-msgid "Checks black and white levels on the path photos take (Kodi's picture viewer, kodiprism), which is not the video path tested by P01."
+msgid "the most accurate preset, closest to how films are mastered"
 msgstr ""
 
 msgctxt "#30601"
-msgid "Top row: steps 2 to 20 visible above black, step 1 at most faintly. Bottom row: every step up to 252 or higher distinct from the white below."
+msgid "keeps these changes on the Kodi input only"
 msgstr ""
 
 msgctxt "#30602"
-msgid "Set Brightness and Contrast with P01 first. If P01 is right and this image is not, something in the photo path changes the levels: no steps on black = crushed blacks, grey black = raised blacks."
+msgid "the room-light sensor changes brightness on its own"
 msgstr ""
 
 msgctxt "#30603"
-msgid "The first step you can see on black and the last step still distinct from white."
+msgid "reduces brightness to save energy"
 msgstr ""
 
 msgctxt "#30604"
-msgid "Look from your usual seat with the room as dark as usual. Do not change Brightness for this image alone: films would then be wrong."
+msgid "dims the picture when it moves"
 msgstr ""
 
 msgctxt "#30605"
-msgid "I01 levels: find the first step above black and the last step below white. Back closes the image."
+msgid "changes brightness with the room light"
+msgstr ""
+
+msgctxt "#30606"
+msgid "changes contrast with each scene and crushes shadow detail"
+msgstr ""
+
+msgctxt "#30607"
+msgid "makes normal (SDR) video look like HDR, changing brightness and gamma"
+msgstr ""
+
+msgctxt "#30608"
+msgid "boosts bright areas of normal (SDR) video"
+msgstr ""
+
+msgctxt "#30609"
+msgid "dims bright areas automatically"
 msgstr ""
 
 msgctxt "#30610"
-msgid "Checks whether photos reach the TV pixel for pixel or are scaled on the way, by Kodi, the photo server or the TV."
+msgid "smooths away fine detail"
 msgstr ""
 
 msgctxt "#30611"
-msgid "In the image that matches Kodi's interface resolution, the five grids are crisp black and white lines and the four border lines are all visible."
+msgid "smooths away fine detail"
 msgstr ""
 
 msgctxt "#30612"
-msgid "Kodi shows pictures at its interface resolution, not at the video resolution: with a 1920x1080 interface, I02 is reduced and I03 is shown pixel for pixel. Picture size on the TV: no overscan. Sharpness at the TV's neutral value avoids halos."
+msgid "smooths away fine detail"
 msgstr ""
 
 msgctxt "#30613"
-msgid "For I02 and I03: whether the grids are crisp, and how many border lines you see on the worst side."
+msgid "adds artificial sharpening to 4K sources"
 msgstr ""
 
 msgctxt "#30614"
-msgid "Grey or moire grids in the image larger than the interface are expected, not a fault. Pan and zoom effects in a slideshow move and blur the image: judge the image shown on its own."
+msgid "only for interlaced (1080i) sources; Kodi sends progressive video"
 msgstr ""
 
 msgctxt "#30615"
-msgid "I02/I03 resolution: crisp grids = pixel for pixel; grey or moire = scaled. Back closes the image."
+msgid "trades picture quality for low delay"
+msgstr ""
+
+msgctxt "#30616"
+msgid "motion interpolation creates the soap-opera effect"
+msgstr ""
+
+msgctxt "#30617"
+msgid "flickers the picture to reduce blur and makes it darker"
+msgstr ""
+
+msgctxt "#30618"
+msgid "must match the range the player sends"
+msgstr ""
+
+msgctxt "#30619"
+msgid "allows 4K at full colour on this HDMI input"
 msgstr ""
 
 msgctxt "#30620"
-msgid "Estimates by eye the overall gamma of the photo chain (viewer, player and TV), without instruments."
+msgid "shows every pixel without enlarging the picture"
 msgstr ""
 
 msgctxt "#30621"
-msgid "From a few metres, one square blends into its lined surround. Photos are made for sRGB (close to 2.2), so on a TV set up for photos the square that blends is near 2.2 or sRGB."
+msgid "sets light output only; adapt it to the room"
 msgstr ""
 
 msgctxt "#30622"
-msgid "If the square that blends is far from 2.2 or sRGB, change the TV's Gamma one step at a time and look again. Films in a dark room often use 2.4: photos then look darker than intended."
+msgid "sets black"
 msgstr ""
 
 msgctxt "#30623"
-msgid "The square that blends best, or the two squares it falls between."
+msgid "sets white"
 msgstr ""
 
 msgctxt "#30624"
-msgid "The lines must be crisp: use the image that matches Kodi's interface resolution (see I02 and I03). Dynamic contrast and light sensors change the result: prepare the TV first."
+msgid "edge enhancement; a 4K source needs none"
 msgstr ""
 
 msgctxt "#30625"
-msgid "I04/I05 gamma: step back until one square blends into its lines; that is the gamma. Back closes the image."
+msgid "sets saturation"
+msgstr ""
+
+msgctxt "#30626"
+msgid "sets the balance between red and green"
+msgstr ""
+
+msgctxt "#30627"
+msgid "shows only one colour channel, to judge Colour and Tint"
+msgstr ""
+
+msgctxt "#30628"
+msgid "sets the colour of white"
+msgstr ""
+
+msgctxt "#30629"
+msgid "sets how fast the picture rises from black"
 msgstr ""
 
 msgctxt "#30630"
-msgid "Checks colours for photos, and whether the viewer applies the colour profile stored in a picture."
+msgid "Auto follows the signal (BT.709 for normal video)"
 msgstr ""
 
 msgctxt "#30631"
-msgid "I06 and I07 look the same. Full colours without flat patches, natural skin tones, smooth ramps from dark to full colour."
+msgid "fine white point adjustment that needs a meter"
 msgstr ""
 
 msgctxt "#30632"
-msgid "If I07 looks duller than I06, the viewer ignores colour profiles: keep or export photos in sRGB. Colours too strong or tinted point to the TV's picture mode, colour tone and Colour and Tint."
-msgstr ""
-
-msgctxt "#30633"
-msgid "Whether I06 and I07 look the same, any colour that looks wrong and any ramp with visible bands."
-msgstr ""
-
-msgctxt "#30634"
-msgid "Compare the two images one right after the other. Vivid modes and wide colour settings make every colour look stronger: use the picture mode chosen in Prepare the TV."
-msgstr ""
-
-msgctxt "#30635"
-msgid "I06/I07 colour: the two images should look the same; I07 duller = colour profiles ignored. Back closes it."
-msgstr ""
-
-msgctxt "#30700"
-msgid "Sets the TV's Brightness (black level) with the PLUGE signal of ITU-R BT.814."
-msgstr ""
-
-msgctxt "#30701"
-msgid "In your usual viewing light: the +2% bars just visible, the -2% bars as black as the background, the bottom steps from about 18 upwards distinct from black."
-msgstr ""
-
-msgctxt "#30702"
-msgid "Raise Brightness until the -2% bars appear, then lower it until they just disappear while the +2% bars stay visible. If the -2% bars never appear (Kodi usually clips them, see P01), lower Brightness until 17 merges with black and stop while 20 is still visible."
-msgstr ""
-
-msgctxt "#30703"
-msgid "Your Brightness value and the first step you can see on the bottom row."
-msgstr ""
-
-msgctxt "#30704"
-msgid "Let the TV warm up for a few minutes and judge in the light you usually watch in. Brightness and Contrast interact slightly: check S03 afterwards."
-msgstr ""
-
-msgctxt "#30705"
-msgid "S02 PLUGE: +2% bars just visible, -2% bars invisible. Adjust Brightness. Back stops it."
-msgstr ""
-
-msgctxt "#30710"
-msgid "Sets Contrast (white level) and checks that no colour channel clips before white."
-msgstr ""
-
-msgctxt "#30711"
-msgid "In every row the bars from 216 to 234 stay distinct from the background of 235. The bars above white (240, 245, 254) usually look like the background, because Kodi clips them."
-msgstr ""
-
-msgctxt "#30712"
-msgid "Lower Contrast until every bar up to 234 is distinct in the grey row, then look at the red, green and blue rows: if one colour loses its bars earlier, lower Contrast a little more or try another colour tone."
-msgstr ""
-
-msgctxt "#30713"
-msgid "Your Contrast value and, for each row, the last bar still distinct from the background."
-msgstr ""
-
-msgctxt "#30714"
-msgid "Dynamic contrast and energy saving change the white level by themselves: turn them off first (Prepare the TV). Differences near 235 are small by design."
-msgstr ""
-
-msgctxt "#30715"
-msgid "S03 white clipping: bars up to 234 distinct in every row. Adjust Contrast. Back stops it."
-msgstr ""
-
-msgctxt "#30720"
-msgid "Checks Colour (saturation) and Tint with 75% colour bars and the TV's blue-only mode."
-msgstr ""
-
-msgctxt "#30721"
-msgid "With blue only on: grey, cyan, magenta and blue look equally bright and each matches the short bar below it. Without it: clean colours with no visible hue shift."
-msgstr ""
-
-msgctxt "#30722"
-msgid "In blue-only mode, adjust Colour until the outer bars (grey and blue) match their short bars, then Tint until cyan and magenta match theirs. Without a blue-only mode, keep Colour and Tint at the picture mode's default."
-msgstr ""
-
-msgctxt "#30723"
-msgid "Your Colour and Tint values, and whether the TV has a blue-only mode."
-msgstr ""
-
-msgctxt "#30724"
-msgid "Turn the blue-only mode off when done. Adjusting Colour and Tint by eye on normal bars usually makes colours worse, not better."
-msgstr ""
-
-msgctxt "#30725"
-msgid "S04 colour bars: in blue-only mode each bar matches the short bar below it. Back stops it."
-msgstr ""
-
-msgctxt "#30730"
-msgid "Shows the grey scale: even steps from black to white, near-black detail and a smooth ramp."
-msgstr ""
-
-msgctxt "#30731"
-msgid "Row 1: eleven clearly different, evenly spaced steps. Row 2: 1% steps visible from about 2% upwards. Ramp: smooth, with no bands and no colour tint."
-msgstr ""
-
-msgctxt "#30732"
-msgid "Near-black steps missing: Brightness (S02). Uneven steps: Gamma. Greys with a tint: Colour Tone (Warm is closest to the standard white). Bands in the ramp: turn off noise reduction and dynamic contrast."
-msgstr ""
-
-msgctxt "#30733"
-msgid "The first 1% step you can see, and whether the ramp shows bands or a tint."
-msgstr ""
-
-msgctxt "#30734"
-msgid "A very faint stepping in the ramp is normal with 8-bit video; strong bands or colours are not. Do not try to perfect the ramp with the gamma setting by eye."
-msgstr ""
-
-msgctxt "#30735"
-msgid "S07 grey: even steps, near black from 2%, smooth ramp with no bands or tint. Back stops it."
-msgstr ""
-
-msgctxt "#30740"
-msgid "Checks that colours do not clip or bunch up as saturation increases."
-msgstr ""
-
-msgctxt "#30741"
-msgid "In every row the eight steps are all different, from pale to full colour, evenly spaced, with no change of hue along the row."
-msgstr ""
-
-msgctxt "#30742"
-msgid "Steps merging at the saturated end: lower Colour or use a less vivid picture mode. Hue changing along a row: Tint, or the TV's colour space setting."
-msgstr ""
-
-msgctxt "#30743"
-msgid "The rows where the last steps merge, and any change of hue."
-msgstr ""
-
-msgctxt "#30744"
-msgid "The 95% and 100% steps are close by design: judge merging from 80% up. Vivid modes stretch colours and hide the problem."
-msgstr ""
-
-msgctxt "#30745"
-msgid "S08 saturation: eight different steps in every row, no hue change. Back stops it."
-msgstr ""
-
-msgctxt "#30750"
-msgid "Shows how even the panel is: 5 seconds of dark grey (5%), then 5 seconds of mid grey (50%)."
-msgstr ""
-
-msgctxt "#30751"
-msgid "An even grey over the whole screen. Slightly darker corners and light clouding are common on LCD TVs such as the Samsung."
-msgstr ""
-
-msgctxt "#30752"
-msgid "Nothing to adjust: uniformity belongs to the panel. Local dimming changes the dark field: note the setting you use."
-msgstr ""
-
-msgctxt "#30753"
-msgid "Clouding, dark corners, vertical bands or tinted areas, at 5% and at 50%."
-msgstr ""
-
-msgctxt "#30754"
-msgid "Look from your seat in a dark room, a few seconds after each change. Phone photos exaggerate non-uniformity."
-msgstr ""
-
-msgctxt "#30755"
-msgid "S09 uniformity: 5 s dark grey, then 5 s mid grey. Look for clouding and bands. Back stops it."
-msgstr ""
-
-msgctxt "#30760"
-msgid "Estimates the TV's gamma for video by eye. Films and TV are made for ITU-R BT.1886, about 2.4 in a dark room."
-msgstr ""
-
-msgctxt "#30761"
-msgid "From a few metres, the square near 2.4 blends into its lined surround; 2.2 is also common in a brighter room."
-msgstr ""
-
-msgctxt "#30762"
-msgid "If the square that blends is far from 2.2-2.4, change the TV's Gamma one step at a time and look again."
-msgstr ""
-
-msgctxt "#30763"
-msgid "The square that blends best and the TV's Gamma setting."
-msgstr ""
-
-msgctxt "#30764"
-msgid "The lines must be crisp: Kodi must output 3840x2160 (P02 crisp). Sharpness and noise reduction blur them. Step back rather than staring."
-msgstr ""
-
-msgctxt "#30765"
-msgid "S11 gamma: step back until one square blends into its lines; video is made for about 2.4."
-msgstr ""
-
-msgctxt "#30770"
-msgid "Are the +2% bars visible?"
-msgstr ""
-
-msgctxt "#30771"
-msgid "Did the TV switch to HDR (HDR badge or HDR picture mode)?"
-msgstr ""
-
-msgctxt "#30772"
-msgid "The last patch still distinct (cd/m²)"
-msgstr ""
-
-msgctxt "#30773"
-msgid "Do the steps merge before 1000 cd/m²?"
-msgstr ""
-
-msgctxt "#30774"
-msgid "Which columns look the same?"
-msgstr ""
-
-msgctxt "#30775"
-msgid "Which colour rows stop changing before the grey row?"
-msgstr ""
-
-msgctxt "#30780"
-msgid "Yes, near black"
-msgstr ""
-
-msgctxt "#30781"
-msgid "Yes, in the highlights"
-msgstr ""
-
-msgctxt "#30782"
-msgid "BT.709 and P3"
-msgstr ""
-
-msgctxt "#30783"
-msgid "P3 and BT.2020"
-msgstr ""
-
-msgctxt "#30784"
-msgid "BT.709 already looks over-saturated"
-msgstr ""
-
-msgctxt "#30800"
-msgid "Checks black in HDR: whether the TV shows the darkest PQ levels without crushing or lifting them."
-msgstr ""
-
-msgctxt "#30801"
-msgid "The +2% bars (80) just visible, the -2% bars (48) invisible; the bottom steps visible from about 68-70 in a dark room. Many TVs crush the first HDR steps: that is a limit of the TV, not of Kodi."
-msgstr ""
-
-msgctxt "#30802"
-msgid "Most TVs fix black in HDR. Change Brightness only if the +2% bars are invisible (raise it) or the -2% bars visible (lower it), one step at a time. On Samsung TVs the ST.2084 level and HDR+ Mode also change near black: keep HDR+ Mode off."
-msgstr ""
-
-msgctxt "#30803"
-msgid "The first visible step on the bottom row and whether the +2% bars are visible."
-msgstr ""
-
-msgctxt "#30804"
-msgid "Play P04 first: the TV must switch to HDR, otherwise this is not an HDR test. HDR picture settings are separate from SDR on most TVs: the values from S02 do not carry over."
-msgstr ""
-
-msgctxt "#30805"
-msgid "H02 HDR PLUGE: +2% bars just visible, -2% invisible. The TV must be in HDR mode."
-msgstr ""
-
-msgctxt "#30810"
-msgid "Shows where the TV clips or rolls off highlights, and how it reacts to HDR metadata: three files declaring content up to 1000, 4000 or 10000 cd/m²."
-msgstr ""
-
-msgctxt "#30811"
-msgid "Patches distinct up to about the TV's peak brightness, merging above it. With 1000 metadata many TVs keep patches distinct nearly up to their peak; with 4000 or 10000 they often roll off earlier. LCD TVs in this class reach a few hundred cd/m²."
-msgstr ""
-
-msgctxt "#30812"
-msgid "Usually nothing to adjust: tone mapping belongs to the TV. If even the 100-400 patches merge, Contrast or the ST.2084 level may be too high, or a dynamic mode is on."
-msgstr ""
-
-msgctxt "#30813"
-msgid "For each metadata version, the last patch still distinct from the next one."
-msgstr ""
-
-msgctxt "#30814"
-msgid "Large bright areas make the TV limit its brightness: compare the three files one after the other, from the same seat, after a few seconds on each."
-msgstr ""
-
-msgctxt "#30815"
-msgid "H04 highlights: find the last distinct patch, then compare the 1000/4000/10000 versions."
-msgstr ""
-
-msgctxt "#30820"
-msgid "Shows the PQ grey scale: steps in cd/m² from near black to 1000 cd/m², and a smooth ramp."
-msgstr ""
-
-msgctxt "#30821"
-msgid "Every step different from its neighbours up to the TV's peak; above it they merge (see H04). The ramp smooth, with no bands and no tint."
-msgstr ""
-
-msgctxt "#30822"
-msgid "Bands or a tint in the ramp: turn off noise reduction and dynamic contrast, and check with P04 that Kodi outputs 3840x2160 at 24 Hz."
-msgstr ""
-
-msgctxt "#30823"
-msgid "Steps that merge, and bands or a tint in the ramp."
-msgstr ""
-
-msgctxt "#30824"
-msgid "Faint stepping in a 10-bit ramp is normal; strong bands are not. Do not change Gamma to fix the ramp by eye."
-msgstr ""
-
-msgctxt "#30825"
-msgid "H06 PQ grey: distinct steps up to the TV's peak, smooth ramp without bands or tint."
-msgstr ""
-
-msgctxt "#30830"
-msgid "Checks how the TV handles wide colour: the same colours with BT.709, P3 and BT.2020 primaries inside the HDR signal."
-msgstr ""
-
-msgctxt "#30831"
-msgid "Saturation grows from the BT.709 column to P3 and BT.2020 until the TV's limit: where two columns look the same, the TV has reached its gamut. The hue stays the same along each row."
-msgstr ""
-
-msgctxt "#30832"
-msgid "Colour Space on Auto keeps BT.709 colours correct. If the BT.709 column already looks over-saturated, the TV is stretching colours: try Auto or another picture mode."
-msgstr ""
-
-msgctxt "#30833"
-msgid "Rows where two columns look identical, and any change of hue."
-msgstr ""
-
-msgctxt "#30834"
-msgid "Compare columns in the same row, not rows with each other. Vivid modes stretch every colour and hide the limit."
-msgstr ""
-
-msgctxt "#30835"
-msgid "H07 gamut: saturation grows BT.709 -> P3 -> BT.2020 until the TV's limit. Back stops it."
-msgstr ""
-
-msgctxt "#30840"
-msgid "Shows where each colour channel clips or rolls off in HDR, compared with grey."
-msgstr ""
-
-msgctxt "#30841"
-msgid "In every row the steps stay distinct up to about the TV's peak, and red, green and blue stop changing near the same patch as grey. A colour that merges much earlier shifts bright colours such as skies and skin highlights."
-msgstr ""
-
-msgctxt "#30842"
-msgid "Usually nothing to adjust: tone mapping is done by the TV. Colour Space on Auto and HDR+ Mode off avoid extra processing."
-msgstr ""
-
-msgctxt "#30843"
-msgid "For each row, the last distinct step."
-msgstr ""
-
-msgctxt "#30844"
-msgid "Bright patches make the TV limit its brightness: compare where each row stops changing, not how bright the rows look."
-msgstr ""
-
-msgctxt "#30845"
-msgid "H09 per colour: compare where each row stops changing with where the grey row stops."
+msgid "deeper blacks in dark scenes, may add halos around bright objects"
 msgstr ""

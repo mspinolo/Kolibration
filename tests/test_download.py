@@ -11,43 +11,39 @@ def listdir():
 
 def test_missing_pack_asks_before_downloading():
     s.YESNO["value"] = False
-    s.run("?action=pattern&id=P01", handle=-1)
+    s.show("P01")
     assert s.LOG["yesno"] == [s.L("pack_missing")]
     assert s.SERVER["requests"] == [] and s.LOG["played"] == [] and listdir() == []
 
 
 def test_accepted_download_then_plays():
-    s.run("?action=play&id=P01", handle=-1)
+    s.show("P01")
     assert s.SERVER["requests"][0] == "SHA256SUMS"
     assert sorted(s.SERVER["requests"][1:]) == sorted(s.NAMES)
     assert listdir() == sorted(s.NAMES + ["SHA256SUMS"])
     for name in s.NAMES:
         with open(os.path.join(s.pack_dir(), name), "rb") as fh:
             assert fh.read() == s.FILES[name]
-    assert (("info", s.L("download_ok", 5))) in s.LOG["notes"]
+    assert (("info", s.L("download_ok", 2))) in s.LOG["notes"]
     assert s.LOG["played"] and s.LOG["builtin"] == []
+    assert s.SERVER["requests"].count("SHA256SUMS") == 1, "only the probe pack is needed for this step"
 
 
 def test_progress_dialog():
     s.run("?action=download", handle=-1)
     first = s.LOG["progress"][:s.LOG["progress"].index(("close",)) + 1]
-    rest = s.LOG["progress"][len(first):]
-    sdr = rest[:rest.index(("close",)) + 1]
-    rest = rest[len(sdr):]
-    hdr = rest[:rest.index(("close",)) + 1]
-    second = rest[len(hdr):]
-    assert [p[2] for p in hdr if p[0] == "update"][0] == s.L("download_file", 1, 7, s.HDR_NAMES[0])
-    assert [p[2] for p in sdr if p[0] == "update"][0] == s.L("download_file", 1, 7, s.SDR_NAMES[0])
+    sdr = s.LOG["progress"][len(first):]
     ups = [p for p in first if p[0] == "update"]
     assert first[0] == ("create", s.L("downloading")) and first[-1] == ("close",)
-    assert [u[1] for u in ups] == [0, 20, 40, 60, 80]
-    assert ups[0][2] == s.L("download_file", 1, 5, s.NAMES[0])
-    assert second[0] == ("create", s.L("downloading")) and second[-1] == ("close",), "then the test images"
-    assert [p[2] for p in second if p[0] == "update"][0] == s.L("download_file", 1, 7, s.IMAGE_NAMES[0])
+    assert [u[1] for u in ups] == [0, 50]
+    assert ups[0][2] == s.L("download_file", 1, 2, s.NAMES[0])
+    assert sdr[0] == ("create", s.L("downloading")) and sdr[-1] == ("close",), "then the calibration patterns"
+    assert [p[2] for p in sdr if p[0] == "update"][0] == s.L("download_file", 1, 5, s.SDR_NAMES[0])
+    assert ("info", s.L("download_all_ok", 7)) in s.LOG["notes"]
 
 
 def test_cancel_keeps_the_folder_incomplete():
-    s.PROGRESS["cancel_after"] = 2
+    s.PROGRESS["cancel_after"] = 1  # before the second of the two probe files
     s.run("?action=download", handle=-1)
     assert s.errors() == [s.L("err_cancelled")]
     assert "SHA256SUMS" not in listdir(), "an incomplete folder never has SHA256SUMS"
@@ -69,7 +65,7 @@ def test_truncated_transfer_fails():
 
 
 def test_http_error():
-    s.SERVER["mode"]["P04_hdr10_levels_2160p.mp4"] = "404"
+    s.SERVER["mode"]["P02_sdr_geometry_2160p.mp4"] = "404"
     s.run("?action=download", handle=-1)
     assert s.errors()[0].startswith(s.L("err_network", "")[:10]) and "404" in s.errors()[0]
 
@@ -88,9 +84,9 @@ def test_timeout():
 
 
 def test_server_without_a_needed_file():
-    del s.SERVER["files"]["P03_sdr_geometry_1080p.mp4"]
+    del s.SERVER["files"]["P02_sdr_geometry_2160p.mp4"]
     s.run("?action=download", handle=-1)
-    assert s.errors() == [s.L("err_not_offered", "P03_sdr_geometry_1080p.mp4")]
+    assert s.errors() == [s.L("err_not_offered", "P02_sdr_geometry_2160p.mp4")]
     assert s.SERVER["requests"] == ["SHA256SUMS"], "nothing downloaded when the list is incomplete"
 
 
@@ -134,9 +130,9 @@ def test_cancelled_update_leaves_no_stale_sums():
     """A pack updated on the server, update cancelled halfway: the folder must not claim to be complete."""
     s.install_pack(s.pack_dir())
     s.SERVER["files"] = {n: data + b" v2" for n, data in s.FILES.items()}
-    s.PROGRESS["cancel_after"] = 2
+    s.PROGRESS["cancel_after"] = 1  # before the second of the two probe files
     s.run("?action=download", handle=-1)
     assert s.errors() == [s.L("err_cancelled")]
     assert "SHA256SUMS" not in listdir(), "old SHA256SUMS removed as soon as the update starts"
     from resources.lib import packs
-    assert packs.status(s.pack_dir(), s.NAMES) == (0, 5)
+    assert packs.status(s.pack_dir(), s.NAMES) == (0, 2)

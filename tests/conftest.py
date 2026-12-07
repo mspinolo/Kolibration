@@ -20,20 +20,16 @@ def clean_state():
     import support as s
     from resources.lib import hdmi
     s.SETTINGS.clear()
-    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL, image_pack_url=s.IMAGE_SERVER_URL,
-                      sdr_pack_url=s.SDR_SERVER_URL, hdr_pack_url=s.HDR_SERVER_URL)
+    s.SETTINGS.update(kodi_mocks.DEFAULT_SETTINGS, pack_url=s.SERVER_URL, sdr_pack_url=s.SDR_SERVER_URL)
     for k in s.LOG:
         s.LOG[k].clear()
     s.YESNO["value"] = True
     del s.ANSWERS[:]
-    for name in ("results.json", "results.txt"):
-        if os.path.exists(os.path.join(s.PROFILE, name)):
-            os.remove(os.path.join(s.PROFILE, name))
     s.PROGRESS.update(cancel_after=None, updates=0)
     s.PLAYER.update({"start_after": 1, "checks": 0, "playing": False, "file": None, "time": 0.0, "total": 0.0,
-                     "stops": 0, "seeks": [], "raise": False})
+                     "stops": 0, "seeks": [], "raise": False, "plays_for": 3, "played_checks": 0})
     s.MONITOR.update(abort=False, waits=0, ticks=None, hook=None)
-    s.COND.update(fullscreen=True, slideshow=False)
+    s.COND.update(fullscreen=True)
     s.WINDOW.clear()
     s.KODI_SETTINGS.clear()
     s.KODI_SETTINGS.update({k: (list(v) if isinstance(v, list) else v)

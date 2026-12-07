@@ -4,6 +4,33 @@ Results of playing the generated patterns on real hardware. Automated checks
 (Check 1–3) are in each pattern set's `REPORT.md`; this file records what
 happens after the file leaves the generator: Kodi, the HDMI link and the TV.
 
+## 0.6.0 — SDR setup on the Samsung The Frame 2019
+
+For each step of *Set up my TV*: is the menu path right, is the recommended value available, does the
+pattern show what the step says? Write the value you end up with.
+
+| Step | Menu path right? | Value chosen | Pattern as described? | Notes |
+|---|---|---|---|---|
+| 1 Picture mode | | | — | |
+| 2 Automatic adjustments off | | | — | |
+| 3 Picture processing off | | | — | |
+| 4 Motion | | | — | |
+| 5 Black and white range (P01) | | HDMI Black Level = | | |
+| 6 Picture size (P02) | | | | |
+| 7 Backlight (S07) | | | | |
+| 8 Brightness (S02) | | | | |
+| 9 Contrast (S03) | | | | |
+| 10 Sharpness (P02) | | | | |
+| 11 Colour and Tint (S04) | | | | |
+| 12 Colour tone (S07) | | | | |
+| 13 Gamma (S11) | | | | |
+| 14 Last settings | | | — | |
+
+Add-on behaviour: does the setup come back after Back on each pattern? Do patterns loop? Does Kodi's menu
+look normal after leaving a pattern?
+
+The sections below are from the earlier test-based versions (0.1-0.5) and stay for reference.
+
 ## Phase 1 — probe set on the Samsung The Frame 2019
 
 ### Setup

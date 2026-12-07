@@ -3,6 +3,27 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.6.0] - 2026-12-07
+### Changed
+- The add-on is now a simple TV setup instead of a series of tests with a report. *Set up my TV* walks
+  through every picture setting in order: picture mode; automatic adjustments off (room-light sensor,
+  energy saving, dynamic contrast, HDR+ Mode...); processing off (noise reduction, Film Mode...); motion;
+  HDMI black level (P01); picture size (P02); backlight; brightness (PLUGE S02); contrast (S03); sharpness
+  (P02); colour and tint (S04 with blue-only mode); colour tone (S07); gamma (S11); colour space, white
+  balance and local dimming. Each step shows where the setting is on the TV, the value to start from and
+  why, and plays its pattern with a one-line hint; Back returns to the step. *TV settings one by one*
+  opens a single step.
+- TV profiles rewritten with recommended values: Samsung The Frame 2019 (from a 2019 Samsung e-Manual of
+  the same platform and Samsung support pages), LG OLED G6 2026 (menu names of the 2025-2026 LG OLEDs),
+  generic TV. None is confirmed on the TV yet.
+- Only the patterns the setup uses are downloaded: P01 and P02 from the probe pack, S02, S03, S04, S07 and
+  S11 from the SDR pack.
+### Removed
+- The probe, Phase 2 SDR and HDR10 and photo/slideshow menus, the questions after each pattern, *Results*
+  and the *Ask what you saw* setting; the separate *Where to find the TV settings* page and the TV
+  preparation checklist (both are now setup steps). The HDR10 and image packs are still generated and
+  published for later use.
+
 ## [0.5.1] - 2026-12-07
 ### Fixed
 - Pressing Back on the first question after a pattern or image saved an entry with every answer "not
