@@ -58,3 +58,21 @@ def test_questions_after_an_hdr_pattern():
 def test_support_lists_the_hdr_pack():
     s.run("?action=support", handle=-1)
     assert s.L("hdr_pack_status", s.L("files_verified", 0, 7)) in s.LOG["text"][0][1]
+
+
+def test_support_lists_every_pack_folder():
+    folders = {}
+    for key in ("local_folder", "local_sdr_folder", "local_hdr_folder", "local_image_folder"):
+        folders[key] = tempfile.mkdtemp(prefix="kolibration-%s-" % key)
+    s.SETTINGS.update(pattern_source="1", **folders)
+    s.run("?action=support", handle=-1)
+    body = s.LOG["text"][0][1]
+    for f in folders.values():
+        assert "    " + s.L("pattern_folder", f) in body
+
+
+def test_download_stops_at_the_first_failing_pack():
+    s.SERVER["mode"]["H07_hdr10_gamut_2160p.mp4"] = "404"
+    s.run("?action=download", handle=-1)
+    assert s.errors() and not any(m == s.L("download_all_ok", 26) for _, m in s.LOG["notes"])
+    assert not any(n.startswith("I0") for n in s.SERVER["requests"]), "the image pack is not attempted"

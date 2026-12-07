@@ -12,7 +12,7 @@ an LG OLED48G66LS (G6 2026) will follow. The repository and the add-on are **Eng
 writes in Italian.
 
 ## Current status (keep this section honest and up to date)
-- Add-on **0.4.0** (Phase 1: five probe patterns, TV preparation, structured instructions, results with
+- Add-on **0.5.1** (Phase 1: five probe patterns, TV preparation, structured instructions, results with
   questions and HDMI capture; 0.3.0: seven test images for photos and slideshows in Kodi's picture viewer;
   0.4.0: seven Phase 2 SDR calibration patterns S02-S11; 0.5.0: seven HDR10 patterns H02-H09),
   repository add-on `repository.kolibration` **1.0.0**. Licence GPL-3.0.
@@ -22,7 +22,7 @@ writes in Italian.
   only if their exact values can be sourced.
 - Verified in automation: add-on tests with simulated `xbmc*` modules and a fake pattern server (pytest,
   `tests/`), Hypothesis properties, static checks, tests against the unpacked zip, coverage ≥ 95 %,
-  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0, 14 on 0.3.0's image features, 5 + 6 on 0.4.0, 5 + 5 on 0.5.0, all caught, see knowledge.md §4).
+  pyflakes, mypy+Kodistubs; mutation checks (17 injected bugs on 0.2.0, 14 on 0.3.0's image features, 5 + 6 on 0.4.0, 5 + 5 on 0.5.0, 6 on 0.5.1, all caught, see knowledge.md §4).
 - Pattern generator (`tools/patterngen`): triple check passes for the probe, SDR, HDR and image sets (see
   its README); `repo.yml` publishes them under `packs/probe/`, `packs/sdr/`, `packs/hdr/`, `packs/images/`.
 - `kodi-addon-checker` needs internet (official add-on lists): it runs in CI only. Check the CI result

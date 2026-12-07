@@ -3,6 +3,25 @@
 All notable changes to the Kolibration add-on (`plugin.video.kolibration`) are recorded here.
 The repository add-on (`repository.kolibration`) has its own version in its `addon.xml`.
 
+## [0.5.1] - 2026-12-07
+### Fixed
+- Pressing Back on the first question after a pattern or image saved an entry with every answer "not
+  answered", which replaced the earlier real answers in *Results* (only the latest entry per pattern is
+  shown). Now nothing is recorded and the other questions are not asked; Back on a later question still
+  records that one as not answered.
+- `results.txt` contained Kodi's `[B]...[/B]` markup; it is now plain text.
+- H04: the answer list missed five patch values (1100, 1300, 1400, 3000, 6000 cd/m²). S02: the answer
+  "16" (the black background itself) is gone. P04 writes cd/m² like the other patterns.
+- Settings named after the old single pack: now *Probe / SDR / HDR pattern folder and address* and *Test
+  image folder and address*; the *Phase 1* category is *Results*; folder errors no longer speak of "the
+  pattern folder"; P02 refers to *Support info* for the HDMI mode.
+- *Support info* shows the folder of every pack, not only the probe folder (useful with local folders).
+- *Download or update all the pattern packs*: one notification at the end instead of one per pack; with
+  local folders it says there is nothing to download.
+- Pattern generator: the verification report stated "tolerance 0 in this set" also for the HDR set (H06
+  ramp ±1) and described video decoders in the image report; the manifest labelled I07 as sRGB and left out
+  the chroma of colour regions; Check 2 leaked a file handle per pattern.
+
 ## [0.5.0] - 2026-12-06
 ### Added
 - *Phase 2: HDR10 calibration patterns* (3840x2160, 23.976 fps, BT.2020, PQ, 10 bit, HEVC Main10 with

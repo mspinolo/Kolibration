@@ -22,8 +22,8 @@ HDR10 calibration patterns, and test images for photos and slideshows. See the [
    *Unknown sources* in *Settings > System > Add-ons*.
 3. *Settings > Add-ons > Install from repository > Kolibration repository > Video add-ons > Kolibration > Install*.
 
-The add-on downloads its test patterns (about 6 MB) and test images (about 0.5 MB) from the same repository
-the first time you use them, and verifies every file with SHA-256. Alternatively, choose *Local or network
+The add-on downloads its test patterns (four packs, about 15 MB in all) from the same repository the
+first time you use them, and verifies every file with SHA-256. Alternatively, choose *Local or network
 folder* in the settings and point it to folders holding the packs with their `SHA256SUMS` files.
 
 **Alternative: a single zip** from the [Releases](https://github.com/mspinolo/Kolibration/releases) page with

@@ -275,3 +275,19 @@ def test_addon_xml_passes_the_checker_schema_validation():
         report = Report(os.path.basename(folder))
         sv.schemas(report, ET.parse(os.path.join(folder, "addon.xml")).getroot(), "omega")
         assert report.problem_count == 0, "%s/addon.xml fails the Omega schemas (see the printed errors)" % folder
+
+
+def test_highlight_answers_cover_every_patch():
+    """The H04 answer list offers every patch value the pattern shows from 300 cd/m² up."""
+    src = open(os.path.join(ROOT, "tools", "patterngen", "kolibration_patterngen", "hdr.py"), encoding="utf-8").read()
+    block = src[src.index("HIGHLIGHT_ROWS = "):src.index("METADATA_PEAKS")]
+    patches = sorted(int(v) for v in re.findall(r"\d+", block) if int(v) >= 300)
+    for p in hdr["patterns"]:
+        if p["id"].startswith("H04"):
+            offered = [int(o["value"]) for o in p["questions"][0]["options"] if "value" in o]
+            assert offered == patches, p["id"]
+
+
+def test_no_answer_offers_the_background_itself():
+    s02 = [p for p in sdr["patterns"] if p["id"] == "S02"][0]
+    assert "16" not in [o.get("value") for o in s02["questions"][0]["options"]], "16 is the black background"

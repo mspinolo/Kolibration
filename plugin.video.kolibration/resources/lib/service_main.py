@@ -2,7 +2,7 @@
 """Kolibration service: runs the pattern guard (see guard.py) while Kodi is running.
 
 Besides looping and stopping patterns, it records the real HDMI mode while a pattern plays and,
-when the pattern stops, asks what the user saw (Phase 1 results, see results.py).
+when the pattern stops or the image is closed, asks what the user saw (Results, see results.py).
 """
 import os
 import time
@@ -43,10 +43,11 @@ def setting_int(addon, key, default):
 
 
 def ask(addon, T, pattern):
-    """Ask the pattern's questions; returns [(question text, answer text)]."""
+    """Ask the pattern's questions; returns [(question text, answer text)], or None when the user
+    dismisses the first question (Back): nothing is recorded then, and earlier results stay as they are."""
     dialog = xbmcgui.Dialog()
     heading = T.title(pattern)
-    answers = []
+    answers = []  # type: list
     for q in pattern.get("questions", []):
         text = addon.getLocalizedString(q["text"])
         labels = [T.option_label(o) for o in q["options"]]
@@ -56,6 +57,8 @@ def ask(addon, T, pattern):
         else:
             idx = dialog.select("%s - %s" % (heading, text), labels)
             chosen = None if idx < 0 else [idx]
+        if chosen is None and not answers:
+            return None
         answers.append((text, T.answer_text(q, chosen)))
     return answers
 
@@ -65,6 +68,9 @@ def record(addon, T, path, hdmi_text, clock):
     if pattern is None or addon.getSetting("ask_questions") == "false":
         return None
     answers = ask(addon, T, pattern)
+    if not answers:
+        log("questions for %s dismissed: nothing recorded" % pattern["id"])
+        return None
     findings = kodi_check.evaluate(kodi_check.read(xbmc.executeJSONRPC))
     tv = catalog.tv_profile(setting_int(addon, "tv_profile", 0))["name"]
     folder = xbmcvfs.translatePath(addon.getAddonInfo("profile"))

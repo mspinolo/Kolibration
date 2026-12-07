@@ -16,7 +16,7 @@ import numpy as np
 
 from . import checks
 from .encode import encode
-from .images import ImagePattern, check_png
+from .images import P3_NAME, ImagePattern, check_png
 from .patterns import SETS
 
 IMAGES_ZIP = "Kolibration-images.zip"
@@ -75,7 +75,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
             "fps": f"{p.fmt.fps.numerator}/{p.fmt.fps.denominator}",
             "keyframe_interval": p.gop,
             "regions": [{"name": r.name, "kind": r.kind, "rect": [r.x0, r.y0, r.x1, r.y1],
-                         "tolerance": r.tolerance, "luma": r.luma}
+                         "tolerance": r.tolerance, "luma": r.luma, "cb": r.cb, "cr": r.cr}
                         for r in p.states[0].regions],
             "notes": p.notes,
         })
@@ -96,7 +96,7 @@ def _generate_images(args, out: Path, items) -> int:
             (out / ip.filename).write_bytes(data)
             info = zipfile.ZipInfo("Kolibration-images/" + ip.filename, date_time=(2026, 1, 1, 0, 0, 0))
             zf.writestr(info, data)
-            manifest.append({"id": ip.pattern_id, "title": ip.title, "file": ip.filename, "format": "png-srgb",
+            manifest.append({"id": ip.pattern_id, "title": ip.title, "file": ip.filename, "format": "png-display-p3" if ip.icc_name == P3_NAME else "png-srgb",
                              "width": ip.rgb.shape[1], "height": ip.rgb.shape[0], "bits": 8, "icc": ip.icc_name,
                              "notes": ip.notes})
             print(f"generated {ip.filename}", flush=True)
@@ -193,19 +193,32 @@ def _write_report_md(out: Path, check1: dict, report: dict) -> None:
     if report.get("zip_matches_files") is not None:
         lines += ["", f"- `{IMAGES_ZIP}` contains exactly the checked files: "
                       f"**{'yes' if report['zip_matches_files'] else 'NO'}**"]
-    lines += [
-        "",
-        "Check 2 decodes every frame with FFmpeg and with an independent decoder (openh264 for",
-        "H.264, libde265 C path for HEVC), requires both outputs to be bit-identical, for HEVC",
-        "also requires every decoded picture to match the encoder's MD5 picture-hash SEI, and",
-        "compares every measured pixel with the reference frames:",
-        "zero tolerance for flat level regions, explicit tolerance (0 in this set) for fine detail.",
-        "Check 3 verifies container/stream metadata (ffprobe, MediaInfo), hardware-friendly",
-        "profile and level, keyframe count and, for HDR10, the ST 2086 and MaxCLL/MaxFALL SEI",
-        "messages in front of every keyframe. Full details: `report.json`.",
-        "",
-    ]
-    (out / "REPORT.md").write_text("\n".join(lines))
+    if report.get("zip_matches_files") is not None:  # image set
+        lines += [
+            "",
+            "Check 2 decodes every PNG with Pillow and with FFmpeg and requires every pixel of both to",
+            "equal the reference image. Check 3 reads the PNG structure: size, 8-bit RGB, chunk CRCs,",
+            "exactly one iCCP chunk equal to the expected profile, no gAMA/cHRM/sRGB/text/time chunks.",
+            "Full details: `report.json`.",
+        ]
+    else:
+        tolerances = sorted({(m["id"], r["name"], r["tolerance"]) for m in manifest.values()
+                             for r in m.get("regions", []) if r["tolerance"]})
+        detail = ("explicit tolerance for fine detail, 0 in this set" if not tolerances else
+                  "explicit tolerance for fine detail: " + ", ".join(f"{i} `{n}` ±{t}" for i, n, t in tolerances)
+                  + ", 0 elsewhere")
+        lines += [
+            "",
+            "Check 2 decodes every frame with FFmpeg and with an independent decoder (openh264 for",
+            "H.264, libde265 C path for HEVC), requires both outputs to be bit-identical, for HEVC",
+            "also requires every decoded picture to match the encoder's MD5 picture-hash SEI, and",
+            "compares every measured pixel (luma and chroma) with the reference frames:",
+            f"zero tolerance for flat level regions, {detail}.",
+            "Check 3 verifies container/stream metadata (ffprobe, MediaInfo), hardware-friendly",
+            "profile and level, keyframe count and, for HDR10, the ST 2086 and MaxCLL/MaxFALL SEI",
+            "messages in front of every keyframe. Full details: `report.json`.",
+        ]
+    (out / "REPORT.md").write_text("\n".join(lines) + "\n")
 
 
 def cmd_verify(args: argparse.Namespace) -> int:

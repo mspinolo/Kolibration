@@ -154,7 +154,8 @@ def test_download_action_gets_both_packs():
     assert os.path.isfile(os.path.join(s.image_dir(), "SHA256SUMS"))
     assert os.path.isfile(os.path.join(s.sdr_dir(), "SHA256SUMS"))
     assert os.path.isfile(os.path.join(s.hdr_dir(), "SHA256SUMS"))
-    assert [m for icon, m in s.LOG["notes"] if icon == "info"] == [s.L("download_ok", n) for n in (5, 7, 7, 7)]
+    assert [m for icon, m in s.LOG["notes"] if icon == "info"] == [s.L("download_all_ok", 5 + 7 + 7 + 7)]
+    assert len([p for p in s.LOG["progress"] if p == ("close",)]) == 4, "one progress dialog per pack"
 
 
 def test_download_stops_after_a_failure():

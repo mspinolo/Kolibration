@@ -117,10 +117,10 @@ def test_settings_button_downloads():
     assert listdir() == sorted(s.NAMES + ["SHA256SUMS"])
 
 
-def test_download_action_in_local_mode_only_reports_the_folder():
+def test_download_action_in_local_mode_downloads_nothing():
     s.SETTINGS.update(pattern_source="1", local_folder="/somewhere")
     s.run("?action=download", handle=-1)
-    assert s.SERVER["requests"] == [] and s.LOG["notes"] == [("info", s.L("pattern_folder", "/somewhere"))]
+    assert s.SERVER["requests"] == [] and s.LOG["notes"] == [("info", s.L("local_no_download"))]
 
 
 def test_written_sums_match_the_files():

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Phase 1 results: what the user saw for each pattern, the HDMI mode recorded while it played,
+"""Results: what the user saw for each pattern or test image, the HDMI mode recorded while it played,
 and the Kodi settings at that time. Stored as JSON (results.json) plus a readable copy
 (results.txt) in the add-on's data folder, so the owner can pass the text on."""
 import json
 import os
+import re
 
 JSON, TEXT = "results.json", "results.txt"
 KEEP = 200  # newest entries kept
@@ -29,7 +30,12 @@ def save(folder, entries, summary_text):
     if not os.path.isdir(folder):
         os.makedirs(folder)
     _write(os.path.join(folder, JSON), json.dumps(entries[-KEEP:], indent=1, ensure_ascii=False))
-    _write(os.path.join(folder, TEXT), summary_text + "\n")
+    _write(os.path.join(folder, TEXT), plain(summary_text) + "\n")
+
+
+def plain(text):
+    """Kodi label markup ([B]...[/B], [I], [COLOR ...]) removed: results.txt is passed on as plain text."""
+    return re.sub(r"\[/?(?:B|I|COLOR[^\]]*)\]", "", text)
 
 
 def clear(folder):

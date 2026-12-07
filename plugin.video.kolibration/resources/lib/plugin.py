@@ -90,7 +90,8 @@ class Plugin(object):
             return L("err_local_hash", err.detail) if local else L("err_hash", err.detail)
         return str(err)
 
-    def download(self, pack=None):
+    def download(self, pack=None, announce=True):
+        """Download and verify a pack; the number of files, or 0 on failure (already reported)."""
         pack = pack or catalog.probe()
         names = [p["file"] for p in pack["patterns"]]
         url = s(PACK_SETTINGS[pack["pack"]][0])
@@ -109,9 +110,21 @@ class Plugin(object):
         except packs.PackError as err:
             dialog.close()
             notify(self.pack_message(err))
-            return False
+            return 0
         dialog.close()
-        notify(L("download_ok", count), error=False)
+        if announce:
+            notify(L("download_ok", count), error=False)
+        return count
+
+    def download_all(self):
+        """Every pack in turn (probe, SDR, HDR, images), one notification at the end."""
+        total = 0
+        for pack in catalog.packs():
+            count = self.download(pack, announce=False)
+            if not count:
+                return False  # the failure was reported; the following packs are left alone
+            total += count
+        notify(L("download_all_ok", total), error=False)
         return True
 
     def pattern_path(self, pattern):
@@ -305,7 +318,6 @@ class Plugin(object):
         return L("files_verified", ok, total)
 
     def support_text(self):
-        folder = self.folder()
         tv = catalog.tv_profile(s_int("tv_profile", 0))["name"]
         out = hdmi.describe(hdmi.read())
         lines = [
@@ -316,12 +328,10 @@ class Plugin(object):
             L("hdmi", out or L("hdmi_na")),
             L("tv_model", tv),
             L("source", L("src_local") if self.local_mode() else L("src_download")),
-            L("pattern_folder", folder or "-"),
-            L("pack_status", self.pack_status(catalog.probe())),
-            L("sdr_pack_status", self.pack_status(catalog.sdr())),
-            L("hdr_pack_status", self.pack_status(catalog.hdr())),
-            L("image_pack_status", self.pack_status(catalog.images())),
         ]
+        for key, pack in (("pack_status", catalog.probe()), ("sdr_pack_status", catalog.sdr()),
+                          ("hdr_pack_status", catalog.hdr()), ("image_pack_status", catalog.images())):
+            lines += [L(key, self.pack_status(pack)), "    " + L("pattern_folder", self.folder(pack) or "-")]
         return "\n".join(lines)
 
     def support(self):
@@ -368,11 +378,9 @@ class Plugin(object):
             self.tv_settings()
         elif action == "download":
             if self.local_mode():
-                notify(L("pattern_folder", self.folder() or "-"), error=False)
+                notify(L("local_no_download"), error=False)
             else:
-                for pack in catalog.packs():  # probe patterns, Phase 2 SDR and HDR patterns, test images
-                    if not self.download(pack):
-                        break
+                self.download_all()
         elif action == "support":
             self.support()
         else:

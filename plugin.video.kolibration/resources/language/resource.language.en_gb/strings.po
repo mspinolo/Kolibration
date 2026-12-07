@@ -21,15 +21,15 @@ msgid "Local or network folder"
 msgstr ""
 
 msgctxt "#30004"
-msgid "Pattern folder"
+msgid "Probe pattern folder"
 msgstr ""
 
 msgctxt "#30005"
-msgid "Pattern server address"
+msgid "Probe pattern address"
 msgstr ""
 
 msgctxt "#30006"
-msgid "Download the pattern pack now"
+msgid "Download all the pattern packs now"
 msgstr ""
 
 msgctxt "#30007"
@@ -37,11 +37,11 @@ msgid "Download timeout (seconds)"
 msgstr ""
 
 msgctxt "#30008"
-msgid "Image pack address"
+msgid "Test image address"
 msgstr ""
 
 msgctxt "#30009"
-msgid "Image folder"
+msgid "Test image folder"
 msgstr ""
 
 msgctxt "#30010"
@@ -65,11 +65,11 @@ msgid "Other TV"
 msgstr ""
 
 msgctxt "#30015"
-msgid "Calibration pattern address"
+msgid "SDR pattern address"
 msgstr ""
 
 msgctxt "#30016"
-msgid "Calibration pattern folder"
+msgid "SDR pattern folder"
 msgstr ""
 
 msgctxt "#30017"
@@ -81,7 +81,7 @@ msgid "HDR pattern folder"
 msgstr ""
 
 msgctxt "#30030"
-msgid "Phase 1"
+msgid "Results"
 msgstr ""
 
 msgctxt "#30031"
@@ -101,7 +101,7 @@ msgid "Where to find the TV settings"
 msgstr ""
 
 msgctxt "#30103"
-msgid "Download or update the pattern pack"
+msgid "Download or update all the pattern packs"
 msgstr ""
 
 msgctxt "#30104"
@@ -213,19 +213,19 @@ msgid "Download cancelled"
 msgstr ""
 
 msgctxt "#30139"
-msgid "%s not found in the pattern folder"
+msgid "%s not found in the folder set for these patterns"
 msgstr ""
 
 msgctxt "#30140"
-msgid "No SHA256SUMS file in the pattern folder: the patterns cannot be verified"
+msgid "No SHA256SUMS file in the folder set for these patterns: they cannot be verified"
 msgstr ""
 
 msgctxt "#30141"
-msgid "%s does not match the SHA256SUMS of the pattern folder"
+msgid "%s does not match the SHA256SUMS in the folder set for these patterns"
 msgstr ""
 
 msgctxt "#30142"
-msgid "Choose the pattern folder in the add-on settings first"
+msgid "Choose the folder for these patterns in the add-on settings first"
 msgstr ""
 
 msgctxt "#30143"
@@ -237,11 +237,19 @@ msgid "%s of %s files present and verified"
 msgstr ""
 
 msgctxt "#30145"
-msgid "Pattern folder: %s"
+msgid "Folder: %s"
 msgstr ""
 
 msgctxt "#30146"
 msgid "Slideshow of the test images, in order. Back ends it."
+msgstr ""
+
+msgctxt "#30147"
+msgid "All pattern packs downloaded and verified (%s files)"
+msgstr ""
+
+msgctxt "#30148"
+msgid "Local folders are set in the add-on settings: nothing to download"
 msgstr ""
 
 msgctxt "#30150"
@@ -385,7 +393,7 @@ msgid "Image pack: %s"
 msgstr ""
 
 msgctxt "#30197"
-msgid "Calibration pattern pack: %s"
+msgid "SDR pattern pack: %s"
 msgstr ""
 
 msgctxt "#30198"
@@ -497,7 +505,7 @@ msgid "Whether the grids are crisp, partly grey or all grey/moire, and how many 
 msgstr ""
 
 msgctxt "#30414"
-msgid "Look closely, from about one metre. Grey or patterned grids mean scaling: the HDMI mode should be 3840x2160 at 23.976 Hz (see Phase 1 results)."
+msgid "Look closely, from about one metre. Grey or patterned grids mean scaling: the HDMI mode should be 3840x2160 at 23.976 Hz (see Support info)."
 msgstr ""
 
 msgctxt "#30415"
@@ -689,7 +697,7 @@ msgid "Top row: the first bar you can see"
 msgstr ""
 
 msgctxt "#30507"
-msgid "Bottom row: the brightest patch still distinct from the next one (cd/m2)"
+msgid "Bottom row: the brightest patch still distinct from the next one (cd/m²)"
 msgstr ""
 
 msgctxt "#30508"

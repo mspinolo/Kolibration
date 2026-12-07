@@ -162,3 +162,9 @@ def test_catalog():
     assert set(kodi_check.SETTINGS) <= set(catalog.kodi_setting_locations()), "every checked setting has a location"
     assert catalog.tv_profile(99)["id"] == "generic" and catalog.tv_profile(-1)["id"] == "generic"
     assert json.dumps(catalog.tv_profiles())
+
+
+def test_results_plain_text():
+    from resources.lib import results
+    assert results.plain("[B]P01 - Levels[/B]  (x)\n[I]a[/I] [COLOR red]b[/COLOR] [OK] [WARNING] [b]") == \
+        "P01 - Levels  (x)\na b [OK] [WARNING] [b]"

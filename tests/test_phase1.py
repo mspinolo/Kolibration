@@ -121,6 +121,8 @@ def test_answers_and_hdmi_mode_are_saved(tmp_path):
     assert ("info", s.L("results_saved")) in s.LOG["notes"]
     summary = open(os.path.join(s.PROFILE, results.TEXT), encoding="utf-8").read()
     assert "17, 18, 20" in summary and "port clock 222.750 MHz" in summary
+    assert "[B]" not in summary and "[/B]" not in summary, "results.txt is plain text"
+    assert summary.startswith("P01") and "[%s]" % s.L("st_ok") in summary, "only the markup goes"
 
 
 def test_leaving_with_back_also_asks():
@@ -132,10 +134,21 @@ def test_leaving_with_back_also_asks():
     assert s.L("results_hdmi", s.L("not_recorded")) in summary
 
 
-def test_cancelled_questions_are_recorded_as_not_answered():
-    s.ANSWERS[:] = [None, -1, None]
+def test_skipped_later_questions_are_recorded_as_not_answered():
+    s.ANSWERS[:] = [[0], -1, None]
     watch(stop_at_tick=40)
-    assert [a["answer"] for a in saved()[0]["answers"]] == [s.L("not_answered")] * 3
+    assert [a["answer"] for a in saved()[0]["answers"]] == ["4", s.L("not_answered"), s.L("not_answered")]
+
+
+def test_dismissing_the_first_question_records_nothing_and_keeps_earlier_results():
+    s.ANSWERS[:] = [[5], 2, [0]]
+    watch(stop_at_tick=40)
+    s.ANSWERS[:] = [None, 0, [1]]
+    watch(stop_at_tick=40)
+    [e] = saved()
+    assert e["answers"][0]["answer"] == "17", "the earlier answers are not replaced by an empty entry"
+    assert len(s.LOG["questions"]) == 4, "after Back on the first question, the others are not asked"
+    assert s.LOG["notes"].count(("info", s.L("results_saved"))) == 1
 
 
 def test_no_questions_when_disabled_or_not_watched():

@@ -158,6 +158,7 @@ def check2_decode(p: Pattern, video: Path, reference: Path, work: Path) -> dict:
         frame_idx += 1
 
     prim.wait()
+    prim.stdout.close()  # read to the end above; closing avoids a leaked file handle
     _, sec_err = sec.communicate()
     result["primary_decoder"] = "ffmpeg " + subprocess.run(
         ["ffmpeg", "-version"], capture_output=True, text=True).stdout.split("\n")[0].split()[2]

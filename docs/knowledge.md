@@ -142,6 +142,9 @@ assumption that needs real Kodi or real hardware.
 - **[source]** Samsung e-Manuals (2019-2023 models): HDR+ Mode in Settings > Picture > Expert Settings;
   Gamma offers HLG / ST.2084 / BT.1886 levels depending on the input; Colour Space Auto / Native / Custom.
   Not yet checked on the owner's The Frame 2019.
+- **[verified]** Review of 0.5.0 (2026-12-07): `results.load` keeps every entry but *Results* shows only
+  the latest per pattern, so an all-"not answered" entry hid real answers; fixed in 0.5.1 by recording
+  nothing when the first question is dismissed. AGENTS.md still said 0.4.0 after the 0.5.0 release.
 - **[verified]** Mutation testing pitfall: a mutant with the same length as the original, written within the
   same second as the restored file, can run from a stale `__pycache__` and look like a survivor. Run mutants
   with `python -B` / `PYTHONDONTWRITEBYTECODE=1`. A stale cache can only fake survivors, never kills, so
