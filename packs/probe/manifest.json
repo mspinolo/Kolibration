@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "P01_sdr_levels_2160p",
+    "title": "SDR levels",
+    "file": "P01_sdr_levels_2160p.mp4",
+    "format": "sdr-2160p",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "frames": 240,
+    "fps": "24000/1001",
+    "keyframe_interval": 12,
+    "regions": [
+      {
+        "name": "top-0",
+        "kind": "level",
+        "rect": [
+          32,
+          320,
+          352,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 4,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-1",
+        "kind": "level",
+        "rect": [
+          416,
+          320,
+          736,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 8,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-2",
+        "kind": "level",
+        "rect": [
+          800,
+          320,
+          1120,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 12,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-3",
+        "kind": "level",
+        "rect": [
+          1184,
+          320,
+          1504,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 14,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-4",
+        "kind": "level",
+        "rect": [
+          1568,
+          320,
+          1888,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 15,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-5",
+        "kind": "level",
+        "rect": [
+          1952,
+          320,
+          2272,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 17,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-6",
+        "kind": "level",
+        "rect": [
+          2336,
+          320,
+          2656,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 18,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-7",
+        "kind": "level",
+        "rect": [
+          2720,
+          320,
+          3040,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 20,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-8",
+        "kind": "level",
+        "rect": [
+          3104,
+          320,
+          3424,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 24,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-9",
+        "kind": "level",
+        "rect": [
+          3488,
+          320,
+          3808,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 32,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-0",
+        "kind": "level",
+        "rect": [
+          32,
+          1344,
+          352,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 216,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-1",
+        "kind": "level",
+        "rect": [
+          416,
+          1344,
+          736,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 224,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-2",
+        "kind": "level",
+        "rect": [
+          800,
+          1344,
+          1120,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 230,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-3",
+        "kind": "level",
+        "rect": [
+          1184,
+          1344,
+          1504,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 233,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-4",
+        "kind": "level",
+        "rect": [
+          1568,
+          1344,
+          1888,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 234,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-5",
+        "kind": "level",
+        "rect": [
+          1952,
+          1344,
+          2272,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 236,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-6",
+        "kind": "level",
+        "rect": [
+          2336,
+          1344,
+          2656,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 238,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-7",
+        "kind": "level",
+        "rect": [
+          2720,
+          1344,
+          3040,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 240,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-8",
+        "kind": "level",
+        "rect": [
+          3104,
+          1344,
+          3424,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 245,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-9",
+        "kind": "level",
+        "rect": [
+          3488,
+          1344,
+          3808,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 254,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "top-background",
+        "kind": "level",
+        "rect": [
+          32,
+          992,
+          3808,
+          1120
+        ],
+        "tolerance": 0,
+        "luma": 16,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "bottom-background",
+        "kind": "level",
+        "rect": [
+          32,
+          2016,
+          3808,
+          2144
+        ],
+        "tolerance": 0,
+        "luma": 235,
+        "cb": 128,
+        "cr": 128
+      }
+    ],
+    "notes": {
+      "top_codes": [
+        4,
+        8,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        24,
+        32
+      ],
+      "bottom_codes": [
+        216,
+        224,
+        230,
+        233,
+        234,
+        236,
+        238,
+        240,
+        245,
+        254
+      ],
+      "background": [
+        16,
+        235
+      ]
+    }
+  },
+  {
+    "id": "P02_sdr_geometry_2160p",
+    "title": "SDR geometry 3840x2160",
+    "file": "P02_sdr_geometry_2160p.mp4",
+    "format": "sdr-2160p",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "frames": 240,
+    "fps": "24000/1001",
+    "keyframe_interval": 48,
+    "regions": [
+      {
+        "name": "border-top",
+        "kind": "geometry",
+        "rect": [
+          0,
+          0,
+          3840,
+          8
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-bottom",
+        "kind": "geometry",
+        "rect": [
+          0,
+          2152,
+          3840,
+          2160
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-left",
+        "kind": "geometry",
+        "rect": [
+          0,
+          8,
+          8,
+          2152
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-right",
+        "kind": "geometry",
+        "rect": [
+          3832,
+          8,
+          3840,
+          2152
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-v1",
+        "kind": "geometry",
+        "rect": [
+          672,
+          856,
+          1120,
+          1304
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-h1",
+        "kind": "geometry",
+        "rect": [
+          1184,
+          856,
+          1632,
+          1304
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-v2",
+        "kind": "geometry",
+        "rect": [
+          1696,
+          856,
+          2144,
+          1304
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-h2",
+        "kind": "geometry",
+        "rect": [
+          2208,
+          856,
+          2656,
+          1304
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-chk1",
+        "kind": "geometry",
+        "rect": [
+          2720,
+          856,
+          3168,
+          1304
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "background",
+        "kind": "level",
+        "rect": [
+          1408,
+          1600,
+          2432,
+          1792
+        ],
+        "tolerance": 0,
+        "luma": 16,
+        "cb": 128,
+        "cr": 128
+      }
+    ],
+    "notes": {
+      "grating_levels": [
+        16,
+        235
+      ],
+      "border_insets": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "overscan_outlines_percent": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "id": "P03_sdr_geometry_1080p",
+    "title": "SDR geometry 1920x1080",
+    "file": "P03_sdr_geometry_1080p.mp4",
+    "format": "sdr-1080p",
+    "width": 1920,
+    "height": 1080,
+    "bits": 8,
+    "frames": 240,
+    "fps": "24000/1001",
+    "keyframe_interval": 48,
+    "regions": [
+      {
+        "name": "border-top",
+        "kind": "geometry",
+        "rect": [
+          0,
+          0,
+          1920,
+          8
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-bottom",
+        "kind": "geometry",
+        "rect": [
+          0,
+          1072,
+          1920,
+          1080
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-left",
+        "kind": "geometry",
+        "rect": [
+          0,
+          8,
+          8,
+          1072
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "border-right",
+        "kind": "geometry",
+        "rect": [
+          1912,
+          8,
+          1920,
+          1072
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-v1",
+        "kind": "geometry",
+        "rect": [
+          336,
+          428,
+          560,
+          652
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-h1",
+        "kind": "geometry",
+        "rect": [
+          592,
+          428,
+          816,
+          652
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-v2",
+        "kind": "geometry",
+        "rect": [
+          848,
+          428,
+          1072,
+          652
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-h2",
+        "kind": "geometry",
+        "rect": [
+          1104,
+          428,
+          1328,
+          652
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "grating-chk1",
+        "kind": "geometry",
+        "rect": [
+          1360,
+          428,
+          1584,
+          652
+        ],
+        "tolerance": 0,
+        "luma": null,
+        "cb": null,
+        "cr": null
+      },
+      {
+        "name": "background",
+        "kind": "level",
+        "rect": [
+          704,
+          800,
+          1216,
+          896
+        ],
+        "tolerance": 0,
+        "luma": 16,
+        "cb": 128,
+        "cr": 128
+      }
+    ],
+    "notes": {
+      "grating_levels": [
+        16,
+        235
+      ],
+      "border_insets": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "overscan_outlines_percent": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "id": "P04_hdr10_levels_2160p",
+    "title": "HDR10 levels",
+    "file": "P04_hdr10_levels_2160p.mp4",
+    "format": "hdr10-2160p",
+    "width": 3840,
+    "height": 2160,
+    "bits": 10,
+    "frames": 240,
+    "fps": "24000/1001",
+    "keyframe_interval": 12,
+    "regions": [
+      {
+        "name": "top-0",
+        "kind": "level",
+        "rect": [
+          32,
+          320,
+          352,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 32,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-1",
+        "kind": "level",
+        "rect": [
+          416,
+          320,
+          736,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 48,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-2",
+        "kind": "level",
+        "rect": [
+          800,
+          320,
+          1120,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 56,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-3",
+        "kind": "level",
+        "rect": [
+          1184,
+          320,
+          1504,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 60,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-4",
+        "kind": "level",
+        "rect": [
+          1568,
+          320,
+          1888,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 68,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-5",
+        "kind": "level",
+        "rect": [
+          1952,
+          320,
+          2272,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 72,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-6",
+        "kind": "level",
+        "rect": [
+          2336,
+          320,
+          2656,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 76,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-7",
+        "kind": "level",
+        "rect": [
+          2720,
+          320,
+          3040,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 80,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-8",
+        "kind": "level",
+        "rect": [
+          3104,
+          320,
+          3424,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 88,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-9",
+        "kind": "level",
+        "rect": [
+          3488,
+          320,
+          3808,
+          960
+        ],
+        "tolerance": 0,
+        "luma": 96,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-0",
+        "kind": "level",
+        "rect": [
+          32,
+          1344,
+          352,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 509,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-1",
+        "kind": "level",
+        "rect": [
+          416,
+          1344,
+          736,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 573,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-2",
+        "kind": "level",
+        "rect": [
+          800,
+          1344,
+          1120,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 636,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-3",
+        "kind": "level",
+        "rect": [
+          1184,
+          1344,
+          1504,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 674,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-4",
+        "kind": "level",
+        "rect": [
+          1568,
+          1344,
+          1888,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 701,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-5",
+        "kind": "level",
+        "rect": [
+          1952,
+          1344,
+          2272,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 723,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-6",
+        "kind": "level",
+        "rect": [
+          2336,
+          1344,
+          2656,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 761,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-7",
+        "kind": "level",
+        "rect": [
+          2720,
+          1344,
+          3040,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 789,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-8",
+        "kind": "level",
+        "rect": [
+          3104,
+          1344,
+          3424,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 855,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-9",
+        "kind": "level",
+        "rect": [
+          3488,
+          1344,
+          3808,
+          1984
+        ],
+        "tolerance": 0,
+        "luma": 940,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "top-background",
+        "kind": "level",
+        "rect": [
+          32,
+          992,
+          3808,
+          1120
+        ],
+        "tolerance": 0,
+        "luma": 64,
+        "cb": 512,
+        "cr": 512
+      },
+      {
+        "name": "bottom-background",
+        "kind": "level",
+        "rect": [
+          32,
+          2016,
+          3808,
+          2144
+        ],
+        "tolerance": 0,
+        "luma": 64,
+        "cb": 512,
+        "cr": 512
+      }
+    ],
+    "notes": {
+      "top_codes": [
+        32,
+        48,
+        56,
+        60,
+        68,
+        72,
+        76,
+        80,
+        88,
+        96
+      ],
+      "top_nits": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.000566,
+        0.001955,
+        0.004164,
+        0.007252,
+        0.016373,
+        0.030002
+      ],
+      "bottom_nominal_nits": [
+        100,
+        203,
+        400,
+        600,
+        800,
+        1000,
+        1500,
+        2000,
+        4000,
+        10000
+      ],
+      "bottom_codes": [
+        509,
+        573,
+        636,
+        674,
+        701,
+        723,
+        761,
+        789,
+        855,
+        940
+      ],
+      "bottom_actual_nits": [
+        99.913,
+        203.703,
+        401.455,
+        600.293,
+        797.385,
+        1004.192,
+        1494.554,
+        2003.693,
+        4014.718,
+        10000.0
+      ],
+      "label_code": 450
+    }
+  },
+  {
+    "id": "P05_cadence_1080p",
+    "title": "Cadence",
+    "file": "P05_cadence_1080p.mp4",
+    "format": "sdr-1080p",
+    "width": 1920,
+    "height": 1080,
+    "bits": 8,
+    "frames": 240,
+    "fps": "24000/1001",
+    "keyframe_interval": 12,
+    "regions": [
+      {
+        "name": "bar",
+        "kind": "level",
+        "rect": [
+          0,
+          224,
+          128,
+          640
+        ],
+        "tolerance": 0,
+        "luma": 235,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "box-lit",
+        "kind": "level",
+        "rect": [
+          0,
+          736,
+          128,
+          864
+        ],
+        "tolerance": 0,
+        "luma": 235,
+        "cb": 128,
+        "cr": 128
+      },
+      {
+        "name": "background",
+        "kind": "level",
+        "rect": [
+          640,
+          992,
+          1280,
+          1080
+        ],
+        "tolerance": 0,
+        "luma": 16,
+        "cb": 128,
+        "cr": 128
+      }
+    ],
+    "notes": {
+      "bar_step_px": 32,
+      "positions": 48,
+      "boxes": 12
+    }
+  }
+]

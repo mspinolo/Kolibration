@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addons>
+<addon id="plugin.video.kolibration" name="Kolibration" version="0.6.0" provider-name="mspinolo">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">TV calibration with verified test patterns</summary>
+    <description lang="en_GB">Kolibration sets up your TV step by step for Kodi: picture mode, automatic adjustments and processing to turn off, HDMI black level, picture size, backlight, brightness, contrast, sharpness, colour and tint, colour tone and gamma. For each setting it shows where it is on your TV (Samsung The Frame 2019, LG OLED G6 2026 or a generic TV), the value to start from and why, and plays a verified test pattern with a one-line hint where a pattern helps. It also checks the Kodi settings that affect the picture. Kodi is a registered trademark of the XBMC Foundation; this add-on is not affiliated with or endorsed by the XBMC Foundation.</description>
+    <news>0.6.0: a simpler add-on. Set up my TV guides you through every picture setting of your TV in order (where it is, the value to start from, why, and a test pattern where one helps); TV settings one by one opens a single step. The probe, Phase 2, HDR and photo test menus, the questions and Results are removed.</news>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <website>https://github.com/mspinolo/Kolibration</website>
+    <source>https://github.com/mspinolo/Kolibration</source>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
+<addon id="repository.kolibration" name="Kolibration repository" version="1.0.0" provider-name="mspinolo">
+  <extension point="xbmc.addon.repository" name="Kolibration repository">
+    <dir>
+      <info compressed="false">https://raw.githubusercontent.com/mspinolo/Kolibration/repo/addons.xml</info>
+      <checksum>https://raw.githubusercontent.com/mspinolo/Kolibration/repo/addons.xml.md5</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/mspinolo/Kolibration/repo/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Updates for Kolibration, the TV calibration add-on</summary>
+    <description lang="en_GB">Install this once: Kodi then installs Kolibration from here and keeps it up to date automatically. Kodi is a registered trademark of the XBMC Foundation; this repository is not affiliated with or endorsed by the XBMC Foundation.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <website>https://github.com/mspinolo/Kolibration</website>
+    <source>https://github.com/mspinolo/Kolibration</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
+</addons>

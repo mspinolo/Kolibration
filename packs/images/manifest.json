@@ -1,0 +1,138 @@
+[
+  {
+    "id": "I01_levels_2160p",
+    "title": "Levels",
+    "file": "I01_levels_2160p.png",
+    "format": "png-srgb",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {
+      "top": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20
+      ],
+      "bottom": [
+        230,
+        235,
+        240,
+        244,
+        247,
+        249,
+        251,
+        252,
+        253,
+        254
+      ]
+    }
+  },
+  {
+    "id": "I02_resolution_2160p",
+    "title": "Resolution 3840x2160",
+    "file": "I02_resolution_2160p.png",
+    "format": "png-srgb",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {}
+  },
+  {
+    "id": "I03_resolution_1080p",
+    "title": "Resolution 1920x1080",
+    "file": "I03_resolution_1080p.png",
+    "format": "png-srgb",
+    "width": 1920,
+    "height": 1080,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {}
+  },
+  {
+    "id": "I04_gamma_2160p",
+    "title": "Gamma 3840x2160",
+    "file": "I04_gamma_2160p.png",
+    "format": "png-srgb",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {
+      "gammas": [
+        1.8,
+        2.0,
+        2.2,
+        2.4,
+        2.6,
+        "sRGB"
+      ],
+      "patch_values": [
+        174,
+        180,
+        186,
+        191,
+        195,
+        188
+      ]
+    }
+  },
+  {
+    "id": "I05_gamma_1080p",
+    "title": "Gamma 1920x1080",
+    "file": "I05_gamma_1080p.png",
+    "format": "png-srgb",
+    "width": 1920,
+    "height": 1080,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {
+      "gammas": [
+        1.8,
+        2.0,
+        2.2,
+        2.4,
+        2.6,
+        "sRGB"
+      ],
+      "patch_values": [
+        174,
+        180,
+        186,
+        191,
+        195,
+        188
+      ]
+    }
+  },
+  {
+    "id": "I06_colour_srgb",
+    "title": "Colour sRGB",
+    "file": "I06_colour_srgb.png",
+    "format": "png-srgb",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "icc": "Kolibration sRGB",
+    "notes": {}
+  },
+  {
+    "id": "I07_colour_p3_icc",
+    "title": "Colour Display P3 (ICC profile embedded)",
+    "file": "I07_colour_p3_icc.png",
+    "format": "png-display-p3",
+    "width": 3840,
+    "height": 2160,
+    "bits": 8,
+    "icc": "Kolibration Display P3",
+    "notes": {}
+  }
+]
